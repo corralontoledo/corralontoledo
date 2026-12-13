@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuestos de Clientes | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .login-caja {
+            max-width: 390px;
+            margin: 50px auto;
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+        }
+        .login-caja h2 {
+            font-size: 1.35rem;
+            margin: 12px 0 6px;
+        }
+        .login-caja p {
+            color: var(--texto-suave);
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+        }
+        .campo-admin {
+            width: 100%;
+            background-color: var(--fondo);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .campo-admin:focus {
+            border-color: var(--acento);
+        }
+        .btn-acento {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-acento:hover {
+            background-color: var(--acento-hover);
+        }
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .metrica-card {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 18px;
+        }
+        .metrica-card span {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .metrica-card strong {
+            display: block;
+            font-size: 1.65rem;
+            color: var(--acento);
+            margin-top: 4px;
+        }
+        .bloque-admin {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+        .bloque-admin h3 {
+            font-size: 1.08rem;
+            color: var(--acento);
+            margin: 0;
+        }
+        .barra-listado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .tabla-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background-color: var(--superficie-2);
+            color: var(--texto-suave);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--borde);
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--borde);
+            font-size: 0.9rem;
+            vertical-align: top;
+        }
+        .rubro-tag {
+            background-color: rgba(245, 158, 11, 0.14);
+            color: var(--acento);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+            display: inline-block;
+            margin-top: 4px;
+        }
+        .rol-badge {
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            padding: 5px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+        .btn-ok {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 11px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-del {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-secundario-sm {
+            background-color: transparent;
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-secundario-sm:hover {
+            color: var(--texto);
+            border-color: var(--texto-suave);
+        }
+        .detalle-pres-lista {
+            list-style: none;
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .detalle-pres-lista li {
+            padding: 2px 0;
+        }
+        .aviso-guardado {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: none;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS.</h1>
+                    <span>Presupuestos de Clientes</span>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="../index.html">Inicio</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="cotizador.html">Precios y Cotizador</a>
+                <a href="presupuestos.html" class="activo">Presupuestos</a>
+                <a href="admin.html">Admin</a>
+            </nav>
+            <a href="admin.html" class="btn-nav">
+                <i class="fas fa-tags"></i> Ir a Admin
+            </a>
+        </div>
+    </header>
+
+    <div id="pantalla-login" class="contenedor">
+        <div class="login-caja">
+            <i class="fas fa-clipboard-list" style="font-size: 2rem; color: var(--acento);"></i>
+            <h2>Acceso a Presupuestos</h2>
+            <p>Ingresá tu clave para revisar presupuestos y contactar clientes.</p>
+            <input type="password" id="clave-admin" class="campo-admin" placeholder="Clave de acceso" style="margin-bottom: 12px;">
+            <button type="button" id="btn-entrar" class="btn-acento" style="width: 100%;">Ingresar</button>
+        </div>
+    </div>
+
+    <main id="panel-presupuestos" class="seccion" style="display: none; padding-top: 36px;">
+        <div class="contenedor">
+            <div class="barra-listado">
+                <div>
+                    <span class="etiqueta">Seguimiento Comercial</span>
+                    <h2 style="font-size: 1.8rem; font-weight: 900; margin-top: 6px;">Presupuestos Realizados</h2>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                    <span id="badge-rol" class="rol-badge"></span>
+                    <a id="link-admin-top" href="admin.html" class="btn-nav"><i class="fas fa-tags"></i> Actualizar Precios</a>
+                    <button type="button" id="btn-salir" class="btn-secundario-sm">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="metricas-grid">
+                <div class="metrica-card">
+                    <span>Presupuestos realizados</span>
+                    <strong id="contador-presupuestos">0</strong>
+                </div>
+                <div class="metrica-card">
+                    <span>Monto total cotizado</span>
+                    <strong id="monto-total-presupuestos">$0</strong>
+                </div>
+            </div>
+
+            <section class="bloque-admin">
+                <div class="barra-listado" style="margin-bottom: 14px;">
+                    <h3><i class="fas fa-list-check"></i> Detalle de Presupuestos</h3>
+                    <input type="text" id="filtro-presupuestos" class="campo-admin" style="width: 260px;" placeholder="Buscar por código, cliente, celular o obra...">
+                </div>
+
+                <div class="tabla-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Código / Fecha</th>
+                                <th>Cliente y Celular</th>
+                                <th>Obra / Entrega</th>
+                                <th>Detalle</th>
+                                <th>Total</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-presupuestos-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="contacto" class="footer">
+        <div class="contenedor footer-contenido">
+            <div>
+                <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
+                <p>Materiales de construcción y ferretería.</p>
+            </div>
+            <div>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
+                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
+            </div>
+        </div>
+        <div class="contenedor footer-pie">
+            <p>
+                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
+                <a href="admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <div id="toast-ok" class="aviso-guardado">¡Actualizado!</div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const CLAVE_SUPERUSUARIO = "toledo2026";
+            const CLAVE_EMPLEADO = "ventas2026";
+            const CLAVE_PRESUPUESTOS = "corralon_presupuestos_v1";
+            const CLAVE_ROL_SESION = "toledo_rol_presupuestos";
+
+            function formatoPesos(n) {
+                return "$" + Number(n || 0).toLocaleString("es-AR");
+            }
+
+            function leerPresupuestos() {
+                const raw = localStorage.getItem(CLAVE_PRESUPUESTOS);
+                return raw ? JSON.parse(raw) : [];
+            }
+
+            function escribirPresupuestos(arr) {
+                localStorage.setItem(CLAVE_PRESUPUESTOS, JSON.stringify(arr));
+            }
+
+            function formatearCelularWhatsApp(celRaw) {
+                let digitos = String(celRaw || "").replace(/\D/g, "");
+                if (!digitos) return "";
+                if (!digitos.startsWith("54")) {
+                    digitos = "549" + digitos.replace(/^0+/, "");
+                }
+                return digitos;
+            }
+
+            function avisar(msg) {
+                const el = document.getElementById("toast-ok");
+                el.textContent = msg;
+                el.style.display = "block";
+                setTimeout(() => { el.style.display = "none"; }, 2000);
+            }
+
+            function obtenerRolActual() {
+                return sessionStorage.getItem(CLAVE_ROL_SESION);
+            }
+
+            function aplicarInterfazPorRol(rol) {
+                const badgeRol = document.getElementById("badge-rol");
+                const linkAdminTop = document.getElementById("link-admin-top");
+
+                if (rol === "SUPERUSUARIO") {
+                    badgeRol.textContent = "Rol: Superusuario (puede borrar)";
+                    linkAdminTop.style.display = "inline-flex";
+                } else {
+                    badgeRol.textContent = "Rol: Empleado (solo lectura y contacto)";
+                    linkAdminTop.style.display = "none";
+                }
+            }
+
+            function actualizarMetricas() {
+                const lista = leerPresupuestos();
+                const totalMonto = lista.reduce((acc, item) => acc + Number(item.totalGeneral || 0), 0);
+                document.getElementById("contador-presupuestos").textContent = lista.length;
+                document.getElementById("monto-total-presupuestos").textContent = formatoPesos(totalMonto);
+            }
+
+            function mostrarPanel(rol) {
+                document.getElementById("pantalla-login").style.display = "none";
+                document.getElementById("panel-presupuestos").style.display = "block";
+                aplicarInterfazPorRol(rol);
+                actualizarMetricas();
+                dibujarPresupuestos();
+            }
+
+            const inputClave = document.getElementById("clave-admin");
+            function intentarEntrar() {
+                const clave = inputClave.value;
+                if (clave === CLAVE_SUPERUSUARIO) {
+                    sessionStorage.setItem(CLAVE_ROL_SESION, "SUPERUSUARIO");
+                    sessionStorage.setItem("toledo_admin_ok", "1");
+                    mostrarPanel("SUPERUSUARIO");
+                } else if (clave === CLAVE_EMPLEADO) {
+                    sessionStorage.setItem(CLAVE_ROL_SESION, "EMPLEADO");
+                    mostrarPanel("EMPLEADO");
+                } else {
+                    alert("Clave incorrecta.");
+                }
+            }
+
+            const rolGuardado = obtenerRolActual();
+            if (rolGuardado === "SUPERUSUARIO" || rolGuardado === "EMPLEADO") {
+                mostrarPanel(rolGuardado);
+            }
+
+            document.getElementById("btn-entrar").addEventListener("click", intentarEntrar);
+            inputClave.addEventListener("keyup", e => { if (e.key === "Enter") intentarEntrar(); });
+
+            document.getElementById("btn-salir").addEventListener("click", () => {
+                sessionStorage.removeItem(CLAVE_ROL_SESION);
+                sessionStorage.removeItem("toledo_admin_ok");
+                location.reload();
+            });
+
+            document.getElementById("filtro-presupuestos").addEventListener("input", dibujarPresupuestos);
+
+            function dibujarPresupuestos() {
+                const rol = obtenerRolActual();
+                const puedeBorrar = rol === "SUPERUSUARIO";
+                const filtro = document.getElementById("filtro-presupuestos").value.toLowerCase().trim();
+                const lista = leerPresupuestos();
+                const tbody = document.getElementById("tabla-presupuestos-body");
+
+                const filtrados = lista
+                    .map((p, idx) => ({ ...p, idx }))
+                    .filter(item =>
+                        String(item.codigoPresupuesto || "").toLowerCase().includes(filtro) ||
+                        String(item.usuario || "").toLowerCase().includes(filtro) ||
+                        String(item.celular || "").toLowerCase().includes(filtro) ||
+                        String(item.obra || "").toLowerCase().includes(filtro)
+                    );
+
+                if (!filtrados.length) {
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px; color:var(--texto-suave);">Todavía no hay presupuestos registrados que coincidan con el filtro.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filtrados.map(p => {
+                    const celWsp = formatearCelularWhatsApp(p.celular);
+                    const textoContacto = encodeURIComponent(
+                        `Hola ${p.usuario}, te contactamos desde Corralon de Materiales Toledo Hnos S.R.L por tu presupuesto ${p.codigoPresupuesto} (${formatoPesos(p.totalGeneral)}). ¿Querés que revisemos algún detalle?`
+                    );
+                    const linkWsp = celWsp ? `https://wa.me/${celWsp}?text=${textoContacto}` : "#";
+
+                    const itemsHtml = (p.items || [])
+                        .map(it => `<li>• ${it.cantidad} x ${it.nombre} (${formatoPesos(it.subtotal)})</li>`)
+                        .join("");
+
+                    const botonBorrar = puedeBorrar
+                        ? `<button type="button" class="btn-del" onclick="borrarPresupuesto(${p.idx})" title="Eliminar registro"><i class="fas fa-trash"></i> Borrar</button>`
+                        : "";
+
+                    return `
+                        <tr>
+                            <td>
+                                <strong>${p.codigoPresupuesto}</strong><br>
+                                <small style="color:var(--texto-suave);">${p.fecha} - ${p.hora} hs</small><br>
+                                <span class="rubro-tag">${p.canal || "Web"}</span>
+                            </td>
+                            <td>
+                                <strong>${p.usuario}</strong><br>
+                                <span style="color:var(--acento); font-weight:700;"><i class="fas fa-phone"></i> ${p.celular || "Sin dato"}</span>
+                            </td>
+                            <td>${p.obra || "A consultar"}</td>
+                            <td>
+                                <ul class="detalle-pres-lista">${itemsHtml}</ul>
+                            </td>
+                            <td><strong>${formatoPesos(p.totalGeneral)}</strong></td>
+                            <td style="display:flex; flex-direction:column; gap:6px;">
+                                ${celWsp ? `<a href="${linkWsp}" target="_blank" rel="noopener" class="btn-ok"><i class="fab fa-whatsapp"></i> Contactar</a>` : ""}
+                                ${botonBorrar}
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            window.borrarPresupuesto = function (idx) {
+                if (obtenerRolActual() !== "SUPERUSUARIO") {
+                    alert("Solo el Superusuario puede eliminar presupuestos.");
+                    return;
+                }
+                const lista = leerPresupuestos();
+                if (!confirm(`¿Eliminar el presupuesto ${lista[idx].codigoPresupuesto}?`)) return;
+                lista.splice(idx, 1);
+                escribirPresupuestos(lista);
+                actualizarMetricas();
+                dibujarPresupuestos();
+                avisar("Presupuesto eliminado");
+            };
+        });
+    </script>
+</body>
+</html>

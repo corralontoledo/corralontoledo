@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiales | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .banner-carrusel {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 26px;
+            border: 1px solid var(--borde);
+            background: linear-gradient(135deg, #10141c 0%, #1b2230 100%);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .carrusel-pista {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .carrusel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+            display: flex;
+            align-items: center;
+        }
+        .carrusel-slide.activo {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+        .carrusel-slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .carrusel-velo {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(9, 12, 17, 0.90) 0%,
+                rgba(9, 12, 17, 0.68) 55%,
+                rgba(9, 12, 17, 0.35) 100%
+            );
+            z-index: 1;
+        }
+        .carrusel-contenido {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+            padding: 0 56px;
+        }
+        .carrusel-etiqueta {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.18);
+            color: var(--acento);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .carrusel-contenido h2 {
+            font-size: clamp(1.35rem, 2.5vw, 2rem);
+            line-height: 1.18;
+            color: #ffffff;
+            margin: 0 0 8px;
+            font-weight: 800;
+        }
+        .carrusel-contenido p {
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: #cbd5e1;
+            margin: 0 0 14px;
+        }
+        .carrusel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--acento);
+            color: #0b0d10;
+            font-weight: 800;
+            font-size: 0.84rem;
+            padding: 9px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .carrusel-btn:hover {
+            background-color: var(--acento-hover);
+            transform: translateY(-1px);
+        }
+        .carrusel-flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background-color: rgba(11, 13, 16, 0.65);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .carrusel-flecha:hover {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border-color: var(--acento);
+        }
+        .carrusel-flecha.prev {
+            left: 14px;
+        }
+        .carrusel-flecha.next {
+            right: 14px;
+        }
+        .carrusel-indicadores {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 8px;
+        }
+        .carrusel-punto {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background-color: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+        .carrusel-punto.activo {
+            width: 24px;
+            background-color: var(--acento);
+        }
+
+        .filtros-rubro {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+        .btn-filtro {
+            background-color: var(--superficie);
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .btn-filtro:hover,
+        .btn-filtro.activo {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border-color: var(--acento);
+        }
+        .lista-rubro {
+            list-style: none;
+            margin: 14px 0 18px;
+            font-size: 0.88rem;
+            color: #cbd5e1;
+        }
+        .lista-rubro li {
+            padding: 4px 0;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+        }
+        .lista-rubro li::before {
+            content: "• ";
+            color: var(--acento);
+            font-weight: bold;
+        }
+        .enlace-cotizar {
+            display: inline-block;
+            color: var(--acento);
+            font-weight: 800;
+            font-size: 0.86rem;
+            text-decoration: none;
+        }
+        .enlace-cotizar:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 640px) {
+            .banner-carrusel {
+                height: 230px;
+            }
+            .carrusel-contenido {
+                padding: 0 46px 0 20px;
+            }
+            .carrusel-contenido p {
+                font-size: 0.84rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS.</h1>
+                    <span>Materiales de Construcción y Ferretería en General</span>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="../index.html">Inicio</a>
+                <a href="materiales.html" class="activo">Materiales</a>
+                <a href="cotizador.html">Precios y Cotizador</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a href="cotizador.html" class="btn-nav">
+                <i class="fas fa-file-invoice-dollar"></i> Cotizar
+            </a>
+        </div>
+    </header>
+
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="banner-carrusel" id="banner-carrusel" aria-label="Catálogo y rubros de materiales">
+                <div class="carrusel-pista">
+                    <div class="carrusel-slide activo">
+                        <img src="../img/mat-rubros.jpg" alt="Catálogo completo de rubros del corralón" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Catálogo por Rubro</span>
+                            <h2>Recorré los materiales de cada etapa de tu obra</h2>
+                            <p>Filtrá por rubro y consultá qué productos trabajamos en albañilería, seco, hierros y ladrillos.</p>
+                            <a href="#filtros-rubro" class="carrusel-btn"><i class="fas fa-layer-group"></i> Explorar rubros</a>
+                        </div>
+                    </div>
+
+                    <div class="carrusel-slide">
+                        <img src="../img/mat-estructura.jpg" alt="Viguetas, hierros, ladrillos y áridos" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Estructura y Gruesa</span>
+                            <h2>Cemento, cal, áridos, ladrillos y viguetas tensadas</h2>
+                            <p>Materiales base para cimientos, muros, carpetas y cubiertas resistentes.</p>
+                            <a href="cotizador.html?rubro=TRADICIONAL" class="carrusel-btn"><i class="fas fa-hard-hat"></i> Ver tradicional</a>
+                        </div>
+                    </div>
+
+                    <div class="carrusel-slide">
+                        <img src="../img/mat-terminaciones.jpg" alt="Placas, perfilería y pinturas de terminación" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Seco y Terminaciones</span>
+                            <h2>Placas de yeso, perfiles, masillas y revestimientos</h2>
+                            <p>Soluciones limpias y prácticas para divisiones, cielorrasos y acabados interiores o exteriores.</p>
+                            <a href="cotizador.html?rubro=SECO" class="carrusel-btn"><i class="fas fa-th-large"></i> Ver construcción en seco</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="carrusel-flecha prev" id="btn-carrusel-prev" aria-label="Diapositiva anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" class="carrusel-flecha next" id="btn-carrusel-next" aria-label="Siguiente diapositiva">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carrusel-indicadores" id="carrusel-indicadores">
+                    <button type="button" class="carrusel-punto activo" data-slide="0" aria-label="Ir a diapositiva 1"></button>
+                    <button type="button" class="carrusel-punto" data-slide="1" aria-label="Ir a diapositiva 2"></button>
+                    <button type="button" class="carrusel-punto" data-slide="2" aria-label="Ir a diapositiva 3"></button>
+                </div>
+            </div>
+
+            <div class="titulo-seccion">
+                <span>Catálogo por rubro</span>
+                <h2>Lista de Materiales</h2>
+            </div>
+
+            <div class="filtros-rubro" id="filtros-rubro"></div>
+            <div class="grid-tarjetas" id="contenedor-rubros"></div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="contenedor footer-contenido">
+            <div>
+                <h3>CORRALÓN TOLEDO HNOS. S.R.L</h3>
+                <p>Materiales de Construcción y Ferretería en General</p>
+            </div>
+            <div>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada - La Rioja</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 0380 - 154-205215</p>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
+            </div>
+        </div>
+        <div class="contenedor footer-pie">
+            <p>
+                &copy; 2026 Corralón Toledo Hnos. S.R.L - Todos los derechos reservados.
+                <a href="admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/datos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const bannerEl = document.getElementById("banner-carrusel");
+            const slides = bannerEl ? [...bannerEl.querySelectorAll(".carrusel-slide")] : [];
+            const puntos = bannerEl ? [...bannerEl.querySelectorAll(".carrusel-punto")] : [];
+            let indiceSlide = 0;
+            let timerCarrusel = null;
+
+            function mostrarSlide(idx) {
+                if (!slides.length) return;
+                indiceSlide = ((idx % slides.length) + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle("activo", i === indiceSlide));
+                puntos.forEach((p, i) => p.classList.toggle("activo", i === indiceSlide));
+            }
+
+            function iniciarAutoCarrusel() {
+                detenerAutoCarrusel();
+                if (slides.length > 1) {
+                    timerCarrusel = setInterval(() => mostrarSlide(indiceSlide + 1), 6000);
+                }
+            }
+
+            function detenerAutoCarrusel() {
+                if (timerCarrusel) {
+                    clearInterval(timerCarrusel);
+                    timerCarrusel = null;
+                }
+            }
+
+            const btnPrev = document.getElementById("btn-carrusel-prev");
+            const btnNext = document.getElementById("btn-carrusel-next");
+            if (btnPrev) {
+                btnPrev.addEventListener("click", () => {
+                    mostrarSlide(indiceSlide - 1);
+                    iniciarAutoCarrusel();
+                });
+            }
+            if (btnNext) {
+                btnNext.addEventListener("click", () => {
+                    mostrarSlide(indiceSlide + 1);
+                    iniciarAutoCarrusel();
+                });
+            }
+            puntos.forEach(p => {
+                p.addEventListener("click", () => {
+                    mostrarSlide(Number(p.getAttribute("data-slide")) || 0);
+                    iniciarAutoCarrusel();
+                });
+            });
+            if (bannerEl) {
+                bannerEl.addEventListener("mouseenter", detenerAutoCarrusel);
+                bannerEl.addEventListener("mouseleave", iniciarAutoCarrusel);
+                iniciarAutoCarrusel();
+            }
+
+            const filtrosEl = document.getElementById("filtros-rubro");
+            const contenedorEl = document.getElementById("contenedor-rubros");
+            let rubroActual = "TODOS";
+
+            const opciones = [{ id: "TODOS", titulo: "Todos" }, ...RUBROS_CORRALON];
+
+            filtrosEl.innerHTML = opciones.map(op => `
+                <button type="button" class="btn-filtro ${op.id === rubroActual ? "activo" : ""}" data-id="${op.id}">
+                    ${op.titulo}
+                </button>
+            `).join("");
+
+            function pintarRubros() {
+                const visibles = rubroActual === "TODOS"
+                    ? RUBROS_CORRALON
+                    : RUBROS_CORRALON.filter(r => r.id === rubroActual);
+
+                contenedorEl.innerHTML = visibles.map(r => `
+                    <article class="tarjeta">
+                        <i class="fas ${r.icono}"></i>
+                        <h3>${r.titulo}</h3>
+                        <p>${r.resumen}</p>
+                        <ul class="lista-rubro">
+                            ${r.items.map(item => `<li>${item}</li>`).join("")}
+                        </ul>
+                        <a href="cotizador.html?rubro=${encodeURIComponent(r.id)}" class="enlace-cotizar">
+                            Ver precios y cotizar <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </article>
+                `).join("");
+            }
+
+            filtrosEl.addEventListener("click", (e) => {
+                const btn = e.target.closest(".btn-filtro");
+                if (!btn) return;
+                rubroActual = btn.getAttribute("data-id");
+                document.querySelectorAll(".btn-filtro").forEach(b => {
+                    b.classList.toggle("activo", b.getAttribute("data-id") === rubroActual);
+                });
+                pintarRubros();
+            });
+
+            pintarRubros();
+        });
+    </script>
+</body>
+</html>

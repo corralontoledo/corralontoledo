@@ -1,0 +1,3037 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios y Cotizador | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .banner-carrusel {
+            position: relative;
+            width: 100%;
+            height: 270px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 26px;
+            border: 1px solid var(--borde);
+            background: linear-gradient(135deg, #10141c 0%, #1b2230 100%);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+        }
+        .carrusel-pista {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+        .carrusel-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.55s ease, visibility 0.55s ease;
+            display: flex;
+            align-items: center;
+        }
+        .carrusel-slide.activo {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+        .carrusel-slide img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .carrusel-velo {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(9, 12, 17, 0.90) 0%,
+                rgba(9, 12, 17, 0.68) 55%,
+                rgba(9, 12, 17, 0.35) 100%
+            );
+            z-index: 1;
+        }
+        .carrusel-contenido {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+            padding: 0 56px;
+        }
+        .carrusel-etiqueta {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.18);
+            color: var(--acento);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+        .carrusel-contenido h2 {
+            font-size: clamp(1.35rem, 2.5vw, 2rem);
+            line-height: 1.18;
+            color: #ffffff;
+            margin: 0 0 8px;
+            font-weight: 800;
+        }
+        .carrusel-contenido p {
+            font-size: 0.92rem;
+            line-height: 1.45;
+            color: #cbd5e1;
+            margin: 0 0 14px;
+        }
+        .carrusel-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--acento);
+            color: #0b0d10;
+            font-weight: 800;
+            font-size: 0.84rem;
+            padding: 9px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .carrusel-btn:hover {
+            background-color: var(--acento-hover);
+            transform: translateY(-1px);
+        }
+        .carrusel-flecha {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 3;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background-color: rgba(11, 13, 16, 0.65);
+            color: #ffffff;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            transition: all 0.2s ease;
+        }
+        .carrusel-flecha:hover {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border-color: var(--acento);
+        }
+        .carrusel-flecha.prev {
+            left: 14px;
+        }
+        .carrusel-flecha.next {
+            right: 14px;
+        }
+        .carrusel-indicadores {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+            display: flex;
+            gap: 8px;
+        }
+        .carrusel-punto {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background-color: rgba(255, 255, 255, 0.35);
+            cursor: pointer;
+            transition: width 0.25s ease, background-color 0.25s ease;
+        }
+        .carrusel-punto.activo {
+            width: 24px;
+            background-color: var(--acento);
+        }
+
+        .seccion-bloque {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 26px;
+        }
+        .seccion-bloque-destacada {
+            border-color: var(--acento);
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+        }
+        .cabecera-bloque {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borde);
+        }
+        .cabecera-bloque h3 {
+            font-size: 1.08rem;
+            color: var(--acento);
+            margin: 0;
+        }
+        .cabecera-bloque span.badge-paso {
+            background-color: rgba(245, 158, 11, 0.16);
+            color: var(--acento);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            padding: 4px 10px;
+            border-radius: 999px;
+        }
+        .asistente-obra p {
+            font-size: 0.86rem;
+            color: var(--texto-suave);
+            margin-bottom: 14px;
+        }
+        .tabs-rubro-calc {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tab-calc {
+            background-color: var(--superficie-2);
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            padding: 9px 15px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .tab-calc.activo {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border-color: var(--acento);
+        }
+        .form-obra {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+        .form-obra label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--texto-suave);
+            margin-bottom: 5px;
+        }
+        .alero-box {
+            margin-top: 12px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            background-color: var(--superficie-2);
+            border: 1px solid var(--borde);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+        .alero-check {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--texto);
+            cursor: pointer;
+            margin: 0;
+        }
+        .alero-check input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--acento);
+            cursor: pointer;
+        }
+        .alero-medida-wrap {
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+        .alero-medida-wrap.visible {
+            display: inline-flex;
+        }
+        .nota-regla-seco {
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            margin-top: 10px;
+            background-color: rgba(245, 158, 11, 0.08);
+            border-left: 3px solid var(--acento);
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+        .resultado-obra {
+            margin-top: 18px;
+            padding-top: 16px;
+            border-top: 1px dashed var(--borde);
+            display: none;
+        }
+        .resultado-obra ul {
+            list-style: none;
+            margin: 10px 0 14px;
+            font-size: 0.88rem;
+            color: #e2e8f0;
+        }
+        .resultado-obra li {
+            padding: 5px 0;
+        }
+        .resultado-obra li::before {
+            content: "• ";
+            color: var(--acento);
+            font-weight: bold;
+        }
+        .esquema-wrap {
+            margin: 14px 0 16px;
+        }
+        .esquema-barra {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            max-width: 760px;
+        }
+        .esquema-acciones {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .btn-girar-sentido {
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .btn-girar-sentido:hover {
+            border-color: var(--acento);
+            color: var(--acento);
+        }
+        .leyenda-esquema {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+            margin-top: 10px;
+            max-width: 760px;
+        }
+        .leyenda-esquema span strong {
+            color: var(--texto);
+        }
+        .muestra-color {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 2px;
+            vertical-align: -1px;
+            margin-right: 4px;
+            border: 1px solid rgba(15, 23, 42, 0.35);
+        }
+        #canvas-esquema-obra {
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            display: block;
+            cursor: zoom-in;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        #canvas-esquema-obra:hover {
+            border-color: var(--acento);
+            box-shadow: 0 4px 16px rgba(245, 158, 11, 0.2);
+        }
+        .tip-zoom {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            margin-top: 6px;
+        }
+
+        .modal-esquema {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background-color: rgba(2, 6, 23, 0.86);
+            backdrop-filter: blur(4px);
+            padding: 18px;
+            overflow-y: auto;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-esquema.abierto {
+            display: flex;
+        }
+        .modal-esquema-caja {
+            background-color: var(--superficie);
+            border: 1px solid var(--acento);
+            border-radius: 12px;
+            width: 100%;
+            max-width: 1080px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+        }
+        .modal-esquema-cab {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--borde);
+            flex-wrap: wrap;
+        }
+        .modal-esquema-cab h4 {
+            margin: 0;
+            color: var(--acento);
+            font-size: 1rem;
+        }
+        .btn-cerrar-modal {
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            padding: 7px 13px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.84rem;
+            cursor: pointer;
+        }
+        .btn-cerrar-modal:hover {
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+        #canvas-esquema-hd {
+            width: 100%;
+            height: auto;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            display: block;
+        }
+        .modal-esquema-pie {
+            margin-top: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: var(--texto-suave);
+        }
+
+        .buscador-destacado {
+            background-color: rgba(245, 158, 11, 0.06);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .buscador-titulo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--texto);
+            margin-bottom: 10px;
+        }
+        .buscador-titulo i {
+            color: var(--acento);
+        }
+        .controles-cotizador {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .campo-texto, .campo-select {
+            background-color: var(--superficie);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 11px 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .campo-texto {
+            flex: 1;
+            min-width: 240px;
+            background-color: #161b24;
+            border: 2px solid var(--acento);
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.16);
+        }
+        .campo-texto:focus {
+            background-color: #1b2230;
+            border-color: var(--acento-hover);
+            box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.28);
+        }
+        .campo-select:focus {
+            border-color: var(--acento);
+        }
+        .layout-presupuesto {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 24px;
+            align-items: start;
+        }
+        .tabla-wrap {
+            overflow-x: auto;
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+        }
+        .aviso-busqueda-oculta {
+            padding: 30px 20px;
+            text-align: center;
+            color: var(--texto-suave);
+            font-size: 0.92rem;
+        }
+        .aviso-busqueda-oculta i {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--acento);
+            margin-bottom: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background-color: var(--superficie-2);
+            color: var(--texto-suave);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--borde);
+        }
+        td {
+            padding: 13px 14px;
+            border-bottom: 1px solid var(--borde);
+            font-size: 0.9rem;
+        }
+        .rubro-tag {
+            background-color: rgba(245, 158, 11, 0.14);
+            color: var(--acento);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .cant-box {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            background-color: var(--fondo);
+            overflow: hidden;
+        }
+        .cant-box button {
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: none;
+            width: 28px;
+            height: 28px;
+            font-weight: 800;
+            cursor: pointer;
+        }
+        .cant-box button:hover {
+            background-color: var(--acento);
+            color: #0b0d10;
+        }
+        .cant-box span {
+            min-width: 30px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.88rem;
+        }
+        .resumen-box {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 20px;
+            position: sticky;
+            top: 90px;
+        }
+        .resumen-box h3 {
+            font-size: 1.1rem;
+            margin-bottom: 14px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--borde);
+        }
+        .resumen-campos {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .resumen-campos label {
+            font-size: 0.75rem;
+            color: var(--texto-suave);
+            margin-top: 2px;
+        }
+        .resumen-campos input {
+            background-color: var(--fondo);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 9px 12px;
+            font-family: inherit;
+            font-size: 0.86rem;
+        }
+        .resumen-campos input:focus {
+            border-color: var(--acento);
+            outline: none;
+        }
+        .items-resumen {
+            max-height: 230px;
+            overflow-y: auto;
+            margin-bottom: 14px;
+            font-size: 0.86rem;
+        }
+        .fila-resumen {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px dashed var(--borde);
+        }
+        .fila-resumen small {
+            display: block;
+            color: var(--texto-suave);
+        }
+        .total-panel {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--superficie-2);
+            padding: 13px 14px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+        }
+        .total-panel strong {
+            font-size: 1.25rem;
+            color: var(--acento);
+        }
+        .btn-wsp {
+            width: 100%;
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .btn-wsp:hover {
+            background-color: #15803d;
+        }
+        .btn-pdf {
+            width: 100%;
+            background-color: var(--acento);
+            color: #0b0d10;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            margin-bottom: 8px;
+        }
+        .btn-pdf:hover {
+            background-color: var(--acento-hover);
+        }
+        .btn-vaciar {
+            width: 100%;
+            background-color: transparent;
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            padding: 8px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+        .aviso-cot {
+            font-size: 0.75rem;
+            color: var(--texto-suave);
+            line-height: 1.4;
+        }
+        .footer-marca {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+        .footer-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 6px;
+            background-color: #ffffff;
+            padding: 3px;
+        }
+        @media (max-width: 920px) {
+            .layout-presupuesto {
+                grid-template-columns: 1fr;
+            }
+            .resumen-box {
+                position: static;
+            }
+        }
+        @media (max-width: 640px) {
+            .banner-carrusel {
+                height: 230px;
+            }
+            .carrusel-contenido {
+                padding: 0 46px 0 20px;
+            }
+            .carrusel-contenido p {
+                font-size: 0.84rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img id="logo-corralon" src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS.</h1>
+                    <span>Materiales de Construcción y Ferretería</span>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="../index.html">Inicio</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="cotizador.html" class="activo">Precios y Cotizador</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a href="cotizador.html" class="btn-nav">
+                <i class="fas fa-file-invoice-dollar"></i> Cotizar (<span id="badge-cant">0</span>)
+            </a>
+        </div>
+    </header>
+
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="banner-carrusel" id="banner-carrusel" aria-label="Cálculo y cotización de obra">
+                <div class="carrusel-pista">
+                    <div class="carrusel-slide activo">
+                        <img src="../img/cot-losa.jpg" alt="Cálculo de losa y materiales estructurales" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Calculador de Obra</span>
+                            <h2>Ingresá tus medidas y obtené una estimación rápida</h2>
+                            <p>Calculá materiales para losa, paredes, carpetas, construcción en seco o pintura con esquema visual.</p>
+                            <a href="#calculador-obra" class="carrusel-btn"><i class="fas fa-ruler-combined"></i> Calcular materiales</a>
+                        </div>
+                    </div>
+
+                    <div class="carrusel-slide">
+                        <img src="../img/cot-seco.jpg" alt="Cómputo de materiales para construcción en seco" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Precios por Ítem</span>
+                            <h2>Buscá materiales puntuales y armá tu pedido</h2>
+                            <p>Consultá precios desde el buscador, ajustá cantidades y mirá el total estimado al instante.</p>
+                            <a href="#buscador-precios" class="carrusel-btn"><i class="fas fa-search-dollar"></i> Buscar en lista</a>
+                        </div>
+                    </div>
+
+                    <div class="carrusel-slide">
+                        <img src="../img/cot-presupuesto.jpg" alt="Envío de presupuesto por WhatsApp o descarga en PDF" onerror="this.style.display='none'">
+                        <div class="carrusel-velo"></div>
+                        <div class="carrusel-contenido">
+                            <span class="carrusel-etiqueta">Presupuesto en PDF y WhatsApp</span>
+                            <h2>Compartí o descargá tu cotización estimativa</h2>
+                            <p>Generá el comprobante orientativo en PDF o enviá el detalle directo por WhatsApp al corralón.</p>
+                            <a href="#contacto" class="carrusel-btn"><i class="fab fa-whatsapp"></i> Contacto y horarios</a>
+                        </div>
+                    </div>
+                </div>
+
+                <button type="button" class="carrusel-flecha prev" id="btn-carrusel-prev" aria-label="Diapositiva anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button type="button" class="carrusel-flecha next" id="btn-carrusel-next" aria-label="Siguiente diapositiva">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+
+                <div class="carrusel-indicadores" id="carrusel-indicadores">
+                    <button type="button" class="carrusel-punto activo" data-slide="0" aria-label="Ir a diapositiva 1"></button>
+                    <button type="button" class="carrusel-punto" data-slide="1" aria-label="Ir a diapositiva 2"></button>
+                    <button type="button" class="carrusel-punto" data-slide="2" aria-label="Ir a diapositiva 3"></button>
+                </div>
+            </div>
+
+            <div class="titulo-seccion">
+                <span>Presupuesto estimativo</span>
+                <h2>Lista de Precios y Cotizador</h2>
+            </div>
+
+            <div class="seccion-bloque asistente-obra" id="calculador-obra">
+                <div class="cabecera-bloque">
+                    <h3><i class="fas fa-ruler-combined"></i> 1. Calculador por Trabajo y Superficie</h3>
+                    <span class="badge-paso">Cálculo orientativo</span>
+                </div>
+                <p>Elegí el rubro, el tipo de trabajo o ambiente e ingresá las medidas en metros para calcular los materiales según los productos cargados en Admin.</p>
+
+                <div class="tabs-rubro-calc" id="tabs-calc">
+                    <button type="button" class="tab-calc activo" data-modo="TRADICIONAL">Construcción Tradicional</button>
+                    <button type="button" class="tab-calc" data-modo="SECO">Construcción en Seco</button>
+                    <button type="button" class="tab-calc" data-modo="PINTURA">Pinturería</button>
+                </div>
+
+                <div class="form-obra" id="campos-calc"></div>
+                <div id="nota-calc-extra"></div>
+
+                <div style="margin-top: 14px;">
+                    <button type="button" id="btn-calcular-obra" class="btn-primario" style="border: none; cursor: pointer;">
+                        Calcular Materiales
+                    </button>
+                </div>
+
+                <div id="resultado-obra" class="resultado-obra">
+                    <strong id="titulo-resultado-obra"></strong>
+                    <ul id="lista-sugerida-obra"></ul>
+                    <div class="esquema-wrap" id="bloque-esquema-obra">
+                        <div class="esquema-barra">
+                            <span id="etiqueta-sentido-esquema" style="font-size: 0.82rem; color: var(--texto-suave);">Esquema dinámico</span>
+                            <div class="esquema-acciones">
+                                <button type="button" id="btn-girar-sentido" class="btn-girar-sentido">
+                                    <i class="fas fa-sync-alt"></i> Girar apoyo de viguetas
+                                </button>
+                            </div>
+                        </div>
+                        <canvas id="canvas-esquema-obra" width="760" height="380" title="Clic en la imagen para ver más grande"></canvas>
+                        <div class="tip-zoom"><i class="fas fa-info-circle"></i> Hacé clic en la imagen para verla más grande.</div>
+                        <div class="leyenda-esquema" id="leyenda-esquema"></div>
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                        <button type="button" id="btn-cargar-sugerencia" class="btn-wsp" style="width: auto; margin: 0;">
+                            <i class="fas fa-cart-plus"></i> Pasar sugerencia al cotizador
+                        </button>
+                        <span id="msg-cargado-obra" style="font-size: 0.82rem; color: #4ade80; font-weight: 700;"></span>
+                        <span style="font-size: 0.76rem; color: var(--texto-suave);">* Estimación orientativa sujeta a cálculo técnico y mermas de obra.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="seccion-bloque seccion-bloque-destacada" id="buscador-precios">
+                <div class="cabecera-bloque">
+                    <h3><i class="fas fa-search-dollar"></i> 2. Buscador de Precios y Armado de Presupuesto</h3>
+                    <span class="badge-paso">Lista de precios</span>
+                </div>
+
+                <div class="buscador-destacado">
+                    <div class="buscador-titulo">
+                        <i class="fas fa-keyboard"></i>
+                        <span>Escribí aquí el material que necesitás (mínimo 3 letras) o filtrá por rubro:</span>
+                    </div>
+                    <div class="controles-cotizador">
+                        <input type="text" id="buscar-prod" class="campo-texto" placeholder="Escribí acá: placa, solera, montante, cemento, cal, látex...">
+                        <select id="sel-rubro" class="campo-select">
+                            <option value="TODOS">Todos los rubros</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="layout-presupuesto">
+                    <div class="tabla-wrap" id="contenedor-tabla-busqueda">
+                        <div class="aviso-busqueda-oculta" id="aviso-oculto">
+                            <i class="fas fa-search"></i>
+                            Escribí al menos <strong>3 letras</strong> en la barra dorada de arriba (por ejemplo: <strong>placa</strong>, <strong>cem</strong>, <strong>cal</strong> o <strong>látex</strong>) para ver los precios y sumar cantidades.
+                        </div>
+                        <table id="tabla-resultados" style="display: none;">
+                            <thead>
+                                <tr>
+                                    <th>Cód.</th>
+                                    <th>Material</th>
+                                    <th>Rubro</th>
+                                    <th>Precio</th>
+                                    <th>Cantidad</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cuerpo-tabla"></tbody>
+                        </table>
+                    </div>
+
+                    <aside class="resumen-box">
+                        <h3><i class="fas fa-file-invoice"></i> Tu Cotización</h3>
+                        <div class="resumen-campos">
+                            <label for="nombre-cliente">Nombre o empresa de quien envía</label>
+                            <input type="text" id="nombre-cliente" placeholder="Ej: Juan Pérez / Obra Centro">
+
+                            <label for="celular-cliente">Celular de contacto (obligatorio)*</label>
+                            <input type="tel" id="celular-cliente" placeholder="Ej: 3804123456" required>
+
+                            <label for="obra-cliente">Obra o lugar de entrega (opcional)</label>
+                            <input type="text" id="obra-cliente" placeholder="Ej: B° Vargas / Av. Ortiz de Ocampo">
+                        </div>
+
+                        <div id="lista-cotizacion" class="items-resumen">
+                            <p style="color: var(--texto-suave); text-align: center; padding: 18px 8px;">
+                                Buscá por descripción (3+ letras) o usá el Calculador para armar tu presupuesto.
+                            </p>
+                        </div>
+
+                        <div class="total-panel">
+                            <span>Total estimado:</span>
+                            <strong id="total-estimado">$0</strong>
+                        </div>
+
+                        <button type="button" id="btn-wsp" class="btn-wsp">
+                            <i class="fab fa-whatsapp"></i> Enviar por WhatsApp
+                        </button>
+                        <button type="button" id="btn-descargar" class="btn-pdf">
+                            <i class="fas fa-download"></i> Descargar Cotización (PDF)
+                        </button>
+                        <button type="button" id="btn-vaciar" class="btn-vaciar">Vaciar cotización</button>
+                        <p class="aviso-cot">* Celular obligatorio para seguimiento y asesoramiento. Valores estimativos sujetos a actualización.</p>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div id="modal-esquema-hd" class="modal-esquema" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-hd">
+        <div class="modal-esquema-caja">
+            <div class="modal-esquema-cab">
+                <h4 id="titulo-modal-hd"><i class="fas fa-expand"></i> Vista Previa Detallada del Esquema</h4>
+                <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                    <button type="button" id="btn-girar-hd" class="btn-girar-sentido">
+                        <i class="fas fa-sync-alt"></i> Girar apoyo de viguetas
+                    </button>
+                    <button type="button" id="btn-cerrar-hd" class="btn-cerrar-modal">
+                        <i class="fas fa-times"></i> Cerrar
+                    </button>
+                </div>
+            </div>
+            <canvas id="canvas-esquema-hd" width="1280" height="640"></canvas>
+            <div class="modal-esquema-pie">
+                <span id="leyenda-fija-modal-hd"><strong>Gris / Oscuro:</strong> Viguetas (V1..Vn)  |  <strong>Ámbar / Celeste:</strong> Ladrillos (1..N)  |  <strong>Verde:</strong> Malla (M1..Mn)</span>
+                <span id="leyenda-modal-hd"></span>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contacto" class="footer">
+        <div class="contenedor footer-contenido">
+            <div>
+                <div class="footer-marca">
+                    <img src="../img/logo.png" alt="Logo Corralón Toledo" class="footer-logo" onerror="this.style.display='none'">
+                    <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
+                </div>
+                <p>Materiales de Construcción y Ferretería en General</p>
+            </div>
+            <div>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
+                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
+            </div>
+        </div>
+        <div class="contenedor footer-pie">
+            <p>
+                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
+                <a href="admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script src="../js/datos.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const bannerEl = document.getElementById("banner-carrusel");
+            const slides = bannerEl ? [...bannerEl.querySelectorAll(".carrusel-slide")] : [];
+            const puntos = bannerEl ? [...bannerEl.querySelectorAll(".carrusel-punto")] : [];
+            let indiceSlide = 0;
+            let timerCarrusel = null;
+
+            function mostrarSlide(idx) {
+                if (!slides.length) return;
+                indiceSlide = ((idx % slides.length) + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle("activo", i === indiceSlide));
+                puntos.forEach((p, i) => p.classList.toggle("activo", i === indiceSlide));
+            }
+
+            function iniciarAutoCarrusel() {
+                detenerAutoCarrusel();
+                if (slides.length > 1) {
+                    timerCarrusel = setInterval(() => mostrarSlide(indiceSlide + 1), 6000);
+                }
+            }
+
+            function detenerAutoCarrusel() {
+                if (timerCarrusel) {
+                    clearInterval(timerCarrusel);
+                    timerCarrusel = null;
+                }
+            }
+
+            const btnPrev = document.getElementById("btn-carrusel-prev");
+            const btnNext = document.getElementById("btn-carrusel-next");
+            if (btnPrev) {
+                btnPrev.addEventListener("click", () => {
+                    mostrarSlide(indiceSlide - 1);
+                    iniciarAutoCarrusel();
+                });
+            }
+            if (btnNext) {
+                btnNext.addEventListener("click", () => {
+                    mostrarSlide(indiceSlide + 1);
+                    iniciarAutoCarrusel();
+                });
+            }
+            puntos.forEach(p => {
+                p.addEventListener("click", () => {
+                    mostrarSlide(Number(p.getAttribute("data-slide")) || 0);
+                    iniciarAutoCarrusel();
+                });
+            });
+            if (bannerEl) {
+                bannerEl.addEventListener("mouseenter", detenerAutoCarrusel);
+                bannerEl.addEventListener("mouseleave", iniciarAutoCarrusel);
+                iniciarAutoCarrusel();
+            }
+
+            const CLAVE_STORAGE = "corralon_precios_v1";
+            const CLAVE_PRESUPUESTOS = "corralon_presupuestos_v1";
+            const NUMERO_WSP = "5493804205215";
+
+            const RUBROS_FALLBACK = [
+                { id: "TRADICIONAL", titulo: "Construcción Tradicional" },
+                { id: "SECO", titulo: "Construcción en Seco" },
+                { id: "PINTURA", titulo: "Pinturería" },
+                { id: "HIERROS", titulo: "Hierros y Viguetas" },
+                { id: "LADRILLOS", titulo: "Ladrillos" }
+            ];
+            const listaRubros = (typeof RUBROS_CORRALON !== "undefined" && Array.isArray(RUBROS_CORRALON))
+                ? RUBROS_CORRALON
+                : RUBROS_FALLBACK;
+            const listaBase = (typeof PRODUCTOS_BASE !== "undefined" && Array.isArray(PRODUCTOS_BASE))
+                ? PRODUCTOS_BASE
+                : [];
+
+            const MEDIDAS_VIGUETA_TENSOLITE = [
+                1.00, 1.20, 1.40, 1.60, 1.80, 2.00, 2.20, 2.40, 2.60, 2.80,
+                3.00, 3.20, 3.40, 3.60, 3.80, 4.00, 4.20, 4.40, 4.60, 4.80,
+                5.00, 5.20, 5.40, 5.60, 5.80, 6.00, 6.20, 6.40, 6.60, 6.80, 7.00
+            ];
+            const SEPARACION_VIGUETAS_M = 0.50;
+            const RAPILOSAS_POR_M2 = 9;
+            const TERGOPOL_POR_M2 = 2.5;
+            const AREA_MALLA_3X2 = 6.0;
+            const AREA_MALLA_6X2 = 12.0;
+            const KG_CEMENTO_POR_M2_LOSA = 325;
+            const KG_BOLSA_CEMENTO = 25;
+
+            const rawGuardados = localStorage.getItem(CLAVE_STORAGE);
+            let productos = [];
+            if (rawGuardados !== null) {
+                try {
+                    const parsed = JSON.parse(rawGuardados);
+                    productos = Array.isArray(parsed) ? parsed : [...listaBase];
+                } catch (e) {
+                    productos = [...listaBase];
+                }
+            } else {
+                productos = [...listaBase];
+            }
+
+            let carrito = {};
+            let ultimaSugerencia = [];
+            let ultimoCalculoEsquema = null;
+            let modoCalc = "TRADICIONAL";
+
+            const selRubro = document.getElementById("sel-rubro");
+            const buscarProd = document.getElementById("buscar-prod");
+            const cuerpoTabla = document.getElementById("cuerpo-tabla");
+            const tablaResultados = document.getElementById("tabla-resultados");
+            const avisoOculto = document.getElementById("aviso-oculto");
+            const camposCalc = document.getElementById("campos-calc");
+            const notaCalcExtra = document.getElementById("nota-calc-extra");
+            const msgCargadoObra = document.getElementById("msg-cargado-obra");
+            const bloqueEsquemaObra = document.getElementById("bloque-esquema-obra");
+            const modalEsquemaHd = document.getElementById("modal-esquema-hd");
+            const leyendaFijaModalHd = document.getElementById("leyenda-fija-modal-hd");
+
+            listaRubros.forEach(r => {
+                const opt = document.createElement("option");
+                opt.value = r.id;
+                opt.textContent = r.titulo;
+                selRubro.appendChild(opt);
+            });
+
+            const params = new URLSearchParams(window.location.search);
+            const rubroUrl = params.get("rubro");
+            if (rubroUrl && [...selRubro.options].some(o => o.value === rubroUrl)) {
+                selRubro.value = rubroUrl;
+            }
+
+            function formatoPesos(n) {
+                return "$" + Number(n || 0).toLocaleString("es-AR");
+            }
+
+            function normalizar(str) {
+                return String(str || "")
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .trim();
+            }
+
+            function buscarProductoReal(criterio) {
+                if (!Array.isArray(productos) || !productos.length) return null;
+                const rubrosPref = criterio.rubros || [];
+                const tokens = (criterio.palabras || []).map(normalizar).filter(Boolean);
+                const excluidos = (criterio.excluir || []).map(normalizar).filter(Boolean);
+
+                const candidatos = productos.filter(p => {
+                    const nombreNorm = normalizar(p.nombre);
+                    const codNorm = normalizar(p.codigo);
+                    const textoCompleto = `${nombreNorm} ${codNorm}`;
+                    const rubroOk = !rubrosPref.length || rubrosPref.includes(p.rubro);
+                    const sinExcluidos = !excluidos.some(ex => textoCompleto.includes(ex));
+                    return rubroOk && sinExcluidos;
+                });
+
+                const pool = candidatos.length ? candidatos : productos.filter(p => {
+                    const textoCompleto = `${normalizar(p.nombre)} ${normalizar(p.codigo)}`;
+                    return !excluidos.some(ex => textoCompleto.includes(ex));
+                });
+
+                if (!tokens.length) return pool[0] || null;
+
+                let mejorProd = null;
+                let mejorPuntaje = -1;
+
+                pool.forEach(p => {
+                    const nombreNorm = normalizar(p.nombre);
+                    const codNorm = normalizar(p.codigo);
+                    const textoCompleto = `${nombreNorm} ${codNorm}`;
+                    let puntaje = 0;
+
+                    tokens.forEach(tok => {
+                        if (nombreNorm.includes(tok)) puntaje += 3;
+                        else if (textoCompleto.includes(tok)) puntaje += 1;
+                    });
+
+                    if (criterio.medidaRef) {
+                        const medStr = String(criterio.medidaRef.toFixed(2));
+                        const medCorto = String(criterio.medidaRef).replace(".", ",");
+                        const medPunto = String(criterio.medidaRef);
+                        if (
+                            nombreNorm.includes(medStr) ||
+                            nombreNorm.includes(medCorto) ||
+                            nombreNorm.includes(medPunto)
+                        ) {
+                            puntaje += 5;
+                        }
+                    }
+
+                    if (puntaje > mejorPuntaje) {
+                        mejorPuntaje = puntaje;
+                        mejorProd = p;
+                    }
+                });
+
+                return mejorPuntaje > 0 ? mejorProd : null;
+            }
+
+            function limpiarCelular(raw) {
+                return String(raw || "").replace(/\D/g, "");
+            }
+
+            function leerMedidaInput(id) {
+                const el = document.getElementById(id);
+                if (!el) return 0;
+                const val = parseFloat(String(el.value).replace(",", "."));
+                return Number.isFinite(val) ? val : 0;
+            }
+
+            function seleccionarMedidaTensolite(largoLuz) {
+                const encontrada = MEDIDAS_VIGUETA_TENSOLITE.find(m => m + 1e-6 >= largoLuz);
+                if (encontrada) {
+                    return { medida: encontrada, excedeMaximo: false };
+                }
+                return { medida: 7.00, excedeMaximo: true };
+            }
+
+            function calcularCantidadesLosa(m1, m2, sentido, losaOpts = {}) {
+                const tieneAlero = Boolean(losaOpts.tieneAlero);
+                const aleroM = tieneAlero ? Math.max(0, Number(losaOpts.aleroM) || 0) : 0;
+                const tipoLadrillo = losaOpts.tipoLadrillo === "TERGOPOL" ? "TERGOPOL" : "RAPILOSA";
+
+                const tramoAleroH = sentido === "HORIZONTAL" ? aleroM : 0;
+                const tramoAleroV = sentido === "VERTICAL" ? aleroM : 0;
+                const anchoTotal = m1 + tramoAleroH;
+                const largoTotal = m2 + tramoAleroV;
+
+                const sup = Math.max(0.25, anchoTotal * largoTotal);
+                const largoLuz = sentido === "HORIZONTAL" ? anchoTotal : largoTotal;
+                const tramoReparto = sentido === "HORIZONTAL" ? largoTotal : anchoTotal;
+
+                const viguetaInfo = seleccionarMedidaTensolite(largoLuz);
+                const cantViguetas = Math.max(2, Math.floor(tramoReparto / SEPARACION_VIGUETAS_M) + 1);
+
+                const esTergopol = tipoLadrillo === "TERGOPOL";
+                const cantLadrillos = esTergopol
+                    ? Math.max(1, Math.ceil(sup * TERGOPOL_POR_M2))
+                    : Math.max(1, Math.ceil(sup * RAPILOSAS_POR_M2));
+                const etiquetaLadrillo = esTergopol
+                    ? "Ladrillos tergopol (12×40×100 cm)"
+                    : "Ladrillos rapilosa (12,2×40×25 cm)";
+
+                const usarMallaGrande = sup >= 12;
+                const cantMallas = usarMallaGrande
+                    ? Math.max(1, Math.ceil(sup / AREA_MALLA_6X2))
+                    : Math.max(1, Math.ceil(sup / AREA_MALLA_3X2));
+                const etiquetaMalla = usarMallaGrande
+                    ? "Malla 6,00×2,00 m (hierro 5,2)"
+                    : "Malla 3,00×2,00 m (hierro 4,2)";
+
+                const cantCemento = Math.max(1, Math.ceil((sup * KG_CEMENTO_POR_M2_LOSA) / KG_BOLSA_CEMENTO));
+                const cantArena = Math.max(1, Math.ceil(sup * 0.06));
+
+                return {
+                    sup,
+                    m1Base: m1,
+                    m2Base: m2,
+                    anchoTotal,
+                    largoTotal,
+                    tieneAlero,
+                    aleroM,
+                    tipoLadrillo,
+                    etiquetaLadrillo,
+                    largoLuz,
+                    tramoReparto,
+                    medidaTensolite: viguetaInfo.medida,
+                    excedeMaximo: viguetaInfo.excedeMaximo,
+                    cantViguetas,
+                    cantLadrillos,
+                    cantMallas,
+                    etiquetaMalla,
+                    usarMallaGrande,
+                    cantCemento,
+                    cantArena
+                };
+            }
+
+            function calcularMaterialesSeco(opts) {
+                const {
+                    sistema,
+                    ambiente,
+                    caras,
+                    codPlaca,
+                    perfilEsp,
+                    a,
+                    b,
+                    aberturasM2
+                } = opts;
+
+                const supBruta = Math.max(0.25, a * b);
+                const aplicaDescuento = aberturasM2 >= 4;
+                const descAberturas = aplicaDescuento
+                    ? Math.min(supBruta * 0.75, aberturasM2)
+                    : 0;
+                const supNeta = Math.max(0.25, supBruta - descAberturas);
+                const perimetro = 2 * (a + b);
+
+                const esPared = sistema === "PARED";
+                const esCielorraso = sistema === "CIELORRASO";
+                const esPvcDesmontable = codPlaca === "PVC60";
+                const esExterior = codPlaca === "SUP06" || codPlaca === "SUP08" || ambiente === "REV_EXT" || ambiente === "CIE_EXT";
+
+                const cantCaras = esPared ? (caras === "1" ? 1 : 2) : 1;
+                const perfil = perfilEsp === "70" ? "70" : "35";
+                const largoPerfilM = 2.60;
+
+                const supPlacasTotal = supNeta * cantCaras;
+                const areaUnidadPlaca = 2.88;
+                const cantPlacas = Math.max(1, Math.ceil((supPlacasTotal / areaUnidadPlaca) * 1.05));
+
+                const criteriosPlaca = {
+                    PLA12: { palabras: ["placa", "yeso", "12.5"], excluir: ["antihumedad", "pvc", "superboard"], label: "Placa Yeso 12,5 mm" },
+                    PLAH12: { palabras: ["placa", "antihumedad", "12.5"], excluir: ["pvc", "superboard"], label: "Placa Yeso Antihumedad 12,5 mm" },
+                    PLA095: { palabras: ["placa", "yeso", "9.5"], excluir: ["antihumedad", "pvc", "superboard"], label: "Placa Yeso 9,5 mm" },
+                    PVC60: { palabras: ["placa", "pvc", "60"], excluir: [], label: "Placa Cielorraso PVC 60×60" },
+                    SUP08: { palabras: ["superboard", "8"], excluir: [], label: "Placa Superboard 8 mm" },
+                    SUP06: { palabras: ["superboard", "6"], excluir: [], label: "Placa Superboard 6 mm" }
+                };
+
+                const montantes = esCielorraso
+                    ? Math.max(2, Math.ceil((b / 0.40) * (a / largoPerfilM)))
+                    : Math.max(2, Math.ceil(a / 0.40) + 1);
+
+                const soleras = esCielorraso
+                    ? Math.max(2, Math.ceil(perimetro / largoPerfilM))
+                    : Math.max(2, Math.ceil((a * 2) / largoPerfilM));
+
+                const bunas = Math.max(1, Math.ceil(perimetro / largoPerfilM));
+
+                const metrosJunta = esPvcDesmontable ? 0 : Math.ceil(supNeta * (cantCaras === 2 ? 3.5 : 1.8));
+                const usaCinta90 = metrosJunta > 20;
+                const cantCinta = metrosJunta > 0
+                    ? (usaCinta90 ? Math.max(1, Math.ceil(metrosJunta / 90)) : Math.max(1, Math.ceil(metrosJunta / 20)))
+                    : 0;
+
+                const kgMasilla = esPvcDesmontable ? 0 : Math.ceil(supNeta * (cantCaras === 2 ? 2.0 : 1.0));
+                let cantMasilla = Math.max(1, Math.ceil(kgMasilla / 7));
+                let critMasilla = { palabras: ["masilla", "7"], excluir: ["32"], label: `Masilla x 7 kg (~${kgMasilla} kg)` };
+                if (kgMasilla > 32) {
+                    cantMasilla = Math.max(1, Math.ceil(kgMasilla / 32));
+                    critMasilla = { palabras: ["masilla", "32"], excluir: [], label: `Masilla x 32 kg (~${kgMasilla} kg)` };
+                } else if (kgMasilla > 14) {
+                    cantMasilla = Math.max(1, Math.ceil(kgMasilla / 10));
+                    critMasilla = { palabras: ["masilla", "10"], excluir: [], label: `Masilla 10 L (~${kgMasilla} kg)` };
+                }
+
+                const tornillosT1 = Math.max(20, Math.ceil(supNeta * (esPared ? 10 : 6)));
+                const tornillosT2 = esPvcDesmontable ? 0 : Math.max(30, Math.ceil(supPlacasTotal * 15));
+                const fijacionesTaco = Math.max(8, Math.ceil(supNeta * 3.5));
+
+                const cajasT1 = Math.max(1, Math.ceil(tornillosT1 / 200));
+                const cajasT2 = tornillosT2 > 0 ? Math.max(1, Math.ceil(tornillosT2 / 200)) : 0;
+                const bolsasFij = Math.max(1, Math.ceil(fijacionesTaco / 50));
+
+                const critPlacaSel = criteriosPlaca[codPlaca] || criteriosPlaca.PLA12;
+                const items = [
+                    {
+                        criterio: { rubros: ["SECO"], palabras: critPlacaSel.palabras, excluir: critPlacaSel.excluir },
+                        cant: cantPlacas,
+                        textoBase: `${cantPlacas} x ${critPlacaSel.label} (${cantCaras === 2 ? "doble cara" : "1 cara"})`
+                    },
+                    {
+                        criterio: { rubros: ["SECO"], palabras: ["montante", perfil], excluir: [] },
+                        cant: montantes,
+                        textoBase: `${montantes} x Montante ${perfil} mm (c/40 cm)`
+                    },
+                    {
+                        criterio: { rubros: ["SECO"], palabras: ["solera", perfil], excluir: [] },
+                        cant: soleras,
+                        textoBase: `${soleras} x Solera ${perfil} mm`
+                    }
+                ];
+
+                if (esPvcDesmontable) {
+                    const cantLargueros = Math.max(1, Math.ceil((a * Math.ceil(b / 1.20)) / 2.60));
+                    const cantTrav122 = Math.max(2, Math.ceil(supNeta / 0.73));
+                    const cantTrav061 = Math.max(2, Math.ceil(supNeta / 0.73));
+                    items.push(
+                        { criterio: { rubros: ["SECO"], palabras: ["larguero"], excluir: [] }, cant: cantLargueros, textoBase: `${cantLargueros} x Larguero 3,66` },
+                        { criterio: { rubros: ["SECO"], palabras: ["travesano", "1.22"], excluir: [] }, cant: cantTrav122, textoBase: `${cantTrav122} x Travesaño 1,22` },
+                        { criterio: { rubros: ["SECO"], palabras: ["travesano", "0.61"], excluir: [] }, cant: cantTrav061, textoBase: `${cantTrav061} x Travesaño 0,61` },
+                        { criterio: { rubros: ["SECO"], palabras: ["buna"], excluir: [] }, cant: bunas, textoBase: `${bunas} x Buña perimetral` }
+                    );
+                } else {
+                    items.push(
+                        { criterio: { rubros: ["SECO"], palabras: ["buna"], excluir: [] }, cant: bunas, textoBase: `${bunas} x Buña perimetral` },
+                        {
+                            criterio: { rubros: ["SECO"], palabras: ["cinta", usaCinta90 ? "90" : "20"], excluir: [] },
+                            cant: cantCinta,
+                            textoBase: `${cantCinta} x Cinta tramada (~${metrosJunta} ml)`
+                        },
+                        {
+                            criterio: { rubros: ["SECO"], palabras: critMasilla.palabras, excluir: critMasilla.excluir },
+                            cant: cantMasilla,
+                            textoBase: `${cantMasilla} x ${critMasilla.label}`
+                        }
+                    );
+                }
+
+                items.push({
+                    criterio: { rubros: ["SECO"], palabras: ["tornillo", "t1", esExterior ? "mecha" : "aguja"], excluir: [] },
+                    cant: cajasT1,
+                    textoBase: `${cajasT1} x Tornillo T1 (${tornillosT1} u est.)`
+                });
+
+                if (cajasT2 > 0) {
+                    items.push({
+                        criterio: { rubros: ["SECO"], palabras: ["tornillo", "t2"], excluir: [] },
+                        cant: cajasT2,
+                        textoBase: `${cajasT2} x Tornillo T2 (${tornillosT2} u est.)`
+                    });
+                }
+
+                items.push({
+                    criterio: { rubros: ["SECO"], palabras: ["fijacion", "taco", "8"], excluir: [] },
+                    cant: bolsasFij,
+                    textoBase: `${bolsasFij} x Fijaciones taco + tornillo N°8 (${fijacionesTaco} u est.)`
+                });
+
+                return {
+                    items,
+                    supBruta,
+                    supNeta,
+                    descAberturas,
+                    aberturasIngresadas: aberturasM2,
+                    aplicaDescuento,
+                    cantCaras,
+                    cantPlacas,
+                    montantes,
+                    soleras,
+                    tornillosT1,
+                    tornillosT2,
+                    fijacionesTaco
+                };
+            }
+
+            function resolverItemsConCatalogoReal(itemsBase) {
+                return itemsBase.map(entry => {
+                    const prodMatch = buscarProductoReal(entry.criterio);
+                    if (prodMatch) {
+                        return {
+                            codigo: prodMatch.codigo,
+                            nombreReal: prodMatch.nombre,
+                            precioReal: Number(prodMatch.precio) || 0,
+                            cant: entry.cant,
+                            encontrado: true,
+                            texto: `${entry.cant} x ${prodMatch.nombre} [${prodMatch.codigo}]`
+                        };
+                    }
+                    return {
+                        codigo: null,
+                        nombreReal: entry.textoBase,
+                        precioReal: 0,
+                        cant: entry.cant,
+                        encontrado: false,
+                        texto: `${entry.textoBase} — (cargar este producto en Admin)`
+                    };
+                });
+            }
+
+            function armarSugerenciaYCabecera(modo, sub, a, b, sentido, manos, secoOpts, losaOpts) {
+                const sup = a * b;
+                let itemsBase = [];
+                let cabecera = "";
+                let conteos = null;
+
+                if (modo === "TRADICIONAL") {
+                    if (sub === "LOSA") {
+                        const l = calcularCantidadesLosa(a, b, sentido, losaOpts);
+                        conteos = {
+                            viguetas: l.cantViguetas,
+                            medidaTensolite: l.medidaTensolite,
+                            largoLuz: l.largoLuz,
+                            tramoReparto: l.tramoReparto,
+                            excedeMaximo: l.excedeMaximo,
+                            ladrillos: l.cantLadrillos,
+                            tipoLadrillo: l.tipoLadrillo,
+                            etiquetaLadrillo: l.etiquetaLadrillo,
+                            mallas: l.cantMallas,
+                            etiquetaMalla: l.etiquetaMalla,
+                            usarMallaGrande: l.usarMallaGrande,
+                            tieneAlero: l.tieneAlero,
+                            aleroM: l.aleroM,
+                            m1Base: l.m1Base,
+                            m2Base: l.m2Base,
+                            anchoTotal: l.anchoTotal,
+                            largoTotal: l.largoTotal
+                        };
+                        const notaMax = l.excedeMaximo ? " (supera 7,00 m: consultar tramo/apoyo)" : "";
+                        const detAleroVig = l.tieneAlero && l.aleroM > 0 ? ` + alero ${l.aleroM.toFixed(2)} m` : "";
+                        itemsBase = [
+                            {
+                                criterio: {
+                                    rubros: ["TRADICIONAL", "HIERROS"],
+                                    palabras: ["vigueta", "tensolite"],
+                                    excluir: [],
+                                    medidaRef: l.medidaTensolite
+                                },
+                                cant: l.cantViguetas,
+                                textoBase: `${l.cantViguetas} x Viguetas Tensolite ${l.medidaTensolite.toFixed(2)} m (apoya ${l.largoLuz.toFixed(2)} m${detAleroVig}, reparto ${l.tramoReparto.toFixed(2)} m)${notaMax}`
+                            },
+                            {
+                                criterio: {
+                                    rubros: ["TRADICIONAL", "LADRILLOS"],
+                                    palabras: l.tipoLadrillo === "TERGOPOL" ? ["tergopol"] : ["rapilosa", "ladrillo"],
+                                    excluir: l.tipoLadrillo === "TERGOPOL" ? [] : ["tergopol", "hueco"]
+                                },
+                                cant: l.cantLadrillos,
+                                textoBase: `${l.cantLadrillos} x ${l.etiquetaLadrillo}`
+                            },
+                            {
+                                criterio: {
+                                    rubros: ["TRADICIONAL", "HIERROS"],
+                                    palabras: ["malla", l.usarMallaGrande ? "6" : "3"],
+                                    excluir: []
+                                },
+                                cant: l.cantMallas,
+                                textoBase: `${l.cantMallas} x ${l.etiquetaMalla}`
+                            },
+                            {
+                                criterio: {
+                                    rubros: ["TRADICIONAL"],
+                                    palabras: ["cemento", "25"],
+                                    excluir: []
+                                },
+                                cant: l.cantCemento,
+                                textoBase: `${l.cantCemento} x Cemento Portland x 25 kg`
+                            },
+                            {
+                                criterio: {
+                                    rubros: ["TRADICIONAL"],
+                                    palabras: ["arena"],
+                                    excluir: []
+                                },
+                                cant: l.cantArena,
+                                textoBase: `${l.cantArena} x Arena por m³`
+                            }
+                        ];
+                        const txtAleroCab = l.tieneAlero && l.aleroM > 0 ? ` — Con alero ${l.aleroM.toFixed(2)} m` : " — Sin alero";
+                        const txtLadCab = l.tipoLadrillo === "TERGOPOL" ? "Tergopol" : "Rapilosa";
+                        cabecera = `Losa (${l.sup.toFixed(1)} m²) — ${txtLadCab}${txtAleroCab} — Apoyo ${sentido === "HORIZONTAL" ? "Horizontal" : "Vertical"}`;
+                    } else if (sub === "PARED") {
+                        const cantLad = Math.max(1, Math.ceil(sup * 12.5));
+                        const cantCal = Math.max(1, Math.ceil(sup * 0.35));
+                        const cantArena = Math.max(1, Math.ceil(sup * 0.03));
+                        itemsBase = [
+                            { criterio: { rubros: ["TRADICIONAL", "LADRILLOS"], palabras: ["ladrillo", "hueco"], excluir: ["tergopol", "rapilosa"] }, cant: cantLad, textoBase: `${cantLad} x Ladrillo hueco` },
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["cal"], excluir: [] }, cant: cantCal, textoBase: `${cantCal} x Cal hidráulica x 25 kg` },
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["arena"], excluir: [] }, cant: cantArena, textoBase: `${cantArena} x Arena por m³` }
+                        ];
+                        cabecera = `Pared de ladrillos (${sup.toFixed(1)} m²)`;
+                    } else if (sub === "REVOQUE_FINO") {
+                        const cantCal = Math.max(1, Math.ceil(sup * 0.25));
+                        const cantCem = Math.max(1, Math.ceil((sup * 4) / KG_BOLSA_CEMENTO));
+                        const cantArena = Math.max(1, Math.ceil(sup * 0.015));
+                        itemsBase = [
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["cal"], excluir: [] }, cant: cantCal, textoBase: `${cantCal} x Cal hidráulica x 25 kg` },
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["cemento", "25"], excluir: [] }, cant: cantCem, textoBase: `${cantCem} x Cemento x 25 kg` },
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["arena"], excluir: [] }, cant: cantArena, textoBase: `${cantArena} x Arena por m³` }
+                        ];
+                        cabecera = `Revoque fino (${sup.toFixed(1)} m²)`;
+                    } else {
+                        const cantCem = Math.max(1, Math.ceil((sup * 225) / KG_BOLSA_CEMENTO));
+                        const cantArena = Math.max(1, Math.ceil(sup * 0.05));
+                        itemsBase = [
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["cemento", "25"], excluir: [] }, cant: cantCem, textoBase: `${cantCem} x Cemento x 25 kg` },
+                            { criterio: { rubros: ["TRADICIONAL"], palabras: ["arena"], excluir: [] }, cant: cantArena, textoBase: `${cantArena} x Arena por m³` }
+                        ];
+                        cabecera = `Carpeta / contrapiso (${sup.toFixed(1)} m²)`;
+                    }
+                } else if (modo === "SECO") {
+                    const secoRes = calcularMaterialesSeco({ ...secoOpts, a, b });
+                    itemsBase = secoRes.items;
+                    conteos = secoRes;
+
+                    const nombresAmb = {
+                        LIVING: "Living / Comedor",
+                        HABITACION: "Habitación / Oficina",
+                        BANO: "Baño / Lavadero / Cocina",
+                        REV_INT: "Revestimiento Interior",
+                        REV_EXT: "Revestimiento Exterior",
+                        CIE_INT: "Cielorraso Interior",
+                        CIE_EXT: "Cielorraso Exterior"
+                    };
+                    const etiquetaSistema = secoOpts.sistema === "PARED"
+                        ? `Pared Interior (${secoOpts.caras === "1" ? "simple cara" : "doble cara"})`
+                        : secoOpts.sistema === "REVESTIMIENTO"
+                            ? "Revestimiento"
+                            : "Cielorraso";
+
+                    let detAbert = "";
+                    if (secoRes.aberturasIngresadas > 0) {
+                        detAbert = secoRes.aplicaDescuento
+                            ? ` | desc. ${secoRes.descAberturas.toFixed(1)} m² aberturas`
+                            : ` | abertura ${secoRes.aberturasIngresadas.toFixed(1)} m² (< 4 m² no descuenta)`;
+                    }
+
+                    cabecera = `${etiquetaSistema} — ${nombresAmb[secoOpts.ambiente] || ""} (${secoRes.supNeta.toFixed(1)} m²${detAbert})`;
+                } else {
+                    const m = manos || 2;
+                    const supEfectiva = sup * m;
+                    if (sub === "MURO") {
+                        const baldes20 = Math.max(1, Math.ceil(supEfectiva / 200));
+                        itemsBase = [
+                            { criterio: { rubros: ["PINTURA"], palabras: ["latex", "20"], excluir: [] }, cant: baldes20, textoBase: `${baldes20} x Látex x 20 L (${m} manos)` }
+                        ];
+                        cabecera = `Pintura de muro (${sup.toFixed(1)} m² x ${m} manos)`;
+                    } else if (sub === "METAL") {
+                        const latas4 = Math.max(1, Math.ceil(supEfectiva / 36));
+                        itemsBase = [
+                            { criterio: { rubros: ["PINTURA"], palabras: ["sintetico", "4"], excluir: [] }, cant: latas4, textoBase: `${latas4} x Esmalte sintético x 4 L (${m} manos)` }
+                        ];
+                        cabecera = `Pintura en metal/aberturas (${sup.toFixed(1)} m² x ${m} manos)`;
+                    } else {
+                        const baldesMem = Math.max(1, Math.ceil(supEfectiva / 80));
+                        itemsBase = [
+                            { criterio: { rubros: ["PINTURA"], palabras: ["membrana", "20"], excluir: [] }, cant: baldesMem, textoBase: `${baldesMem} x Membrana líquida x 20 L (${m} manos)` }
+                        ];
+                        cabecera = `Impermeabilización de techo (${sup.toFixed(1)} m² x ${m} manos)`;
+                    }
+                }
+
+                const sugerencia = resolverItemsConCatalogoReal(itemsBase);
+                return { sugerencia, cabecera, conteos };
+            }
+
+            function renderizarSugerencia(sugerencia, cabecera) {
+                const bullets = sugerencia.map(item => {
+                    if (item.encontrado) {
+                        const sub = item.precioReal * item.cant;
+                        return `<li>${item.texto} — <strong>${formatoPesos(sub)}</strong></li>`;
+                    }
+                    return `<li style="color: #fbbf24;">${item.texto}</li>`;
+                });
+                document.getElementById("titulo-resultado-obra").textContent = `${cabecera} — Sugerencia:`;
+                document.getElementById("lista-sugerida-obra").innerHTML = bullets.join("");
+            }
+
+            function dibujarBadgeVigueta(ctx, texto, cx, cy, fontSize, canvasW, canvasH) {
+                ctx.save();
+                ctx.font = `bold ${fontSize}px Inter, sans-serif`;
+                const metrics = ctx.measureText(texto);
+                const padX = 5;
+                const padY = 2.5;
+                const boxW = metrics.width + padX * 2;
+                const boxH = fontSize + padY * 2;
+
+                let rectX = cx - boxW / 2;
+                let rectY = cy - boxH / 2;
+
+                if (canvasW) rectX = Math.max(4, Math.min(canvasW - boxW - 4, rectX));
+                if (canvasH) rectY = Math.max(4, Math.min(canvasH - boxH - 4, rectY));
+
+                ctx.fillStyle = "#ffe4e6";
+                ctx.strokeStyle = "#be123c";
+                ctx.lineWidth = 1.3;
+                ctx.fillRect(rectX, rectY, boxW, boxH);
+                ctx.strokeRect(rectX, rectY, boxW, boxH);
+
+                ctx.fillStyle = "#9f1239";
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(texto, rectX + boxW / 2, rectY + boxH / 2 + 0.5);
+                ctx.restore();
+            }
+
+            function dibujarLosaArticulada(ctx, boxX, boxY, boxW, boxH, sentido, totalViguetas, totalLadrillos, totalMallas, esTergopol, esVistaHd, canvasW, canvasH, carrilesViguetas) {
+                const vigCount = Math.max(2, Number(totalViguetas) || 2);
+                const ladCount = Math.max(1, Number(totalLadrillos) || 1);
+                const mallaCount = Math.max(1, Number(totalMallas) || 1);
+
+                const fillLad = esTergopol ? "#bae6fd" : "#c78307";
+                const borderLad = esTergopol ? "#0284c7" : "#925d00";
+                const numColor = "#0f172a";
+
+                const ratioAspecto = boxW / Math.max(1, boxH);
+                let cols, rows;
+                if (sentido === "HORIZONTAL") {
+                    cols = Math.max(1, Math.round(Math.sqrt(ladCount * ratioAspecto)));
+                    rows = Math.max(1, Math.ceil(ladCount / cols));
+                    while (cols * rows < ladCount) cols++;
+                } else {
+                    rows = Math.max(1, Math.round(Math.sqrt(ladCount / Math.max(0.25, ratioAspecto))));
+                    cols = Math.max(1, Math.ceil(ladCount / rows));
+                    while (cols * rows < ladCount) rows++;
+                }
+
+                const cellW = boxW / cols;
+                const cellH = boxH / rows;
+
+                ctx.save();
+
+                let numActual = 1;
+                const mostrarNum = ladCount <= (esVistaHd ? 320 : 180);
+
+                for (let r = 0; r < rows; r++) {
+                    for (let c = 0; c < cols; c++) {
+                        const lx = boxX + c * cellW;
+                        const ly = boxY + r * cellH;
+
+                        if (numActual <= ladCount) {
+                            ctx.fillStyle = fillLad;
+                            ctx.fillRect(lx, ly, cellW, cellH);
+
+                            ctx.strokeStyle = borderLad;
+                            ctx.lineWidth = esVistaHd ? 1.3 : 1;
+                            ctx.strokeRect(lx, ly, cellW, cellH);
+
+                            if (mostrarNum && cellW >= (esVistaHd ? 16 : 12) && cellH >= (esVistaHd ? 12 : 10)) {
+                                ctx.fillStyle = numColor;
+                                const fs = Math.min(esVistaHd ? 12.5 : 10, Math.max(7.5, Math.min(cellW * 0.55, cellH * 0.72)));
+                                ctx.font = `bold ${fs.toFixed(1)}px Inter, sans-serif`;
+                                ctx.textAlign = "center";
+                                ctx.textBaseline = "middle";
+                                ctx.fillText(String(numActual), lx + cellW / 2, ly + cellH / 2 + 0.5);
+                            }
+                            numActual++;
+                        } else {
+                            ctx.fillStyle = esTergopol ? "#e0f2fe" : "#fef3c7";
+                            ctx.fillRect(lx, ly, cellW, cellH);
+                            ctx.strokeStyle = "rgba(148, 163, 184, 0.45)";
+                            ctx.lineWidth = 0.8;
+                            ctx.strokeRect(lx, ly, cellW, cellH);
+                        }
+                    }
+                }
+
+                const maxVigVisual = esVistaHd ? vigCount : Math.min(vigCount, 16);
+                const pasoVig = vigCount / maxVigVisual;
+                const viguetaH = esVistaHd ? 10 : 7;
+                const fontVig = esVistaHd ? 12 : 10;
+
+                if (sentido === "HORIZONTAL") {
+                    const espacios = Math.max(1, maxVigVisual - 1);
+                    const pasoY = boxH / espacios;
+                    const cxBadge = carrilesViguetas ? (carrilesViguetas.izqX + carrilesViguetas.izqW / 2) : (boxX - 24);
+
+                    for (let i = 0; i < maxVigVisual; i++) {
+                        const nroVigueta = Math.min(vigCount, Math.round(i * pasoVig) + 1);
+                        const yCenter = boxY + Math.min(boxH, i * pasoY);
+                        const vy = Math.max(boxY, Math.min(boxY + boxH - viguetaH, yCenter - viguetaH / 2));
+
+                        ctx.fillStyle = "rgba(100, 116, 139, 0.65)";
+                        ctx.fillRect(boxX, vy, boxW, viguetaH);
+                        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+                        ctx.fillRect(boxX, vy + viguetaH * 0.35, boxW, Math.max(1.5, viguetaH * 0.3));
+
+                        dibujarBadgeVigueta(
+                            ctx,
+                            `V${nroVigueta}`,
+                            cxBadge,
+                            vy + viguetaH / 2,
+                            fontVig,
+                            canvasW,
+                            canvasH
+                        );
+                    }
+                } else {
+                    const espacios = Math.max(1, maxVigVisual - 1);
+                    const pasoX = boxW / espacios;
+                    const cyBadge = carrilesViguetas ? (carrilesViguetas.supY + carrilesViguetas.supH / 2) : (boxY - 14);
+
+                    for (let i = 0; i < maxVigVisual; i++) {
+                        const nroVigueta = Math.min(vigCount, Math.round(i * pasoVig) + 1);
+                        const xCenter = boxX + Math.min(boxW, i * pasoX);
+                        const vx = Math.max(boxX, Math.min(boxX + boxW - viguetaH, xCenter - viguetaH / 2));
+
+                        ctx.fillStyle = "rgba(100, 116, 139, 0.65)";
+                        ctx.fillRect(vx, boxY, viguetaH, boxH);
+                        ctx.fillStyle = "rgba(15, 23, 42, 0.9)";
+                        ctx.fillRect(vx + viguetaH * 0.35, boxY, Math.max(1.5, viguetaH * 0.3), boxH);
+
+                        dibujarBadgeVigueta(
+                            ctx,
+                            `V${nroVigueta}`,
+                            vx + viguetaH / 2,
+                            cyBadge,
+                            fontVig,
+                            canvasW,
+                            canvasH
+                        );
+                    }
+                }
+
+                const colsM = mallaCount === 1 ? 1 : 2;
+                const rowsM = Math.ceil(mallaCount / colsM);
+                const mCellW = boxW / colsM;
+                const mCellH = boxH / rowsM;
+
+                ctx.strokeStyle = "rgba(5, 150, 105, 0.5)";
+                ctx.lineWidth = 1;
+                ctx.setLineDash([4, 4]);
+                const pasoM = esVistaHd ? 28 : 22;
+                for (let gx = boxX + pasoM; gx < boxX + boxW; gx += pasoM) {
+                    ctx.beginPath();
+                    ctx.moveTo(gx, boxY);
+                    ctx.lineTo(gx, boxY + boxH);
+                    ctx.stroke();
+                }
+                for (let gy = boxY + pasoM; gy < boxY + boxH; gy += pasoM) {
+                    ctx.beginPath();
+                    ctx.moveTo(boxX, gy);
+                    ctx.lineTo(boxX + boxW, gy);
+                    ctx.stroke();
+                }
+                ctx.setLineDash([]);
+
+                for (let m = 0; m < mallaCount; m++) {
+                    const mr = Math.floor(m / colsM);
+                    const mc = m % colsM;
+                    const tagW = esVistaHd ? 28 : 22;
+                    const tagH = esVistaHd ? 16 : 13;
+                    const mx = boxX + (mc + 1) * mCellW - tagW - 4;
+                    const my = boxY + mr * mCellH + 4;
+
+                    ctx.fillStyle = "rgba(209, 250, 229, 0.92)";
+                    ctx.strokeStyle = "rgba(5, 150, 105, 0.7)";
+                    ctx.lineWidth = 1;
+                    ctx.fillRect(mx, my, tagW, tagH);
+                    ctx.strokeRect(mx, my, tagW, tagH);
+
+                    ctx.fillStyle = "#065f46";
+                    ctx.font = `bold ${esVistaHd ? 10 : 8.5}px Inter, sans-serif`;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(`M${m + 1}`, mx + tagW / 2, my + tagH / 2 + 0.5);
+                }
+
+                ctx.restore();
+            }
+
+            function dibujarMarcaInicioAlero(ctx, boxX, boxY, boxW, boxH, escala, sentido, aleroDib, esTergopol, esVistaHd) {
+                if (aleroDib <= 0) return;
+
+                ctx.save();
+                const tonoAleroTint = esTergopol
+                    ? "rgba(186, 230, 253, 0.24)"
+                    : "rgba(252, 211, 77, 0.22)";
+                const fs = esVistaHd ? 12 : 10;
+
+                if (sentido === "HORIZONTAL") {
+                    const aleroPx = Math.min(boxW * 0.45, Math.max(esVistaHd ? 38 : 26, aleroDib * escala));
+                    const xInicio = boxX + boxW - aleroPx;
+
+                    ctx.fillStyle = tonoAleroTint;
+                    ctx.fillRect(xInicio, boxY, aleroPx, boxH);
+
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = esVistaHd ? 2.5 : 2;
+                    ctx.setLineDash([6, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(xInicio, boxY - 10);
+                    ctx.lineTo(xInicio, boxY + boxH + 10);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = "#0f172a";
+                    ctx.font = `bold ${fs}px Inter, sans-serif`;
+                    ctx.textAlign = "center";
+                    ctx.textBaseline = "bottom";
+                    ctx.fillText(`▲ ALERO +${aleroDib.toFixed(2)}m`, xInicio, boxY - 18);
+                } else {
+                    const aleroPx = Math.min(boxH * 0.45, Math.max(esVistaHd ? 38 : 26, aleroDib * escala));
+                    const yInicio = boxY + boxH - aleroPx;
+
+                    ctx.fillStyle = tonoAleroTint;
+                    ctx.fillRect(boxX, yInicio, boxW, aleroPx);
+
+                    ctx.strokeStyle = "#0f172a";
+                    ctx.lineWidth = esVistaHd ? 2.5 : 2;
+                    ctx.setLineDash([6, 3]);
+                    ctx.beginPath();
+                    ctx.moveTo(boxX - 10, yInicio);
+                    ctx.lineTo(boxX + boxW + 10, yInicio);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    ctx.fillStyle = "#0f172a";
+                    ctx.font = `bold ${fs}px Inter, sans-serif`;
+                    ctx.textAlign = "left";
+                    ctx.textBaseline = "middle";
+                    ctx.fillText(`◀ ALERO (+${aleroDib.toFixed(2)} m)`, boxX + boxW + 6, yInicio);
+                }
+
+                ctx.restore();
+            }
+
+            function dibujarEsquemaSeco(ctx, w, h, datosCalc, esVistaHd) {
+                const a = Math.max(0.4, Number(datosCalc.m1) || 1);
+                const b = Math.max(0.4, Number(datosCalc.m2) || 1);
+                const opts = datosCalc.secoOpts || {};
+                const c = datosCalc.conteos || {};
+                const supNeta = c.supNeta || (a * b);
+                const codPlaca = opts.codPlaca || "PLA12";
+                const perfil = (opts.perfilEsp === "70" ? "70" : "35") + " mm";
+                const esCielorraso = opts.sistema === "CIELORRASO";
+                const esPvc = codPlaca === "PVC60";
+
+                const tonoPlaca = {
+                    PLAH12: "#dcfce7",
+                    SUP08: "#e2e8f0",
+                    SUP06: "#e2e8f0",
+                    PVC60: "#f1f5f9",
+                    PLA095: "#f8fafc",
+                    PLA12: "#f8fafc"
+                }[codPlaca] || "#f8fafc";
+
+                const nombrePlacaCorto = {
+                    PLA12: "Yeso 12,5 mm (1,20×2,40 m)",
+                    PLAH12: "Antihumedad Verde 12,5 mm (1,20×2,40 m)",
+                    PLA095: "Yeso 9,5 mm (1,20×2,40 m)",
+                    PVC60: "PVC Desmontable (0,60×0,60 m)",
+                    SUP08: "Superboard 8 mm (1,20×2,40 m)",
+                    SUP06: "Superboard 6 mm (1,20×2,40 m)"
+                }[codPlaca] || "Placa Durlock";
+
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `bold ${esVistaHd ? 17 : 13}px Inter, sans-serif`;
+                ctx.textAlign = "left";
+                ctx.textBaseline = "alphabetic";
+                ctx.fillText(`DISTRIBUCIÓN ESTIMATIVA DE PLACAS Y PERFILES — ${supNeta.toFixed(1)} m² netos`, 20, esVistaHd ? 30 : 24);
+
+                ctx.fillStyle = "#475569";
+                ctx.font = `${esVistaHd ? 14 : 11.5}px Inter, sans-serif`;
+                ctx.fillText(`${nombrePlacaCorto}  |  Placas est.: ${c.cantPlacas || 0} u  |  Perfil: ${perfil}  |  Montantes: ${c.montantes || 0} u`, 20, esVistaHd ? 52 : 42);
+
+                const padLeft = esVistaHd ? 90 : 64;
+                const padRight = esVistaHd ? 44 : 28;
+                const padTop = esVistaHd ? 78 : 60;
+                const padBottom = esVistaHd ? 58 : 46;
+                const maxW = w - padLeft - padRight;
+                const maxH = h - padTop - padBottom;
+
+                const escala = Math.min(maxW / a, maxH / b);
+                const rectW = Math.max(80, a * escala);
+                const rectH = Math.max(70, b * escala);
+                const rx = padLeft + (maxW - rectW) / 2;
+                const ry = padTop + (maxH - rectH) / 2;
+
+                ctx.save();
+                ctx.fillStyle = tonoPlaca;
+                ctx.fillRect(rx, ry, rectW, rectH);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(rx, ry, rectW, rectH);
+                ctx.clip();
+
+                const anchoPlacaM = esPvc ? 0.60 : 1.20;
+                const altoPlacaM = esPvc ? 0.60 : 2.40;
+                const pxPlacaW = anchoPlacaM * escala;
+                const pxPlacaH = altoPlacaM * escala;
+
+                let numPlaca = 1;
+                for (let py = ry, fila = 0; py < ry + rectH - 0.5; py += pxPlacaH, fila++) {
+                    const offsetX = (!esPvc && fila % 2 === 1) ? -(pxPlacaW * 0.5) : 0;
+                    for (let xStart = rx + offsetX; xStart < rx + rectW - 0.5; xStart += pxPlacaW) {
+                        const x0 = Math.max(rx, xStart);
+                        const x1 = Math.min(rx + rectW, xStart + pxPlacaW);
+                        const y0 = py;
+                        const y1 = Math.min(ry + rectH, py + pxPlacaH);
+                        const pw = x1 - x0;
+                        const ph = y1 - y0;
+
+                        if (pw > 2 && ph > 2) {
+                            ctx.strokeStyle = "#334155";
+                            ctx.lineWidth = esVistaHd ? 1.5 : 1.2;
+                            ctx.strokeRect(x0, y0, pw, ph);
+
+                            if (pw >= 30 && ph >= 24) {
+                                ctx.fillStyle = "#334155";
+                                ctx.font = `bold ${esVistaHd ? 13 : 10.5}px Inter, sans-serif`;
+                                ctx.textAlign = "center";
+                                ctx.textBaseline = "middle";
+                                ctx.fillText(`P${numPlaca}`, x0 + pw / 2, y0 + ph / 2);
+                            }
+                            numPlaca++;
+                        }
+                    }
+                }
+
+                if (!esCielorraso) {
+                    const pasoMontPx = 0.40 * escala;
+                    if (pasoMontPx >= 6) {
+                        ctx.strokeStyle = "rgba(15, 23, 42, 0.35)";
+                        ctx.lineWidth = 1;
+                        ctx.setLineDash([3, 3]);
+                        for (let mx = rx + pasoMontPx; mx < rx + rectW; mx += pasoMontPx) {
+                            ctx.beginPath();
+                            ctx.moveTo(mx, ry);
+                            ctx.lineTo(mx, ry + rectH);
+                            ctx.stroke();
+                        }
+                        ctx.setLineDash([]);
+                    }
+                }
+
+                ctx.restore();
+
+                ctx.fillStyle = "#1e293b";
+                ctx.fillRect(rx, ry, rectW, esVistaHd ? 6 : 4);
+                ctx.fillRect(rx, ry + rectH - (esVistaHd ? 6 : 4), rectW, esVistaHd ? 6 : 4);
+
+                ctx.strokeStyle = "#0f172a";
+                ctx.lineWidth = esVistaHd ? 2.5 : 2;
+                ctx.strokeRect(rx, ry, rectW, rectH);
+
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `bold ${esVistaHd ? 14 : 11.5}px Inter, sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                ctx.fillText(`${a.toFixed(2)} m`, rx + rectW / 2, ry + rectH + 8);
+
+                ctx.save();
+                ctx.translate(rx - (esVistaHd ? 22 : 16), ry + rectH / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.textBaseline = "bottom";
+                ctx.fillText(`${b.toFixed(2)} m`, 0, 0);
+                ctx.restore();
+
+                ctx.restore();
+            }
+
+            function renderizarEnCanvas(canvas, datosCalc, esVistaHd) {
+                if (!canvas || !datosCalc) return;
+                const ctx = canvas.getContext("2d");
+                const w = canvas.width;
+                const h = canvas.height;
+
+                ctx.save();
+                ctx.clearRect(0, 0, w, h);
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, w, h);
+
+                const a = Math.max(0.4, Number(datosCalc.m1) || 1);
+                const b = Math.max(0.4, Number(datosCalc.m2) || 1);
+                const sup = a * b;
+                const sentido = datosCalc.sentido || "HORIZONTAL";
+                const conteos = datosCalc.conteos || {};
+                const esLosa = datosCalc.modo === "TRADICIONAL" && datosCalc.sub === "LOSA";
+                const esSeco = datosCalc.modo === "SECO";
+
+                if (esSeco) {
+                    dibujarEsquemaSeco(ctx, w, h, datosCalc, esVistaHd);
+                    ctx.restore();
+                    return;
+                }
+
+                const anchoDib = esLosa && conteos.anchoTotal ? conteos.anchoTotal : a;
+                const altoDib = esLosa && conteos.largoTotal ? conteos.largoTotal : b;
+                const supDib = esLosa && conteos.sup ? conteos.sup : sup;
+                const aleroDib = esLosa && conteos.tieneAlero && conteos.aleroM > 0 ? conteos.aleroM : 0;
+                const esTergopol = esLosa && conteos.tipoLadrillo === "TERGOPOL";
+                const cantLadExacta = conteos.ladrillos || 0;
+                const cantVigExacta = conteos.viguetas || 0;
+                const cantMallasExacta = conteos.mallas || 1;
+
+                ctx.fillStyle = "#0f172a";
+                ctx.font = `bold ${esVistaHd ? 17 : 13}px Inter, sans-serif`;
+                ctx.textAlign = "left";
+                ctx.textBaseline = "alphabetic";
+                ctx.fillText(`ESQUEMA DE OBRA — ${datosCalc.titulo} (${supDib.toFixed(1)} m²)`, 20, esVistaHd ? 30 : 24);
+
+                ctx.fillStyle = "#475569";
+                ctx.font = `${esVistaHd ? 13.5 : 11.5}px Inter, sans-serif`;
+                if (esLosa) {
+                    const txtAleroSub = aleroDib > 0 ? ` (incluye alero ${aleroDib.toFixed(2)} m)` : " (sin alero)";
+                    ctx.fillText(
+                        `Apoyo: ${sentido === "HORIZONTAL" ? "Horizontal" : "Vertical"} | Total: ${anchoDib.toFixed(2)} m × ${altoDib.toFixed(2)} m${txtAleroSub} | Ladrillos: ${cantLadExacta} u | Viguetas: ${cantVigExacta} u | Mallas: ${cantMallasExacta} u`,
+                        20,
+                        esVistaHd ? 52 : 42
+                    );
+                } else {
+                    ctx.fillText(`Medidas: ${a.toFixed(2)} m × ${b.toFixed(2)} m`, 20, esVistaHd ? 52 : 42);
+                }
+
+                const padLeft = (esLosa && sentido === "HORIZONTAL")
+                    ? (esVistaHd ? 164 : 124)
+                    : (esVistaHd ? 112 : 84);
+                const padRight = aleroDib > 0 && sentido === "VERTICAL"
+                    ? (esVistaHd ? 190 : 135)
+                    : (esVistaHd ? 48 : 32);
+                const padTop = (esLosa && sentido === "VERTICAL")
+                    ? (aleroDib > 0 ? (esVistaHd ? 124 : 96) : (esVistaHd ? 110 : 84))
+                    : (aleroDib > 0 ? (esVistaHd ? 92 : 70) : (esVistaHd ? 76 : 58));
+                const padBottom = esVistaHd ? 58 : 46;
+                const maxBoxW = w - padLeft - padRight;
+                const maxBoxH = h - padTop - padBottom;
+
+                const escala = Math.min(maxBoxW / anchoDib, maxBoxH / altoDib);
+                const boxW = Math.max(80, anchoDib * escala);
+                const boxH = Math.max(70, altoDib * escala);
+                const boxX = padLeft + (maxBoxW - boxW) / 2;
+                const boxY = padTop + (maxBoxH - boxH) / 2;
+
+                const carrilesViguetas = {
+                    izqX: Math.max(36, boxX - (esVistaHd ? 44 : 34)),
+                    izqW: esVistaHd ? 36 : 28,
+                    supY: Math.max(58, boxY - (esVistaHd ? 30 : 24)),
+                    supH: esVistaHd ? 22 : 18
+                };
+
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(boxX, boxY, boxW, boxH);
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(boxX, boxY, boxW, boxH);
+                ctx.clip();
+
+                if (esLosa) {
+                    dibujarLosaArticulada(
+                        ctx,
+                        boxX,
+                        boxY,
+                        boxW,
+                        boxH,
+                        sentido,
+                        cantVigExacta,
+                        cantLadExacta,
+                        cantMallasExacta,
+                        esTergopol,
+                        esVistaHd,
+                        w,
+                        h,
+                        null
+                    );
+                } else {
+                    ctx.strokeStyle = "#94a3b8";
+                    ctx.lineWidth = 1;
+                    const paso = esVistaHd ? 30 : 24;
+                    for (let y = boxY + paso; y < boxY + boxH; y += paso) {
+                        ctx.beginPath();
+                        ctx.moveTo(boxX, y);
+                        ctx.lineTo(boxX + boxW, y);
+                        ctx.stroke();
+                    }
+                }
+
+                ctx.restore();
+
+                if (esLosa) {
+                    const vigCount = Math.max(2, cantVigExacta);
+                    const maxVigVisual = esVistaHd ? vigCount : Math.min(vigCount, 16);
+                    const pasoVig = vigCount / maxVigVisual;
+                    const viguetaH = esVistaHd ? 10 : 7;
+                    const fontVig = esVistaHd ? 12 : 10;
+
+                    if (sentido === "HORIZONTAL") {
+                        const espacios = Math.max(1, maxVigVisual - 1);
+                        const pasoY = boxH / espacios;
+                        for (let i = 0; i < maxVigVisual; i++) {
+                            const nroVigueta = Math.min(vigCount, Math.round(i * pasoVig) + 1);
+                            const yCenter = boxY + Math.min(boxH, i * pasoY);
+                            const vy = Math.max(boxY, Math.min(boxY + boxH - viguetaH, yCenter - viguetaH / 2));
+                            dibujarBadgeVigueta(
+                                ctx,
+                                `V${nroVigueta}`,
+                                carrilesViguetas.izqX + carrilesViguetas.izqW / 2,
+                                vy + viguetaH / 2,
+                                fontVig,
+                                w,
+                                h
+                            );
+                        }
+                    } else {
+                        const espacios = Math.max(1, maxVigVisual - 1);
+                        const pasoX = boxW / espacios;
+                        for (let i = 0; i < maxVigVisual; i++) {
+                            const nroVigueta = Math.min(vigCount, Math.round(i * pasoVig) + 1);
+                            const xCenter = boxX + Math.min(boxW, i * pasoX);
+                            const vx = Math.max(boxX, Math.min(boxX + boxW - viguetaH, xCenter - viguetaH / 2));
+                            dibujarBadgeVigueta(
+                                ctx,
+                                `V${nroVigueta}`,
+                                vx + viguetaH / 2,
+                                carrilesViguetas.supY + carrilesViguetas.supH / 2,
+                                fontVig,
+                                w,
+                                h
+                            );
+                        }
+                    }
+
+                    dibujarMarcaInicioAlero(ctx, boxX, boxY, boxW, boxH, escala, sentido, aleroDib, esTergopol, esVistaHd);
+                }
+
+                ctx.strokeStyle = "#0f172a";
+                ctx.lineWidth = esVistaHd ? 2.5 : 2;
+                ctx.strokeRect(boxX, boxY, boxW, boxH);
+
+                ctx.fillStyle = "#1e293b";
+                ctx.font = `bold ${esVistaHd ? 14 : 11.5}px Inter, sans-serif`;
+                ctx.textAlign = "center";
+                ctx.textBaseline = "top";
+                ctx.fillText(`${anchoDib.toFixed(2)} m`, boxX + boxW / 2, boxY + boxH + 8);
+
+                ctx.save();
+                ctx.translate(boxX - (esLosa && sentido === "HORIZONTAL" ? (esVistaHd ? 72 : 54) : (esVistaHd ? 44 : 34)), boxY + boxH / 2);
+                ctx.rotate(-Math.PI / 2);
+                ctx.textAlign = "center";
+                ctx.textBaseline = "middle";
+                ctx.fillText(`${altoDib.toFixed(2)} m`, 0, 0);
+                ctx.restore();
+
+                ctx.restore();
+            }
+
+            function actualizarLeyendaModalSegunModo(datosCalc) {
+                if (!leyendaFijaModalHd) return;
+                if (datosCalc && datosCalc.modo === "SECO") {
+                    leyendaFijaModalHd.innerHTML = "<strong>Placas (P1..Pn):</strong> Distribución orientativa  |  <strong>Líneas punteadas:</strong> Modulación de perfiles";
+                } else {
+                    leyendaFijaModalHd.innerHTML = "<strong>Gris / Oscuro:</strong> Viguetas (V1..Vn)  |  <strong>Ámbar / Celeste:</strong> Ladrillos (1..N)  |  <strong>Verde:</strong> Malla (M1..Mn)";
+                }
+            }
+
+            function dibujarEsquemaObra(datosCalc) {
+                if (!bloqueEsquemaObra) return;
+
+                if (datosCalc.modo === "PINTURA") {
+                    bloqueEsquemaObra.style.display = "none";
+                    return;
+                }
+                bloqueEsquemaObra.style.display = "block";
+
+                const canvas = document.getElementById("canvas-esquema-obra");
+                const canvasHd = document.getElementById("canvas-esquema-hd");
+                const lblSentido = document.getElementById("etiqueta-sentido-esquema");
+                const btnGirar = document.getElementById("btn-girar-sentido");
+                const btnGirarHd = document.getElementById("btn-girar-hd");
+                const leyenda = document.getElementById("leyenda-esquema");
+                const leyendaHd = document.getElementById("leyenda-modal-hd");
+                if (!canvas || !datosCalc) return;
+
+                const esLosa = datosCalc.modo === "TRADICIONAL" && datosCalc.sub === "LOSA";
+                const esSeco = datosCalc.modo === "SECO";
+
+                if (btnGirar) btnGirar.style.display = esLosa ? "inline-block" : "none";
+                if (btnGirarHd) btnGirarHd.style.display = esLosa ? "inline-block" : "none";
+
+                const a = Math.max(0.4, Number(datosCalc.m1) || 1);
+                const b = Math.max(0.4, Number(datosCalc.m2) || 1);
+                const sup = a * b;
+                const sentido = datosCalc.sentido || "HORIZONTAL";
+                const conteos = datosCalc.conteos || {};
+
+                actualizarLeyendaModalSegunModo(datosCalc);
+                renderizarEnCanvas(canvas, datosCalc, false);
+                if (canvasHd && modalEsquemaHd.classList.contains("abierto")) {
+                    renderizarEnCanvas(canvasHd, datosCalc, true);
+                }
+
+                if (esSeco) {
+                    const opts = datosCalc.secoOpts || {};
+                    const supNeta = conteos.supNeta || sup;
+                    if (lblSentido) {
+                        const perfilTxt = (opts.perfilEsp === "70" ? "70" : "35") + " mm";
+                        lblSentido.textContent = `Esquema dinámico (${supNeta.toFixed(1)} m² netos) | Perfil ${perfilTxt}`;
+                    }
+                    const htmlSeco = `
+                        <span><strong>Placas est.:</strong> ${conteos.cantPlacas || 0} u</span>
+                        <span><strong>Montantes c/40 cm:</strong> ${conteos.montantes || 0} u</span>
+                        <span><strong>Tornillos T1 / T2:</strong> ${conteos.tornillosT1 || 0} / ${conteos.tornillosT2 || 0} u</span>
+                        <span><strong>Fijaciones N°8:</strong> ${conteos.fijacionesTaco || 0} u</span>
+                    `;
+                    if (leyenda) leyenda.innerHTML = htmlSeco;
+                    if (leyendaHd) leyendaHd.innerHTML = htmlSeco;
+                    return;
+                }
+
+                const anchoDib = esLosa && conteos.anchoTotal ? conteos.anchoTotal : a;
+                const altoDib = esLosa && conteos.largoTotal ? conteos.largoTotal : b;
+                const aleroDib = esLosa && conteos.tieneAlero && conteos.aleroM > 0 ? conteos.aleroM : 0;
+                const esTergopol = esLosa && conteos.tipoLadrillo === "TERGOPOL";
+                const cantLadExacta = conteos.ladrillos || 0;
+
+                if (lblSentido) {
+                    if (esLosa) {
+                        const extraVig = conteos.medidaTensolite
+                            ? ` | Vigueta: ${conteos.medidaTensolite.toFixed(2)} m (${conteos.viguetas} u)`
+                            : "";
+                        const extraAlero = aleroDib > 0 ? ` | Alero: ${aleroDib.toFixed(2)} m` : " | Sin alero";
+                        const extraTipo = esTergopol ? " | Tergopol 12×40×100" : " | Rapilosa 12,2×40×25";
+                        lblSentido.textContent = `Apoyo: ${sentido === "HORIZONTAL" ? "Horizontal" : "Vertical"} | ${anchoDib.toFixed(2)} m × ${altoDib.toFixed(2)} m${extraAlero}${extraTipo}${extraVig} | Ladrillos: ${cantLadExacta} u`;
+                    } else {
+                        lblSentido.textContent = `Medidas de referencia: ${a.toFixed(2)} m × ${b.toFixed(2)} m (${sup.toFixed(1)} m²)`;
+                    }
+                }
+
+                if (esLosa) {
+                    const medVig = conteos.medidaTensolite ? ` (${conteos.medidaTensolite.toFixed(2)} m)` : "";
+                    const colorLad = esTergopol ? "#bae6fd" : "#c78307";
+                    const nomLad = conteos.etiquetaLadrillo || "Ladrillos";
+                    const txtAl = aleroDib > 0 ? ` | <strong>Alero:</strong> ${aleroDib.toFixed(2)} m` : "";
+                    const htmlLosa = `
+                        <span><i class="muestra-color" style="background:#94a3b8;"></i><strong>Viguetas${medVig}:</strong> ${conteos.viguetas || 0} u (V1..V${conteos.viguetas || 0})</span>
+                        <span><i class="muestra-color" style="background:${colorLad};"></i><strong>${nomLad}:</strong> ${cantLadExacta} u</span>
+                        <span><i class="muestra-color" style="background:#059669;"></i><strong>${conteos.etiquetaMalla || "Mallas"}:</strong> ${conteos.mallas || 0} u</span>${txtAl}
+                    `;
+                    if (leyenda) leyenda.innerHTML = htmlLosa;
+                    if (leyendaHd) leyendaHd.innerHTML = htmlLosa;
+                } else {
+                    const htmlGral = `<span><strong>Superficie:</strong> ${a.toFixed(2)} m × ${b.toFixed(2)} m (${sup.toFixed(1)} m²)</span>`;
+                    if (leyenda) leyenda.innerHTML = htmlGral;
+                    if (leyendaHd) leyendaHd.innerHTML = htmlGral;
+                }
+            }
+
+            function abrirVistaPreviaHd() {
+                if (!ultimoCalculoEsquema || ultimoCalculoEsquema.modo === "PINTURA") return;
+                const canvasHd = document.getElementById("canvas-esquema-hd");
+                actualizarLeyendaModalSegunModo(ultimoCalculoEsquema);
+                modalEsquemaHd.classList.add("abierto");
+                renderizarEnCanvas(canvasHd, ultimoCalculoEsquema, true);
+            }
+
+            function cerrarVistaPreviaHd() {
+                modalEsquemaHd.classList.remove("abierto");
+            }
+
+            document.getElementById("canvas-esquema-obra").addEventListener("click", abrirVistaPreviaHd);
+            document.getElementById("btn-cerrar-hd").addEventListener("click", cerrarVistaPreviaHd);
+            modalEsquemaHd.addEventListener("click", (e) => {
+                if (e.target === modalEsquemaHd) cerrarVistaPreviaHd();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modalEsquemaHd.classList.contains("abierto")) {
+                    cerrarVistaPreviaHd();
+                }
+            });
+
+            function girarSentidoLosa() {
+                if (!ultimoCalculoEsquema) return;
+                if (!(ultimoCalculoEsquema.modo === "TRADICIONAL" && ultimoCalculoEsquema.sub === "LOSA")) return;
+
+                const a = leerMedidaInput("m1") > 0 ? leerMedidaInput("m1") : ultimoCalculoEsquema.m1;
+                const b = leerMedidaInput("m2") > 0 ? leerMedidaInput("m2") : ultimoCalculoEsquema.m2;
+                const nuevoSentido = ultimoCalculoEsquema.sentido === "HORIZONTAL" ? "VERTICAL" : "HORIZONTAL";
+
+                const res = armarSugerenciaYCabecera(
+                    ultimoCalculoEsquema.modo,
+                    ultimoCalculoEsquema.sub,
+                    a,
+                    b,
+                    nuevoSentido,
+                    ultimoCalculoEsquema.manos,
+                    ultimoCalculoEsquema.secoOpts,
+                    ultimoCalculoEsquema.losaOpts
+                );
+                ultimaSugerencia = res.sugerencia;
+                renderizarSugerencia(res.sugerencia, res.cabecera);
+
+                ultimoCalculoEsquema = {
+                    ...ultimoCalculoEsquema,
+                    m1: a,
+                    m2: b,
+                    sentido: nuevoSentido,
+                    conteos: res.conteos,
+                    titulo: res.cabecera
+                };
+                dibujarEsquemaObra(ultimoCalculoEsquema);
+            }
+
+            document.getElementById("btn-girar-sentido").addEventListener("click", girarSentidoLosa);
+            document.getElementById("btn-girar-hd").addEventListener("click", girarSentidoLosa);
+
+            function validarDatosCliente() {
+                const codigos = Object.keys(carrito);
+                if (!codigos.length) {
+                    alert("Agregá al menos un material para armar tu presupuesto.");
+                    return null;
+                }
+
+                const inputCel = document.getElementById("celular-cliente");
+                const celLimpio = limpiarCelular(inputCel.value);
+
+                if (!celLimpio || celLimpio.length < 7) {
+                    alert("Por favor ingresá un número de celular válido para que podamos contactarte y asesorarte con tu presupuesto.");
+                    inputCel.focus();
+                    return null;
+                }
+
+                const usuario = document.getElementById("nombre-cliente").value.trim() || "Consumidor Final";
+                const obra = document.getElementById("obra-cliente").value.trim() || "A consultar";
+                const ahora = new Date();
+                const fecha = ahora.toLocaleDateString("es-AR");
+                const hora = ahora.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" });
+                const codigoPresupuesto = `PRES-${ahora.getFullYear()}${String(ahora.getMonth() + 1).padStart(2, "0")}${String(ahora.getDate()).padStart(2, "0")}-${Math.floor(1000 + Math.random() * 9000)}`;
+
+                let totalGeneral = 0;
+                let totalUnidades = 0;
+                const items = [];
+
+                codigos.forEach(cod => {
+                    const p = productos.find(item => item.codigo === cod);
+                    if (!p) return;
+                    const cant = carrito[cod];
+                    const sub = p.precio * cant;
+                    totalGeneral += sub;
+                    totalUnidades += cant;
+                    items.push({
+                        codigo: p.codigo,
+                        nombre: p.nombre,
+                        rubro: p.rubro,
+                        precioUnitario: p.precio,
+                        cantidad: cant,
+                        subtotal: sub
+                    });
+                });
+
+                return {
+                    codigoPresupuesto,
+                    fecha,
+                    hora,
+                    usuario,
+                    celular: inputCel.value.trim(),
+                    celularLimpio: celLimpio,
+                    obra,
+                    items,
+                    totalUnidades,
+                    totalGeneral
+                };
+            }
+
+            function guardarPresupuestoEnHistorial(datos, canal) {
+                const listaActual = JSON.parse(localStorage.getItem(CLAVE_PRESUPUESTOS));
+                const presupuestos = Array.isArray(listaActual) ? listaActual : [];
+                presupuestos.unshift({
+                    ...datos,
+                    canal,
+                    estado: "Nuevo"
+                });
+                localStorage.setItem(CLAVE_PRESUPUESTOS, JSON.stringify(presupuestos));
+            }
+
+            function obtenerLogoBase64() {
+                return new Promise((resolve) => {
+                    const imgEl = document.getElementById("logo-corralon");
+                    if (!imgEl || !imgEl.complete || imgEl.naturalWidth === 0) {
+                        resolve(null);
+                        return;
+                    }
+                    try {
+                        const canvas = document.createElement("canvas");
+                        canvas.width = imgEl.naturalWidth;
+                        canvas.height = imgEl.naturalHeight;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(imgEl, 0, 0);
+                        resolve({
+                            dataUrl: canvas.toDataURL("image/png"),
+                            width: imgEl.naturalWidth,
+                            height: imgEl.naturalHeight
+                        });
+                    } catch (e) {
+                        resolve(null);
+                    }
+                });
+            }
+
+            async function generarPDFPresupuesto(datos) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                doc.setFillColor(11, 13, 16);
+                doc.rect(0, 0, 210, 44, "F");
+                doc.setFillColor(245, 158, 11);
+                doc.rect(0, 44, 210, 2, "F");
+
+                let inicioXTexto = 14;
+                const logoInfo = await obtenerLogoBase64();
+                if (logoInfo) {
+                    const maxW = 24;
+                    const maxH = 24;
+                    const ratio = Math.min(maxW / logoInfo.width, maxH / logoInfo.height);
+                    const drawW = logoInfo.width * ratio;
+                    const drawH = logoInfo.height * ratio;
+                    const drawY = 10 + (maxH - drawH) / 2;
+                    doc.addImage(logoInfo.dataUrl, "PNG", 14, drawY, drawW, drawH);
+                    inicioXTexto = 43;
+                }
+
+                doc.setTextColor(245, 158, 11);
+                doc.setFontSize(9);
+                doc.setFont("helvetica", "bold");
+                doc.text("Presupuesto Online", inicioXTexto, 12);
+
+                doc.setTextColor(255, 255, 255);
+                doc.setFontSize(13);
+                doc.setFont("helvetica", "bold");
+                doc.text("Corralon de Materiales Toledo Hnos S.R.L", inicioXTexto, 19);
+
+                doc.setTextColor(203, 213, 225);
+                doc.setFontSize(8.5);
+                doc.setFont("helvetica", "normal");
+                doc.text("Dirección: Av. Ortiz de Ocampo - Paraje La Cañada", inicioXTexto, 26);
+                doc.text("CUIT: 30-71686866-0   |   WhatsApp: 3804-205215", inicioXTexto, 32);
+
+                doc.setTextColor(30, 41, 59);
+                doc.setFontSize(9.5);
+                doc.setFont("helvetica", "bold");
+                doc.text(`Código de Presupuesto: ${datos.codigoPresupuesto}`, 14, 55);
+                doc.setFont("helvetica", "normal");
+                doc.text(`Fecha y hora: ${datos.fecha} - ${datos.hora} hs`, 14, 61);
+                doc.text(`Cliente / Empresa: ${datos.usuario}`, 14, 67);
+                doc.text(`Celular de contacto: ${datos.celular}`, 14, 73);
+                doc.text(`Obra / Entrega: ${datos.obra}`, 14, 79);
+
+                const filas = datos.items.map(item => [
+                    item.codigo,
+                    item.nombre,
+                    String(item.cantidad),
+                    formatoPesos(item.precioUnitario),
+                    formatoPesos(item.subtotal)
+                ]);
+
+                doc.autoTable({
+                    startY: 85,
+                    head: [["Cód.", "Material", "Cant.", "Precio Unit.", "Subtotal"]],
+                    body: filas,
+                    headStyles: { fillColor: [245, 158, 11], textColor: [11, 13, 16], fontStyle: "bold" },
+                    styles: { fontSize: 9.5 }
+                });
+
+                let yCursor = doc.lastAutoTable.finalY + 12;
+
+                const canvasEsquema = document.getElementById("canvas-esquema-obra");
+                if (ultimoCalculoEsquema && ultimoCalculoEsquema.modo !== "PINTURA" && canvasEsquema) {
+                    if (yCursor + 78 > 255) {
+                        doc.addPage();
+                        yCursor = 20;
+                    }
+                    const imgEsquema = canvasEsquema.toDataURL("image/png");
+                    doc.setFontSize(9.5);
+                    doc.setFont("helvetica", "bold");
+                    doc.setTextColor(30, 41, 59);
+                    doc.text("Esquema orientativo:", 14, yCursor);
+                    doc.addImage(imgEsquema, "PNG", 14, yCursor + 4, 150, 75);
+
+                    const c = ultimoCalculoEsquema.conteos || {};
+                    doc.setFontSize(8);
+                    doc.setFont("helvetica", "normal");
+                    doc.setTextColor(71, 85, 105);
+                    if (ultimoCalculoEsquema.modo === "TRADICIONAL" && ultimoCalculoEsquema.sub === "LOSA") {
+                        const medVig = c.medidaTensolite ? `${c.medidaTensolite.toFixed(2)} m` : "";
+                        doc.text(`Viguetas Tensolite ${medVig}: ${c.viguetas || 0} u  |  ${c.etiquetaLadrillo || "Ladrillos"}: ${c.ladrillos || 0} u  |  ${c.etiquetaMalla || "Mallas"}: ${c.mallas || 0} u`, 14, yCursor + 83);
+                    } else {
+                        doc.text(`Medidas: ${Number(ultimoCalculoEsquema.m1).toFixed(2)} m × ${Number(ultimoCalculoEsquema.m2).toFixed(2)} m`, 14, yCursor + 83);
+                    }
+                    yCursor += 91;
+                }
+
+                if (yCursor + 28 > 280) {
+                    doc.addPage();
+                    yCursor = 20;
+                }
+
+                doc.setFontSize(12.5);
+                doc.setFont("helvetica", "bold");
+                doc.setTextColor(11, 13, 16);
+                doc.text(`TOTAL ESTIMADO: ${formatoPesos(datos.totalGeneral)}`, 14, yCursor);
+
+                doc.setDrawColor(203, 213, 225);
+                doc.line(14, yCursor + 6, 196, yCursor + 6);
+
+                doc.setFontSize(8.5);
+                doc.setFont("helvetica", "bold");
+                doc.setTextColor(185, 28, 28);
+                doc.text("IMPORTANTE: Este documento es un presupuesto estimativo y NO remite como factura ni comprobante fiscal válido.", 14, yCursor + 13);
+
+                doc.setFont("helvetica", "normal");
+                doc.setTextColor(100, 116, 139);
+                doc.text(`Ref.: ${datos.codigoPresupuesto} — Corralon de Materiales Toledo Hnos S.R.L | CUIT: 30-71686866-0`, 14, yCursor + 19);
+                doc.text("Precios sujetos a actualización, disponibilidad de stock y costo de envío al momento de confirmar.", 14, yCursor + 24);
+
+                doc.save(`${datos.codigoPresupuesto}_Toledo_Hnos.pdf`);
+            }
+
+            function actualizarOpcionesSecoPorSistema() {
+                const sisEl = document.getElementById("seco-sistema");
+                const ambEl = document.getElementById("seco-ambiente");
+                const placaEl = document.getElementById("seco-placa");
+                const carasWrap = document.getElementById("wrap-seco-caras");
+                const perfilEl = document.getElementById("perfil-seco");
+                if (!sisEl || !ambEl || !placaEl) return;
+
+                const sis = sisEl.value;
+                if (sis === "PARED") {
+                    ambEl.innerHTML = `
+                        <option value="LIVING">Living / Comedor</option>
+                        <option value="HABITACION">Habitación / Oficina</option>
+                        <option value="BANO">Baño</option>
+                        <option value="LAVADERO">Lavadero</option>
+                        <option value="COCINA">Cocina</option>
+                    `;
+                    if (carasWrap) carasWrap.style.display = "block";
+                    if (perfilEl) perfilEl.value = "70";
+                } else if (sis === "REVESTIMIENTO") {
+                    ambEl.innerHTML = `
+                        <option value="REV_INT">Revestimiento interior (ambiente seco)</option>
+                        <option value="BANO">Revestimiento interior (baño / cocina / lavadero)</option>
+                        <option value="REV_EXT">Revestimiento exterior</option>
+                    `;
+                    if (carasWrap) carasWrap.style.display = "none";
+                    if (perfilEl) perfilEl.value = "35";
+                } else {
+                    ambEl.innerHTML = `
+                        <option value="CIE_INT">Cielorraso interior</option>
+                        <option value="CIE_EXT">Cielorraso exterior / alero</option>
+                    `;
+                    if (carasWrap) carasWrap.style.display = "none";
+                    if (perfilEl) perfilEl.value = "35";
+                }
+                sugerirPlacaPorAmbiente();
+            }
+
+            function sugerirPlacaPorAmbiente() {
+                const sisEl = document.getElementById("seco-sistema");
+                const ambEl = document.getElementById("seco-ambiente");
+                const placaEl = document.getElementById("seco-placa");
+                if (!sisEl || !ambEl || !placaEl) return;
+
+                const sis = sisEl.value;
+                const amb = ambEl.value;
+
+                if (sis === "PARED") {
+                    placaEl.innerHTML = `
+                        <option value="PLA12">Placa Yeso 12.5 mm Estándar</option>
+                        <option value="PLAH12">Placa Yeso Antihumedad 12.5 Verde</option>
+                        <option value="SUP08">Placa Superboard 8 mm (Cementicia)</option>
+                        <option value="SUP06">Placa Superboard 6 mm (Cementicia)</option>
+                    `;
+                    placaEl.value = (amb === "BANO" || amb === "LAVADERO" || amb === "COCINA") ? "PLAH12" : "PLA12";
+                } else if (sis === "REVESTIMIENTO") {
+                    placaEl.innerHTML = `
+                        <option value="PLA12">Placa Yeso 12.5 mm Estándar</option>
+                        <option value="PLAH12">Placa Yeso Antihumedad 12.5 Verde</option>
+                        <option value="SUP08">Placa Superboard 8 mm (Exterior)</option>
+                        <option value="SUP06">Placa Superboard 6 mm (Exterior)</option>
+                    `;
+                    if (amb === "REV_EXT") placaEl.value = "SUP08";
+                    else if (amb === "BANO") placaEl.value = "PLAH12";
+                    else placaEl.value = "PLA12";
+                } else {
+                    placaEl.innerHTML = `
+                        <option value="PLA095">Placa Yeso 9.5 mm (Junta tomada)</option>
+                        <option value="PLA12">Placa Yeso 12.5 mm</option>
+                        <option value="PVC60">Placa Yeso c/PVC Rugosa 8uni 60x60</option>
+                        <option value="SUP06">Placa Superboard 6 mm (Exterior)</option>
+                        <option value="SUP08">Placa Superboard 8 mm (Exterior)</option>
+                    `;
+                    placaEl.value = amb === "CIE_EXT" ? "SUP06" : "PLA095";
+                }
+            }
+
+            function actualizarCamposLosa() {
+                const subEl = document.getElementById("sub-trad");
+                const ladrilloWrap = document.getElementById("wrap-ladrillo-losa");
+                const aleroBox = document.getElementById("alero-losa-box");
+                if (!subEl) return;
+
+                const esLosa = subEl.value === "LOSA";
+                if (ladrilloWrap) ladrilloWrap.style.display = esLosa ? "block" : "none";
+                if (aleroBox) aleroBox.style.display = esLosa ? "flex" : "none";
+            }
+
+            function pintarCamposCalc() {
+                document.getElementById("resultado-obra").style.display = "none";
+                msgCargadoObra.textContent = "";
+                notaCalcExtra.innerHTML = "";
+                ultimaSugerencia = [];
+                ultimoCalculoEsquema = null;
+
+                if (modoCalc === "TRADICIONAL") {
+                    camposCalc.innerHTML = `
+                        <div>
+                            <label for="sub-trad">¿Qué vas a hacer?</label>
+                            <select id="sub-trad" class="campo-select" style="width: 100%;">
+                                <option value="LOSA">Losa / cubierta</option>
+                                <option value="PARED">Pared de ladrillos huecos</option>
+                                <option value="REVOQUE_FINO">Revoque fino</option>
+                                <option value="CARPETA">Carpeta o contrapiso</option>
+                            </select>
+                        </div>
+                        <div id="wrap-ladrillo-losa">
+                            <label for="ladrillo-losa">Tipo de ladrillo de techo</label>
+                            <select id="ladrillo-losa" class="campo-select" style="width: 100%;">
+                                <option value="RAPILOSA">Rapilosa 12,2 × 40 × 25 cm</option>
+                                <option value="TERGOPOL">Ladrillo Tergopol 12 × 40 × 100 cm</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="m1">Ancho / Largo 1 (m)</label>
+                            <input type="number" id="m1" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 4.00" min="0.1" step="0.1">
+                        </div>
+                        <div>
+                            <label for="m2">Largo / Alto 2 (m)</label>
+                            <input type="number" id="m2" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 3.00" min="0.1" step="0.1">
+                        </div>
+                    `;
+                    notaCalcExtra.innerHTML = `
+                        <div id="alero-losa-box" class="alero-box">
+                            <label class="alero-check">
+                                <input type="checkbox" id="chk-alero-losa">
+                                <span>¿Querés cotización con alero?</span>
+                            </label>
+                            <div id="wrap-medida-alero" class="alero-medida-wrap">
+                                <label for="medida-alero" style="margin: 0; font-size: 0.82rem; color: var(--texto);">Medida del alero (m):</label>
+                                <input type="number" id="medida-alero" class="campo-texto" style="width: 120px; min-width: 0; padding: 8px 10px;" placeholder="Ej: 0.40" min="0.05" step="0.05">
+                            </div>
+                        </div>
+                    `;
+
+                    document.getElementById("sub-trad").addEventListener("change", actualizarCamposLosa);
+                    const chkAlero = document.getElementById("chk-alero-losa");
+                    const wrapAlero = document.getElementById("wrap-medida-alero");
+                    chkAlero.addEventListener("change", () => {
+                        wrapAlero.classList.toggle("visible", chkAlero.checked);
+                        if (chkAlero.checked) {
+                            document.getElementById("medida-alero").focus();
+                        }
+                    });
+                    actualizarCamposLosa();
+                } else if (modoCalc === "SECO") {
+                    camposCalc.innerHTML = `
+                        <div>
+                            <label for="seco-sistema">¿Qué vas a construir?</label>
+                            <select id="seco-sistema" class="campo-select" style="width: 100%;">
+                                <option value="PARED">Pared interior (divisoria)</option>
+                                <option value="REVESTIMIENTO">Revestimiento de pared</option>
+                                <option value="CIELORRASO">Cielorraso</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="seco-ambiente">Ambiente / Ubicación</label>
+                            <select id="seco-ambiente" class="campo-select" style="width: 100%;"></select>
+                        </div>
+                        <div id="wrap-seco-caras">
+                            <label for="seco-caras">Emplacado de pared</label>
+                            <select id="seco-caras" class="campo-select" style="width: 100%;">
+                                <option value="2">Doble cara (ambos lados)</option>
+                                <option value="1">Simple cara (1 solo lado)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="seco-placa">Tipo de placa</label>
+                            <select id="seco-placa" class="campo-select" style="width: 100%;"></select>
+                        </div>
+                        <div>
+                            <label for="perfil-seco">Perfil / Solera</label>
+                            <select id="perfil-seco" class="campo-select" style="width: 100%;">
+                                <option value="70">70 mm x 2.600 ml</option>
+                                <option value="35">35 mm x 2.600 ml</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="m1">Ancho / Largo (m)</label>
+                            <input type="number" id="m1" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 4.00" min="0.1" step="0.1">
+                        </div>
+                        <div>
+                            <label for="m2">Alto / Ancho 2 (m)</label>
+                            <input type="number" id="m2" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 2.50" min="0.1" step="0.1">
+                        </div>
+                        <div>
+                            <label for="aberturas-seco">Puertas / ventanas (m²)</label>
+                            <input type="number" id="aberturas-seco" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 1.60" min="0" step="0.1">
+                        </div>
+                    `;
+                    notaCalcExtra.innerHTML = `
+                        <div class="nota-regla-seco">
+                            <strong>Criterio de aberturas (Durlock):</strong> si puertas/ventanas suman <strong>menos de 4 m²</strong> no se descuentan (cubren recortes y refuerzos de vano); si suman <strong>4 m² o más</strong> se descuentan automáticamente.
+                        </div>
+                    `;
+                    actualizarOpcionesSecoPorSistema();
+                    document.getElementById("seco-sistema").addEventListener("change", actualizarOpcionesSecoPorSistema);
+                    document.getElementById("seco-ambiente").addEventListener("change", sugerirPlacaPorAmbiente);
+                } else {
+                    camposCalc.innerHTML = `
+                        <div>
+                            <label for="sub-pint">¿Qué superficie vas a aplicar?</label>
+                            <select id="sub-pint" class="campo-select" style="width: 100%;">
+                                <option value="MURO">Muro interior / exterior (Látex)</option>
+                                <option value="METAL">Metal / aberturas / rejas (Sintético)</option>
+                                <option value="TECHO">Techo / terraza (Impermeabilizante)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="m1">Ancho / Largo 1 (m)</label>
+                            <input type="number" id="m1" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 4.00" min="0.1" step="0.5">
+                        </div>
+                        <div>
+                            <label for="m2">Largo / Alto 2 (m)</label>
+                            <input type="number" id="m2" class="campo-texto" style="width: 100%; min-width: 0;" placeholder="Ej: 3.00" min="0.1" step="0.5">
+                        </div>
+                        <div>
+                            <label for="manos-pint">Manos a aplicar</label>
+                            <select id="manos-pint" class="campo-select" style="width: 100%;">
+                                <option value="2">2 manos (recomendado)</option>
+                                <option value="3">3 manos</option>
+                                <option value="1">1 mano</option>
+                            </select>
+                        </div>
+                    `;
+                }
+            }
+
+            document.getElementById("tabs-calc").addEventListener("click", (e) => {
+                const btn = e.target.closest(".tab-calc");
+                if (!btn) return;
+                modoCalc = btn.getAttribute("data-modo");
+                document.querySelectorAll(".tab-calc").forEach(t => {
+                    t.classList.toggle("activo", t.getAttribute("data-modo") === modoCalc);
+                });
+                pintarCamposCalc();
+            });
+
+            document.getElementById("btn-calcular-obra").addEventListener("click", () => {
+                const a = leerMedidaInput("m1");
+                const b = leerMedidaInput("m2");
+
+                if (a <= 0 || b <= 0) {
+                    alert("Completá las medidas en metros para calcular los materiales.");
+                    return;
+                }
+
+                msgCargadoObra.textContent = "";
+                const subActual = modoCalc === "TRADICIONAL"
+                    ? document.getElementById("sub-trad").value
+                    : modoCalc === "PINTURA"
+                        ? document.getElementById("sub-pint").value
+                        : "";
+                const manosActual = modoCalc === "PINTURA"
+                    ? (Number(document.getElementById("manos-pint").value) || 2)
+                    : 2;
+
+                const losaOptsActual = (modoCalc === "TRADICIONAL" && subActual === "LOSA") ? {
+                    tipoLadrillo: document.getElementById("ladrillo-losa").value,
+                    tieneAlero: document.getElementById("chk-alero-losa").checked,
+                    aleroM: document.getElementById("chk-alero-losa").checked ? leerMedidaInput("medida-alero") : 0
+                } : null;
+
+                const secoOptsActual = modoCalc === "SECO" ? {
+                    sistema: document.getElementById("seco-sistema").value,
+                    ambiente: document.getElementById("seco-ambiente").value,
+                    caras: document.getElementById("seco-caras").value,
+                    codPlaca: document.getElementById("seco-placa").value,
+                    perfilEsp: document.getElementById("perfil-seco").value,
+                    aberturasM2: leerMedidaInput("aberturas-seco")
+                } : null;
+
+                const sentidoInicial = ultimoCalculoEsquema && ultimoCalculoEsquema.sentido
+                    ? ultimoCalculoEsquema.sentido
+                    : "HORIZONTAL";
+
+                const res = armarSugerenciaYCabecera(modoCalc, subActual, a, b, sentidoInicial, manosActual, secoOptsActual, losaOptsActual);
+                ultimaSugerencia = res.sugerencia;
+                renderizarSugerencia(res.sugerencia, res.cabecera);
+
+                ultimoCalculoEsquema = {
+                    modo: modoCalc,
+                    sub: subActual,
+                    m1: a,
+                    m2: b,
+                    manos: manosActual,
+                    secoOpts: secoOptsActual,
+                    losaOpts: losaOptsActual,
+                    sentido: sentidoInicial,
+                    conteos: res.conteos,
+                    titulo: res.cabecera
+                };
+                dibujarEsquemaObra(ultimoCalculoEsquema);
+
+                document.getElementById("resultado-obra").style.display = "block";
+            });
+
+            document.getElementById("btn-cargar-sugerencia").addEventListener("click", () => {
+                if (!ultimaSugerencia.length) {
+                    alert("Primero hacé clic en 'Calcular Materiales'.");
+                    return;
+                }
+                let agregados = 0;
+                let faltantes = 0;
+                ultimaSugerencia.forEach(item => {
+                    if (item.encontrado && item.codigo && productos.some(p => p.codigo === item.codigo)) {
+                        carrito[item.codigo] = (carrito[item.codigo] || 0) + item.cant;
+                        agregados++;
+                    } else {
+                        faltantes++;
+                    }
+                });
+                dibujarTabla();
+                dibujarResumen();
+                if (agregados && !faltantes) {
+                    msgCargadoObra.textContent = "✓ Cargado en Tu Cotización según catálogo de Admin";
+                } else if (agregados && faltantes) {
+                    msgCargadoObra.textContent = `✓ Se cargaron ${agregados} ítems (${faltantes} aún no están cargados en Admin)`;
+                } else {
+                    msgCargadoObra.textContent = "⚠ Cargá los productos reales desde Admin para pasarlos con su precio";
+                }
+            });
+
+            function dibujarTabla() {
+                const texto = normalizar(buscarProd.value);
+                const rubro = selRubro.value;
+
+                if (texto.length < 3) {
+                    tablaResultados.style.display = "none";
+                    avisoOculto.style.display = "block";
+                    avisoOculto.innerHTML = `
+                        <i class="fas fa-search"></i>
+                        Escribí al menos <strong>3 letras</strong> en la barra dorada de arriba (por ejemplo: <strong>placa</strong>, <strong>cem</strong>, <strong>cal</strong> o <strong>látex</strong>) para ver los precios y sumar cantidades.
+                    `;
+                    return;
+                }
+
+                const lista = productos.filter(p => {
+                    const matchDesc = normalizar(p.nombre).includes(texto) || normalizar(p.codigo).includes(texto);
+                    const matchRubro = rubro === "TODOS" || p.rubro === rubro;
+                    return matchDesc && matchRubro;
+                });
+
+                avisoOculto.style.display = "none";
+                tablaResultados.style.display = "table";
+
+                if (!lista.length) {
+                    cuerpoTabla.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--texto-suave);">No se encontraron materiales con "<strong>${buscarProd.value.trim()}</strong>" en la lista cargada.</td></tr>`;
+                    return;
+                }
+
+                cuerpoTabla.innerHTML = lista.map(p => {
+                    const cant = carrito[p.codigo] || 0;
+                    return `
+                        <tr>
+                            <td><strong>${p.codigo}</strong></td>
+                            <td>${p.nombre}</td>
+                            <td><span class="rubro-tag">${p.rubro}</span></td>
+                            <td><strong>${formatoPesos(p.precio)}</strong></td>
+                            <td>
+                                <div class="cant-box">
+                                    <button type="button" onclick="ajustarCant('${p.codigo}', -1)">-</button>
+                                    <span>${cant}</span>
+                                    <button type="button" onclick="ajustarCant('${p.codigo}', 1)">+</button>
+                                </div>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
+            }
+
+            window.ajustarCant = function (codigo, delta) {
+                const actual = carrito[codigo] || 0;
+                const nueva = actual + delta;
+                if (nueva <= 0) delete carrito[codigo];
+                else carrito[codigo] = nueva;
+                dibujarTabla();
+                dibujarResumen();
+            };
+
+            function dibujarResumen() {
+                const cont = document.getElementById("lista-cotizacion");
+                const totalEl = document.getElementById("total-estimado");
+                const badgeEl = document.getElementById("badge-cant");
+                const codigos = Object.keys(carrito);
+
+                let total = 0;
+                let unidades = 0;
+
+                if (!codigos.length) {
+                    cont.innerHTML = `<p style="color: var(--texto-suave); text-align: center; padding: 18px 8px;">Buscá por descripción (3+ letras) o usá el Calculador para armar tu presupuesto.</p>`;
+                    totalEl.textContent = "$0";
+                    badgeEl.textContent = "0";
+                    return;
+                }
+
+                cont.innerHTML = codigos.map(cod => {
+                    const prod = productos.find(item => item.codigo === cod);
+                    if (!prod) return "";
+                    const cant = carrito[cod];
+                    const sub = prod.precio * cant;
+                    total += sub;
+                    unidades += cant;
+                    return `
+                        <div class="fila-resumen">
+                            <div>
+                                <strong>${prod.nombre}</strong>
+                                <small>${cant} x ${formatoPesos(prod.precio)}</small>
+                            </div>
+                            <strong>${formatoPesos(sub)}</strong>
+                        </div>
+                    `;
+                }).join("");
+
+                totalEl.textContent = formatoPesos(total);
+                badgeEl.textContent = unidades;
+            }
+
+            buscarProd.addEventListener("input", dibujarTabla);
+            selRubro.addEventListener("change", dibujarTabla);
+
+            document.getElementById("btn-vaciar").addEventListener("click", () => {
+                carrito = {};
+                dibujarTabla();
+                dibujarResumen();
+            });
+
+            document.getElementById("btn-wsp").addEventListener("click", () => {
+                const datos = validarDatosCliente();
+                if (!datos) return;
+
+                guardarPresupuestoEnHistorial(datos, "WhatsApp");
+
+                const detalleProductos = datos.items.map((item, index) => [
+                    `${index + 1}. *${item.nombre}* (${item.codigo})`,
+                    `   • Cantidad: *${item.cantidad}*  |  Unitario: ${formatoPesos(item.precioUnitario)}  |  Subtotal: *${formatoPesos(item.subtotal)}*`
+                ].join("\n"));
+
+                const mensaje = [
+                    "📋 *Presupuesto Online*",
+                    "*Corralon de Materiales Toledo Hnos S.R.L*",
+                    "━━━━━━━━━━━━━━━━━━━━",
+                    `🔖 *Código:* ${datos.codigoPresupuesto}`,
+                    `📅 *Fecha:* ${datos.fecha}`,
+                    `🕒 *Hora:* ${datos.hora} hs`,
+                    `👤 *Enviado por:* ${datos.usuario}`,
+                    `📱 *Celular:* ${datos.celular}`,
+                    `📍 *Obra / Entrega:* ${datos.obra}`,
+                    "━━━━━━━━━━━━━━━━━━━━",
+                    "🧱 *DETALLE DE MATERIALES:*",
+                    "",
+                    detalleProductos.join("\n\n"),
+                    "",
+                    "━━━━━━━━━━━━━━━━━━━━",
+                    `📦 *Total de unidades:* ${datos.totalUnidades}`,
+                    `💰 *TOTAL ESTIMADO: ${formatoPesos(datos.totalGeneral)}*`,
+                    "_Presupuesto estimativo: NO remite como factura ni comprobante fiscal._"
+                ].join("\n");
+
+                const url = `https://wa.me/${NUMERO_WSP}?text=${encodeURIComponent(mensaje)}`;
+                window.open(url, "_blank");
+            });
+
+            document.getElementById("btn-descargar").addEventListener("click", async () => {
+                const datos = validarDatosCliente();
+                if (!datos) return;
+
+                guardarPresupuestoEnHistorial(datos, "PDF");
+                await generarPDFPresupuesto(datos);
+            });
+
+            pintarCamposCalc();
+            dibujarTabla();
+            dibujarResumen();
+        });
+    </script>
+</body>
+</html>

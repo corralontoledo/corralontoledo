@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Precios | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .login-caja {
+            max-width: 390px;
+            margin: 50px auto;
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 28px;
+            text-align: center;
+        }
+        .login-caja h2 {
+            font-size: 1.35rem;
+            margin: 12px 0 6px;
+        }
+        .login-caja p {
+            color: var(--texto-suave);
+            font-size: 0.88rem;
+            margin-bottom: 18px;
+        }
+        .campo-admin, .select-admin {
+            width: 100%;
+            background-color: var(--fondo);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 10px 12px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            outline: none;
+        }
+        .campo-admin:focus, .select-admin:focus {
+            border-color: var(--acento);
+        }
+        .btn-acento {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border: none;
+            border-radius: 6px;
+            padding: 11px 16px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .btn-acento:hover {
+            background-color: var(--acento-hover);
+        }
+        .metricas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+        .metrica-card {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 18px;
+        }
+        .metrica-card span {
+            font-size: 0.76rem;
+            color: var(--texto-suave);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .metrica-card strong {
+            display: block;
+            font-size: 1.65rem;
+            color: var(--acento);
+            margin-top: 4px;
+        }
+        .bloque-admin {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 22px;
+            margin-bottom: 24px;
+        }
+        .bloque-admin h3 {
+            font-size: 1.08rem;
+            color: var(--acento);
+            margin-bottom: 14px;
+        }
+        .form-alta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px;
+            align-items: end;
+        }
+        .form-alta label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--texto-suave);
+            margin-bottom: 5px;
+        }
+        .barra-listado {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .tabla-wrap {
+            overflow-x: auto;
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        th {
+            background-color: var(--superficie-2);
+            color: var(--texto-suave);
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--borde);
+        }
+        td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--borde);
+            font-size: 0.9rem;
+        }
+        .rubro-tag {
+            background-color: rgba(245, 158, 11, 0.14);
+            color: var(--acento);
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.74rem;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+        .input-precio {
+            width: 115px;
+            background-color: var(--fondo);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 5px;
+            padding: 6px 8px;
+            font-weight: 700;
+        }
+        .btn-ok {
+            background-color: #16a34a;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 11px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-del {
+            background-color: #dc2626;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-secundario-sm {
+            background-color: transparent;
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            border-radius: 6px;
+            padding: 8px 12px;
+            font-size: 0.82rem;
+            cursor: pointer;
+        }
+        .btn-secundario-sm:hover {
+            color: var(--texto);
+            border-color: var(--texto-suave);
+        }
+        .aviso-guardado {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background-color: #16a34a;
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            display: none;
+            z-index: 200;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS.</h1>
+                    <span>Panel de Superusuario — Precios</span>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="../index.html">Inicio</a>
+                <a href="materiales.html">Materiales</a>
+                <a href="cotizador.html">Precios y Cotizador</a>
+                <a href="presupuestos.html">Presupuestos</a>
+                <a href="admin.html" class="activo">Admin</a>
+            </nav>
+            <a href="presupuestos.html" class="btn-nav">
+                <i class="fas fa-clipboard-list"></i> Ver Presupuestos
+            </a>
+        </div>
+    </header>
+
+    <div id="pantalla-login" class="contenedor">
+        <div class="login-caja">
+            <i class="fas fa-lock" style="font-size: 2rem; color: var(--acento);"></i>
+            <h2>Acceso Superusuario</h2>
+            <p>Ingresá para cargar y actualizar materiales y precios.</p>
+            <input type="password" id="clave-admin" class="campo-admin" placeholder="Clave de acceso" style="margin-bottom: 12px;">
+            <button type="button" id="btn-entrar" class="btn-acento" style="width: 100%;">Ingresar</button>
+        </div>
+    </div>
+
+    <main id="panel-precios" class="seccion" style="display: none; padding-top: 36px;">
+        <div class="contenedor">
+            <div class="barra-listado">
+                <div>
+                    <span class="etiqueta">Gestión de Catálogo</span>
+                    <h2 style="font-size: 1.8rem; font-weight: 900; margin-top: 6px;">Cargar y Actualizar Materiales</h2>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <a href="presupuestos.html" class="btn-nav"><i class="fas fa-clipboard-list"></i> Presupuestos de Clientes</a>
+                    <button type="button" id="btn-salir" class="btn-secundario-sm">Cerrar sesión</button>
+                </div>
+            </div>
+
+            <div class="metricas-grid">
+                <div class="metrica-card">
+                    <span>Materiales cargados</span>
+                    <strong id="contador-materiales">0</strong>
+                </div>
+                <div class="metrica-card">
+                    <span>Rubros activos</span>
+                    <strong id="contador-rubros">0</strong>
+                </div>
+            </div>
+
+            <section class="bloque-admin">
+                <h3><i class="fas fa-plus-circle"></i> Cargar Nuevo Material</h3>
+                <div class="form-alta">
+                    <div>
+                        <label for="cod-nuevo">Código</label>
+                        <input type="text" id="cod-nuevo" class="campo-admin" placeholder="Ej: CEM01">
+                    </div>
+                    <div>
+                        <label for="nom-nuevo">Material / Descripción</label>
+                        <input type="text" id="nom-nuevo" class="campo-admin" placeholder="Ej: Cemento Portland x 50 kg">
+                    </div>
+                    <div>
+                        <label for="rub-nuevo">Rubro</label>
+                        <select id="rub-nuevo" class="select-admin"></select>
+                    </div>
+                    <div>
+                        <label for="pre-nuevo">Precio ($)</label>
+                        <input type="number" id="pre-nuevo" class="campo-admin" placeholder="Ej: 9800">
+                    </div>
+                    <button type="button" id="btn-guardar-nuevo" class="btn-acento">+ Guardar</button>
+                </div>
+            </section>
+
+            <section class="bloque-admin">
+                <div class="barra-listado" style="margin-bottom: 14px;">
+                    <h3 style="margin: 0;"><i class="fas fa-tags"></i> Listado de Materiales y Precios</h3>
+                    <input type="text" id="filtro-admin" class="campo-admin" style="width: 220px;" placeholder="Filtrar código o nombre...">
+                </div>
+
+                <div class="tabla-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Cód.</th>
+                                <th>Material</th>
+                                <th>Rubro</th>
+                                <th>Precio ($)</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabla-admin-body"></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="contacto" class="footer">
+        <div class="contenedor footer-contenido">
+            <div>
+                <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
+                <p>Materiales de construcción y ferretería.</p>
+            </div>
+            <div>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
+                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
+            </div>
+        </div>
+        <div class="contenedor footer-pie">
+            <p>
+                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
+                <a href="admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <div id="toast-ok" class="aviso-guardado">¡Guardado!</div>
+
+    <script src="../js/datos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const CLAVE_PRUEBA = "toledo2026";
+            const CLAVE_STORAGE = "corralon_precios_v1";
+
+            const selRubro = document.getElementById("rub-nuevo");
+            RUBROS_CORRALON.forEach(r => {
+                const op = document.createElement("option");
+                op.value = r.id;
+                op.textContent = r.titulo;
+                selRubro.appendChild(op);
+            });
+
+            document.getElementById("contador-rubros").textContent = RUBROS_CORRALON.length;
+
+            function leerProductos() {
+                const raw = localStorage.getItem(CLAVE_STORAGE);
+                if (!raw) {
+                    localStorage.setItem(CLAVE_STORAGE, JSON.stringify([]));
+                    return [];
+                }
+                return JSON.parse(raw);
+            }
+
+            function escribirProductos(arr) {
+                localStorage.setItem(CLAVE_STORAGE, JSON.stringify(arr));
+            }
+
+            function avisar(msg) {
+                const el = document.getElementById("toast-ok");
+                el.textContent = msg;
+                el.style.display = "block";
+                setTimeout(() => { el.style.display = "none"; }, 2000);
+            }
+
+            function actualizarMetricas() {
+                document.getElementById("contador-materiales").textContent = leerProductos().length;
+            }
+
+            function mostrarPanel() {
+                document.getElementById("pantalla-login").style.display = "none";
+                document.getElementById("panel-precios").style.display = "block";
+                actualizarMetricas();
+                dibujarAdmin();
+            }
+
+            const inputClave = document.getElementById("clave-admin");
+            function intentarEntrar() {
+                if (inputClave.value === CLAVE_PRUEBA) {
+                    sessionStorage.setItem("toledo_admin_ok", "1");
+                    mostrarPanel();
+                } else {
+                    alert("Clave incorrecta.");
+                }
+            }
+
+            if (sessionStorage.getItem("toledo_admin_ok") === "1") {
+                mostrarPanel();
+            }
+
+            document.getElementById("btn-entrar").addEventListener("click", intentarEntrar);
+            inputClave.addEventListener("keyup", e => { if (e.key === "Enter") intentarEntrar(); });
+
+            document.getElementById("btn-salir").addEventListener("click", () => {
+                sessionStorage.removeItem("toledo_admin_ok");
+                location.reload();
+            });
+
+            document.getElementById("btn-guardar-nuevo").addEventListener("click", () => {
+                const codigo = document.getElementById("cod-nuevo").value.trim().toUpperCase();
+                const nombre = document.getElementById("nom-nuevo").value.trim();
+                const rubro = selRubro.value;
+                const precio = Number(document.getElementById("pre-nuevo").value);
+
+                if (!codigo || !nombre || !precio || precio <= 0) {
+                    alert("Completá código, material y un precio mayor a 0.");
+                    return;
+                }
+
+                const lista = leerProductos();
+                if (lista.some(p => p.codigo === codigo)) {
+                    alert("Ya existe un material con ese código.");
+                    return;
+                }
+
+                lista.unshift({ codigo, nombre, rubro, precio });
+                escribirProductos(lista);
+
+                document.getElementById("cod-nuevo").value = "";
+                document.getElementById("nom-nuevo").value = "";
+                document.getElementById("pre-nuevo").value = "";
+
+                actualizarMetricas();
+                dibujarAdmin();
+                avisar("Material guardado");
+            });
+
+            document.getElementById("filtro-admin").addEventListener("input", dibujarAdmin);
+
+            function dibujarAdmin() {
+                const filtro = document.getElementById("filtro-admin").value.toLowerCase().trim();
+                const lista = leerProductos();
+                const tbody = document.getElementById("tabla-admin-body");
+
+                const filas = lista
+                    .map((p, idx) => ({ ...p, idx }))
+                    .filter(item =>
+                        item.codigo.toLowerCase().includes(filtro) ||
+                        item.nombre.toLowerCase().includes(filtro) ||
+                        item.rubro.toLowerCase().includes(filtro)
+                    );
+
+                if (!filas.length) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--texto-suave);">Todavía no hay materiales cargados. Usá el formulario de arriba para cargarlos desde Superusuario.</td></tr>`;
+                    return;
+                }
+
+                tbody.innerHTML = filas.map(p => `
+                    <tr>
+                        <td><strong>${p.codigo}</strong></td>
+                        <td>${p.nombre}</td>
+                        <td><span class="rubro-tag">${p.rubro}</span></td>
+                        <td>
+                            <input type="number" class="input-precio" id="pre-fila-${p.idx}" value="${p.precio}">
+                        </td>
+                        <td style="display:flex; gap:6px;">
+                            <button type="button" class="btn-ok" onclick="guardarFila(${p.idx})">Guardar</button>
+                            <button type="button" class="btn-del" onclick="borrarFila(${p.idx})" title="Eliminar"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join("");
+            }
+
+            window.guardarFila = function (idx) {
+                const lista = leerProductos();
+                const nuevoPrecio = Number(document.getElementById(`pre-fila-${idx}`).value);
+                if (!nuevoPrecio || nuevoPrecio <= 0) {
+                    alert("Ingresá un precio válido.");
+                    return;
+                }
+                lista[idx].precio = nuevoPrecio;
+                escribirProductos(lista);
+                avisar("Precio actualizado");
+            };
+
+            window.borrarFila = function (idx) {
+                const lista = leerProductos();
+                if (!confirm(`¿Eliminar "${lista[idx].nombre}"?`)) return;
+                lista.splice(idx, 1);
+                escribirProductos(lista);
+                actualizarMetricas();
+                dibujarAdmin();
+                avisar("Material eliminado");
+            };
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corralón Toledo Hnos. S.R.L | Inicio</title>
+    <link rel="icon" type="image/png" href="img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+    <style>
+        /* Carrusel de marcas en el pie de página */
+        .marcas-footer {
+            border-top: 1px solid var(--borde);
+            border-bottom: 1px solid var(--borde);
+            background-color: var(--superficie);
+            padding: 18px 0;
+            margin-bottom: 24px;
+            overflow: hidden;
+        }
+        .marcas-titulo {
+            text-align: center;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--texto-suave);
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+        .marcas-viewport {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+        }
+        .marcas-track {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: max-content;
+            animation: desplazar-marcas-izq 32s linear infinite;
+        }
+        .marcas-viewport:hover .marcas-track {
+            animation-play-state: paused;
+        }
+        .marca-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 7px;
+            height: 44px;
+            min-width: 108px;
+            padding: 6px 12px;
+            flex-shrink: 0;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+        .marca-item:hover {
+            transform: translateY(-2px);
+            border-color: var(--acento);
+        }
+        .marca-item img {
+            max-height: 28px;
+            max-width: 96px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+        @keyframes desplazar-marcas-izq {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marcas-track {
+                animation: none;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="index.html" class="logo">
+                <img src="img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS S.R.L</h1>
+                    <span>Materiales de Construcción y Ferretería en General</span>
+                </div>
+            </a>
+            <nav class="menu">
+                <a href="index.html" class="activo">Inicio</a>
+                <a href="secciones/materiales.html">Materiales</a>
+                <a href="secciones/cotizador.html">Precios y Cotizador</a>
+                <a href="#contacto">Contacto</a>
+            </nav>
+            <a href="secciones/cotizador.html" class="btn-nav">
+                <i class="fas fa-file-invoice-dollar"></i> Cotizar
+            </a>
+        </div>
+    </header>
+
+    <section class="portada">
+        <div class="slide activa" style="background-image: url('img/banner1.jpg');">
+            <div class="portada-overlay"></div>
+            <div class="contenedor portada-contenido">
+                <span class="etiqueta">Corralón y Ferretería</span>
+                <h2>Todo para tu obra en un solo lugar</h2>
+                <p>Consultá los materiales disponibles y armá tu presupuesto estimativo en minutos.</p>
+                <div class="botones-portada">
+                    <a href="secciones/cotizador.html" class="btn-primario">Precios y Cotizador</a>
+                    <a href="secciones/materiales.html" class="btn-secundario">Ver Materiales</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('img/banner2.jpg');">
+            <div class="portada-overlay"></div>
+            <div class="contenedor portada-contenido">
+                <span class="etiqueta">Obra Gruesa y Estructuras</span>
+                <h2>Cementos, Hierros, Ladrillos y Áridos</h2>
+                <p>Stock permanente para obras particulares, constructoras y proyectos en marcha.</p>
+                <div class="botones-portada">
+                    <a href="secciones/materiales.html" class="btn-primario">Explorar Materiales</a>
+                    <a href="secciones/cotizador.html" class="btn-secundario">Armar Presupuesto</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" style="background-image: url('img/banner3.jpg');">
+            <div class="portada-overlay"></div>
+            <div class="contenedor portada-contenido">
+                <span class="etiqueta">Presupuesto Estimativo</span>
+                <h2>Calculá tu pedido y descargalo</h2>
+                <p>Elegí cantidades en el cotizador y descargá un resumen estimado en PDF.</p>
+                <div class="botones-portada">
+                    <a href="secciones/cotizador.html" class="btn-primario">Ir al Cotizador</a>
+                    <a href="#contacto" class="btn-secundario">Contacto</a>
+                </div>
+            </div>
+        </div>
+
+        <button type="button" class="slider-btn prev" id="btn-prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+        <button type="button" class="slider-btn next" id="btn-next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
+    </section>
+
+    <section class="seccion">
+        <div class="contenedor">
+            <div class="titulo-seccion">
+                <span>Accesos principales</span>
+                <h2>¿Qué querés consultar?</h2>
+            </div>
+            <div class="grid-tarjetas">
+                <a href="secciones/materiales.html" class="tarjeta">
+                    <i class="fas fa-cubes"></i>
+                    <h3>Lista de Materiales</h3>
+                    <p>Conocé los rubros y materiales que trabajamos en el corralón.</p>
+                </a>
+                <a href="secciones/cotizador.html" class="tarjeta">
+                    <i class="fas fa-calculator"></i>
+                    <h3>Precios y Cotizador</h3>
+                    <p>Revisá los precios y armá tu presupuesto estimativo descargable.</p>
+                </a>
+                <a href="#contacto" class="tarjeta">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Sucursal y Horarios</h3>
+                    <p>Ubicación, teléfono de contacto y horarios de atención.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto" class="footer">
+        <div class="marcas-footer" aria-label="Marcas con las que trabajamos">
+            <p class="marcas-titulo">Marcas que respaldan nuestras obras</p>
+            <div class="marcas-viewport">
+                <div class="marcas-track">
+                    <!-- Tanda 1: 16 marcas -->
+                    <div class="marca-item"><img src="img/marcas/acindar.png" alt="Acindar" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/avellaneda.png" alt="Cementos Avellaneda" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/awaduct.png" alt="Awaduct" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/black-decker.png" alt="Black+Decker" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/bremen.png" alt="Bremen" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/ferrum.png" alt="Ferrum" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/fv.png" alt="FV" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/gardex.png" alt="Gardex" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/herfasa.png" alt="Herfasa" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/hidro3.png" alt="Hidro3" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/holcim.png" alt="Holcim" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/loma-negra.png" alt="Loma Negra" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/tensolite.png" alt="Tensolite" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/total.png" alt="Total" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/tuboforte.png" alt="Tuboforte" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item"><img src="img/marcas/weber.png" alt="Weber" onerror="this.parentElement.style.display='none'"></div>
+
+                    <!-- Tanda 2 duplicada para bucle continuo -->
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/acindar.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/avellaneda.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/awaduct.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/black-decker.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/bremen.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/ferrum.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/fv.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/gardex.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/herfasa.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/hidro3.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/holcim.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/loma-negra.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/tensolite.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/total.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/tuboforte.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/weber.png" alt="" onerror="this.parentElement.style.display='none'"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="contenedor footer-contenido">
+            <div>
+                <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
+                <p>Materiales de construcción y ferretería.</p>
+            </div>
+            <div>
+                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
+                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
+                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
+            </div>
+        </div>
+        <div class="contenedor footer-pie">
+            <p>
+                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
+                <a href="secciones/presupuestos.html" class="btn-admin-discreto" title="Presupuestos de Clientes">
+                    <i class="fas fa-clipboard-list"></i> Presupuestos
+                </a>
+                <a href="secciones/admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const slides = document.querySelectorAll(".slide");
+            let idx = 0;
+
+            function ver(n) {
+                if (!slides.length) return;
+                idx = (n + slides.length) % slides.length;
+                slides.forEach((s, i) => s.classList.toggle("activa", i === idx));
+            }
+
+            const btnPrev = document.getElementById("btn-prev");
+            const btnNext = document.getElementById("btn-next");
+            if (btnPrev) btnPrev.addEventListener("click", () => ver(idx - 1));
+            if (btnNext) btnNext.addEventListener("click", () => ver(idx + 1));
+            if (slides.length) setInterval(() => ver(idx + 1), 5000);
+        });
+    </script>
+</body>
+</html>

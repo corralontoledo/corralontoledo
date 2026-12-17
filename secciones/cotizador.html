@@ -255,13 +255,13 @@
             <div class="encabezado-seccion">
                 <span class="etiqueta">Cálculo de Obra</span>
                 <h2>Cotizador Online</h2>
-                <p>Calculá materiales para tu obra (por ejemplo, una losa de 10 x 4 = 40 m²), cambiá cualquier malla, ladrillo/bovedilla, cemento o árido en el momento y pasalo a Presupuestar.</p>
+                <p>Calculá materiales para losas, paredes, revoques y carpetas/contrapisos, ajustá cualquier material o cantidad en el momento y pasalo a Presupuestar.</p>
             </div>
 
             <section class="tarjeta-cotizador">
                 <h3>Parámetros de cálculo</h3>
                 <p class="ayuda-texto">
-                    Referencia de losa: 10 m × 4 m (40 m²) → 20 viguetas de 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas de 3×2 (hierro 4.2) y 80 bolsas de cemento de 25 kg, más ripio y arena.
+                    Cálculo orientativo de obra (incluye margen de desperdicio). En Losa 10×4 (40 m²): 20 viguetas de 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas de 3×2 (hierro 4.2) y 80 bolsas de cemento de 25 kg, más ripio y arena.
                 </p>
 
                 <div class="grid-medidas">
@@ -270,7 +270,9 @@
                         <select id="tipo-obra">
                             <option value="losa" selected>Losa de viguetas y bovedillas</option>
                             <option value="pared">Pared de ladrillos</option>
-                            <option value="carpeta">Carpeta / Contrapiso</option>
+                            <option value="revoque_grueso">Revoque grueso (jaharro)</option>
+                            <option value="revoque_fino">Revoque fino (enlucido)</option>
+                            <option value="carpeta_contrapiso">Carpeta / Contrapiso</option>
                         </select>
                     </div>
 
@@ -280,15 +282,15 @@
                     </div>
 
                     <div class="campo-medida">
-                        <label for="medida-ancho">Ancho (m)</label>
+                        <label for="medida-ancho">Ancho / Alto (m)</label>
                         <input type="number" id="medida-ancho" min="0.5" step="0.1" value="4">
                     </div>
 
                     <div class="campo-medida">
-                        <label for="incluir-aridos">Áridos (Ripio y Arena)</label>
-                        <select id="incluir-aridos">
-                            <option value="si" selected>Incluir Ripio y Arena</option>
-                            <option value="no">Sin áridos</option>
+                        <label for="variante-extra">Variante / Áridos</label>
+                        <select id="variante-extra">
+                            <option value="aridos_si" selected>Incluir Ripio y Arena</option>
+                            <option value="aridos_no">Sin áridos (solo materiales)</option>
                         </select>
                     </div>
                 </div>
@@ -334,7 +336,6 @@
             const STORAGE_PRECIOS = "corralon_precios_v1";
             const CLAVE_PRESUPUESTO = "corralon_presupuesto_activo_v1";
 
-            // Evita zoom por doble toque o gesto multitáctil en celulares
             let ultimoToque = 0;
             document.addEventListener("touchend", (e) => {
                 const ahora = Date.now();
@@ -438,7 +439,7 @@
                 const tipo = document.getElementById("tipo-obra").value;
                 const largo = Math.max(0.5, Number(document.getElementById("medida-largo").value) || 0);
                 const ancho = Math.max(0.5, Number(document.getElementById("medida-ancho").value) || 0);
-                const conAridos = document.getElementById("incluir-aridos").value === "si";
+                const conAridos = document.getElementById("variante-extra").value === "aridos_si";
                 const sup = largo * ancho;
 
                 document.getElementById("texto-superficie").textContent =
@@ -450,8 +451,7 @@
                     // Referencia base: 10x4 = 40 m² -> 20 viguetas 4m, 8 bovedillas/m², 7 mallas 3x2 (4.2), 80 cemento 25kg
                     const cantViguetas = Math.max(1, Math.ceil(sup * 0.5));
                     const cantBovedillas = Math.max(1, Math.ceil(sup * 8));
-                    const areaMalla = 6; // 3m x 2m
-                    const cantMallas = Math.max(1, Math.ceil(sup / areaMalla));
+                    const cantMallas = Math.max(1, Math.ceil(sup / 6));
                     const cantCemento = Math.max(1, Math.ceil(sup * 2));
 
                     nuevasFilas.push({
@@ -460,28 +460,24 @@
                         seleccionIdx: 0,
                         cantidad: cantViguetas
                     });
-
                     nuevasFilas.push({
                         concepto: "Bovedillas / Rasillas",
                         candidatos: buscarCandidatos(["bovedilla", "rasilla", "ladrillo"], "Bovedilla / Rasilla para losa", 550),
                         seleccionIdx: 0,
                         cantidad: cantBovedillas
                     });
-
                     nuevasFilas.push({
                         concepto: "Malla electrosoldada (3x2 / 4.2)",
                         candidatos: buscarCandidatos(["malla", "4.2", "4,2"], "Malla electrosoldada 3x2 hierro 4.2", 19500),
                         seleccionIdx: 0,
                         cantidad: cantMallas
                     });
-
                     nuevasFilas.push({
                         concepto: "Cemento (ref. 25 kg)",
                         candidatos: buscarCandidatos(["cemento"], "Cemento bolsa 25 kg", 5200),
                         seleccionIdx: 0,
                         cantidad: cantCemento
                     });
-
                     if (conAridos) {
                         nuevasFilas.push({
                             concepto: "Ripio (árido)",
@@ -497,43 +493,75 @@
                         });
                     }
                 } else if (tipo === "pared") {
+                    // Criterio argentino: ladrillo hueco ~15-16 u/m², común ~60 u/m², bloque ~12.5 u/m²
                     nuevasFilas.push({
-                        concepto: "Ladrillos",
-                        candidatos: buscarCandidatos(["ladrillo", "bloque", "ceramico"], "Ladrillo hueco / común", 450),
+                        concepto: "Ladrillos / Bloques",
+                        candidatos: buscarCandidatos(["ladrillo", "bloque", "ceramico"], "Ladrillo hueco / común / bloque", 450),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil(sup * 13))
+                        cantidad: Math.max(1, Math.ceil(sup * 16))
                     });
                     nuevasFilas.push({
-                        concepto: "Cal / Cemento de albañilería",
-                        candidatos: buscarCandidatos(["cal", "cemento"], "Cal / Cemento de albañilería", 4800),
+                        concepto: "Cemento / Cal para mezcla",
+                        candidatos: buscarCandidatos(["cemento", "cal", "plasticor"], "Cemento / Cal de albañilería", 5200),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil(sup * 0.4))
+                        cantidad: Math.max(1, Math.ceil(sup * 0.35))
                     });
                     if (conAridos) {
                         nuevasFilas.push({
-                            concepto: "Arena (árido)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para mezcla (m³)", 24500),
+                            concepto: "Arena (árido para mezcla)",
+                            candidatos: buscarCandidatos(["arena"], "Arena para mampostería (m³)", 24500),
                             seleccionIdx: 0,
                             cantidad: Math.max(1, Math.ceil(sup * 0.04))
                         });
                     }
-                } else {
+                } else if (tipo === "revoque_grueso") {
                     nuevasFilas.push({
-                        concepto: "Cemento",
-                        candidatos: buscarCandidatos(["cemento"], "Cemento para carpeta / contrapiso", 9800),
+                        concepto: "Cal hidráulica / Cemento",
+                        candidatos: buscarCandidatos(["cal", "cemento"], "Cal hidráulica / Cemento para grueso", 4800),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 0.25))
                     });
                     if (conAridos) {
                         nuevasFilas.push({
-                            concepto: "Ripio (árido)",
-                            candidatos: buscarCandidatos(["ripio", "piedra"], "Ripio para contrapiso (m³)", 28000),
+                            concepto: "Arena (árido para revoque)",
+                            candidatos: buscarCandidatos(["arena"], "Arena para revoque grueso (m³)", 24500),
                             seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.06))
+                            cantidad: Math.max(1, Math.ceil(sup * 0.035))
+                        });
+                    }
+                } else if (tipo === "revoque_fino") {
+                    nuevasFilas.push({
+                        concepto: "Cal aérea / Enlucido",
+                        candidatos: buscarCandidatos(["cal", "enlucido", "yeso"], "Cal aérea / Enlucido para revoque fino", 4600),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.12))
+                    });
+                    if (conAridos) {
+                        nuevasFilas.push({
+                            concepto: "Arena fina (árido)",
+                            candidatos: buscarCandidatos(["arena"], "Arena fina tamizada (m³)", 25500),
+                            seleccionIdx: 0,
+                            cantidad: Math.max(1, Math.ceil(sup * 0.015))
+                        });
+                    }
+                } else {
+                    // Carpeta / Contrapiso
+                    nuevasFilas.push({
+                        concepto: "Cemento / Cal",
+                        candidatos: buscarCandidatos(["cemento", "cal"], "Cemento / Cal para carpeta y contrapiso", 5500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.3))
+                    });
+                    if (conAridos) {
+                        nuevasFilas.push({
+                            concepto: "Ripio / Cascote (árido)",
+                            candidatos: buscarCandidatos(["ripio", "piedra", "cascote"], "Ripio / Piedra para contrapiso (m³)", 28000),
+                            seleccionIdx: 0,
+                            cantidad: Math.max(1, Math.ceil(sup * 0.08))
                         });
                         nuevasFilas.push({
                             concepto: "Arena (árido)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para carpeta (m³)", 24500),
+                            candidatos: buscarCandidatos(["arena"], "Arena para carpeta / contrapiso (m³)", 24500),
                             seleccionIdx: 0,
                             cantidad: Math.max(1, Math.ceil(sup * 0.05))
                         });

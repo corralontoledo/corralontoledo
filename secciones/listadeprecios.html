@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de precios | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .barra-busqueda {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 18px;
+            margin-bottom: 24px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .campo-buscar {
+            position: relative;
+            width: 100%;
+        }
+
+        .campo-buscar i {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--acento-hover);
+        }
+
+        .campo-buscar input {
+            width: 100%;
+            padding: 12px 14px 12px 40px;
+            background-color: #ffffff;
+            color: #0f172a;
+        }
+
+        .filtros-rubro {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 4px;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .filtro-btn {
+            background-color: var(--superficie-2);
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            border-radius: 999px;
+            padding: 7px 14px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filtro-btn:hover,
+        .filtro-btn.activo {
+            background-color: var(--acento);
+            color: #ffffff;
+            border-color: var(--acento);
+        }
+
+        .lista-materiales {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 16px;
+        }
+
+        .card-material {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .rubro-tag {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            color: var(--acento-hover);
+            margin-bottom: 4px;
+        }
+
+        .card-material h3 {
+            font-size: 1.02rem;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--texto);
+        }
+
+        .codigo-texto {
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+
+        .pie-material {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            border-top: 1px solid var(--borde);
+            padding-top: 12px;
+        }
+
+        .precio-material {
+            font-size: 1.15rem;
+            font-weight: 900;
+            color: var(--texto);
+        }
+
+        .btn-agregar-prod {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: var(--acento);
+            color: #ffffff;
+            border: none;
+            font-weight: 800;
+            font-size: 0.82rem;
+            padding: 8px 13px;
+            border-radius: 7px;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-agregar-prod:hover {
+            background-color: var(--acento-hover);
+        }
+
+        .btn-agregar-prod.agregado {
+            background-color: #15803d;
+        }
+
+        .mensaje-estado {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 36px 18px;
+            color: var(--texto-suave);
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+        }
+
+        .mensaje-estado i {
+            display: block;
+            font-size: 1.5rem;
+            color: var(--acento-hover);
+            margin-bottom: 8px;
+        }
+
+        .pie-presupuestar {
+            margin-top: 28px;
+            background-color: var(--superficie);
+            border: 2px solid var(--acento);
+            border-radius: 12px;
+            padding: 18px 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 14px;
+            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
+        }
+
+        .pie-presupuestar-info strong {
+            display: block;
+            font-size: 1.04rem;
+            color: var(--texto);
+        }
+
+        .pie-presupuestar-info span {
+            font-size: 0.86rem;
+            color: var(--texto-suave);
+        }
+
+        .btn-presupuestar {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--acento);
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: 900;
+            font-size: 0.94rem;
+            padding: 12px 22px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-presupuestar:hover {
+            background-color: var(--acento-hover);
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS S.R.L</h1>
+                    <span>Materiales de Construcción y Ferretería</span>
+                </div>
+            </a>
+
+            <button
+                type="button"
+                class="btn-menu-toggle"
+                id="btn-menu-toggle"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="menu-desplegable"
+            >
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="menu" id="menu-desplegable">
+                <a href="../index.html">Inicio</a>
+                <a href="listadeprecios.html" class="activo">Lista de precios</a>
+                <a href="cotizador.html">Cotizador Online</a>
+                <a href="presupuestar.html">Presupuestar</a>
+                <a href="contacto.html">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="seccion-pagina">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Catálogo y Precios</span>
+                <h2>Lista de precios</h2>
+                <p>Escribí al menos 2 letras para buscar materiales y tocá <strong>Agregar</strong>. Luego pasá a <strong>Presupuestar</strong> para revisar el detalle completo.</p>
+            </div>
+
+            <div class="barra-busqueda">
+                <div class="campo-buscar">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="search"
+                        id="buscador-materiales"
+                        placeholder="Escribí al menos 2 letras (ej: cemento, durlock, placa, hierro)..."
+                        aria-label="Buscar material"
+                    >
+                </div>
+
+                <div class="filtros-rubro" id="filtros-rubro" role="tablist" aria-label="Filtrar por rubro">
+                    <button type="button" class="filtro-btn activo" data-rubro="TODOS">Todos</button>
+                </div>
+            </div>
+
+            <div class="lista-materiales" id="lista-materiales"></div>
+
+            <div class="pie-presupuestar" id="pie-presupuestar">
+                <div class="pie-presupuestar-info">
+                    <strong id="texto-resumen-agregados">0 productos en tu presupuesto</strong>
+                    <span id="texto-detalle-agregados">Agregá materiales y tocá "Presupuestar" para ver el detalle, descargar PDF o enviar por WhatsApp.</span>
+                </div>
+                <a href="presupuestar.html" class="btn-presupuestar" id="btn-presupuestar">
+                    <i class="fas fa-file-invoice-dollar"></i> Presupuestar (<span id="contador-presupuestar">0</span>)
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/datos.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const MIN_LETRAS = 2;
+            const CLAVE_STORAGE = "corralon_precios_v1";
+            const CLAVE_PRESUPUESTO = "corralon_presupuesto_activo_v1";
+
+            const btnToggle = document.getElementById("btn-menu-toggle");
+            const menu = document.getElementById("menu-desplegable");
+
+            if (btnToggle && menu) {
+                btnToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const estaAbierto = menu.classList.toggle("abierto");
+                    btnToggle.setAttribute("aria-expanded", estaAbierto ? "true" : "false");
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!menu.contains(e.target) && !btnToggle.contains(e.target)) {
+                        menu.classList.remove("abierto");
+                        btnToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+
+            const rubrosBase = (typeof RUBROS_CORRALON !== "undefined" && Array.isArray(RUBROS_CORRALON))
+                ? RUBROS_CORRALON
+                : [];
+            const productosBase = (typeof PRODUCTOS_BASE !== "undefined" && Array.isArray(PRODUCTOS_BASE))
+                ? PRODUCTOS_BASE
+                : [];
+
+            let materiales = [];
+            const rawGuardados = localStorage.getItem(CLAVE_STORAGE);
+            if (rawGuardados !== null) {
+                try {
+                    const parsed = JSON.parse(rawGuardados);
+                    materiales = Array.isArray(parsed) && parsed.length ? parsed : [...productosBase];
+                } catch (e) {
+                    materiales = [...productosBase];
+                }
+            } else {
+                materiales = [...productosBase];
+            }
+
+            let itemsPresupuesto = [];
+            try {
+                const rawPres = JSON.parse(localStorage.getItem(CLAVE_PRESUPUESTO) || "[]");
+                if (Array.isArray(rawPres)) itemsPresupuesto = rawPres;
+            } catch (e) {
+                itemsPresupuesto = [];
+            }
+
+            const contenedorFiltros = document.getElementById("filtros-rubro");
+            rubrosBase.forEach((r) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "filtro-btn";
+                btn.dataset.rubro = r.id;
+                btn.textContent = r.titulo;
+                contenedorFiltros.appendChild(btn);
+            });
+
+            const inputBuscar = document.getElementById("buscador-materiales");
+            const contenedorLista = document.getElementById("lista-materiales");
+            const textoResumen = document.getElementById("texto-resumen-agregados");
+            const textoDetalle = document.getElementById("texto-detalle-agregados");
+            const contadorPresupuestar = document.getElementById("contador-presupuestar");
+            let rubroSeleccionado = "TODOS";
+
+            function normalizar(str) {
+                return String(str || "")
+                    .toLowerCase()
+                    .normalize("NFD")
+                    .replace(/[\u0300-\u036f]/g, "")
+                    .trim();
+            }
+
+            function formatearPrecio(valor) {
+                return new Intl.NumberFormat("es-AR", {
+                    style: "currency",
+                    currency: "ARS",
+                    maximumFractionDigits: 0
+                }).format(Number(valor || 0));
+            }
+
+            function actualizarResumen() {
+                const totalUnidades = itemsPresupuesto.reduce((acc, item) => acc + (Number(item.cantidad) || 1), 0);
+                contadorPresupuestar.textContent = totalUnidades;
+
+                if (!itemsPresupuesto.length) {
+                    textoResumen.textContent = "0 productos en tu presupuesto";
+                    textoDetalle.textContent = 'Tocá "Agregar" en los materiales o andá directo a Presupuestar.';
+                } else {
+                    const totalMonto = itemsPresupuesto.reduce(
+                        (acc, item) => acc + ((Number(item.precio) || 0) * (Number(item.cantidad) || 1)),
+                        0
+                    );
+                    textoResumen.textContent = `${itemsPresupuesto.length} ${itemsPresupuesto.length === 1 ? "material" : "materiales"} (${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"})`;
+                    textoDetalle.textContent = `Total estimado: ${formatearPrecio(totalMonto)} — Tocá "Presupuestar" para revisar todo en detalle`;
+                }
+            }
+
+            function agregarProducto(codigo) {
+                const prod = materiales.find((m) => String(m.codigo) === String(codigo));
+                if (!prod) return;
+
+                const existente = itemsPresupuesto.find((s) => String(s.codigo) === String(prod.codigo));
+                if (existente) {
+                    existente.cantidad = (Number(existente.cantidad) || 1) + 1;
+                } else {
+                    itemsPresupuesto.push({
+                        codigo: prod.codigo,
+                        nombre: prod.nombre,
+                        rubro: prod.rubro || "General",
+                        precio: Number(prod.precio) || 0,
+                        cantidad: 1,
+                        origen: "Lista de precios"
+                    });
+                }
+
+                localStorage.setItem(CLAVE_PRESUPUESTO, JSON.stringify(itemsPresupuesto));
+                actualizarResumen();
+            }
+
+            function renderizar() {
+                const texto = normalizar(inputBuscar.value);
+
+                if (texto.length < MIN_LETRAS) {
+                    contenedorLista.innerHTML = `
+                        <div class="mensaje-estado">
+                            <i class="fas fa-keyboard"></i>
+                            Escribí al menos <strong>${MIN_LETRAS} letras</strong> en el buscador para ver los materiales disponibles.
+                        </div>
+                    `;
+                    return;
+                }
+
+                const filtrados = materiales.filter((item) => {
+                    const coincideRubro = rubroSeleccionado === "TODOS" || item.rubro === rubroSeleccionado;
+                    const coincideTexto =
+                        normalizar(item.nombre).includes(texto) ||
+                        normalizar(item.codigo).includes(texto) ||
+                        normalizar(item.rubro).includes(texto);
+                    return coincideRubro && coincideTexto;
+                });
+
+                if (!filtrados.length) {
+                    contenedorLista.innerHTML = `
+                        <div class="mensaje-estado">
+                            <i class="fas fa-search"></i>
+                            No encontramos materiales que coincidan con "<strong>${inputBuscar.value.trim()}</strong>".
+                        </div>
+                    `;
+                    return;
+                }
+
+                contenedorLista.innerHTML = filtrados.map((item) => `
+                    <article class="card-material">
+                        <div>
+                            <span class="rubro-tag">${item.rubro}</span>
+                            <h3>${item.nombre}</h3>
+                            <p class="codigo-texto">Código: ${item.codigo}</p>
+                        </div>
+                        <div class="pie-material">
+                            <span class="precio-material">${formatearPrecio(item.precio)}</span>
+                            <button type="button" class="btn-agregar-prod" data-codigo="${encodeURIComponent(item.codigo)}">
+                                <i class="fas fa-plus"></i> Agregar
+                            </button>
+                        </div>
+                    </article>
+                `).join("");
+            }
+
+            contenedorLista.addEventListener("click", (e) => {
+                const btn = e.target.closest(".btn-agregar-prod");
+                if (!btn) return;
+                const codigo = decodeURIComponent(btn.dataset.codigo || "");
+                agregarProducto(codigo);
+
+                const originalHtml = btn.innerHTML;
+                btn.classList.add("agregado");
+                btn.innerHTML = '<i class="fas fa-check"></i> Agregado';
+                setTimeout(() => {
+                    btn.classList.remove("agregado");
+                    btn.innerHTML = originalHtml;
+                }, 800);
+            });
+
+            inputBuscar.addEventListener("input", renderizar);
+
+            contenedorFiltros.addEventListener("click", (e) => {
+                const btn = e.target.closest(".filtro-btn");
+                if (!btn) return;
+                contenedorFiltros.querySelectorAll(".filtro-btn").forEach((b) => b.classList.remove("activo"));
+                btn.classList.add("activo");
+                rubroSeleccionado = btn.dataset.rubro;
+                renderizar();
+            });
+
+            actualizarResumen();
+            renderizar();
+        });
+    </script>
+</body>
+</html>

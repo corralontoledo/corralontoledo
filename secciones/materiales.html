@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Lista de precios | Corralón Toledo Hnos. S.R.L</title>
     <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,6 +11,21 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/estilos.css">
     <style>
+        html,
+        body {
+            max-width: 100%;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        .logo-img {
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+        }
+
         .barra-busqueda {
             display: flex;
             flex-direction: column;
@@ -41,6 +56,9 @@
             padding: 12px 14px 12px 40px;
             background-color: #ffffff;
             color: #0f172a;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            font-size: 0.95rem;
         }
 
         .filtros-rubro {
@@ -100,6 +118,7 @@
         }
 
         .card-material h3 {
+            margin: 0;
             font-size: 1.02rem;
             font-weight: 700;
             line-height: 1.3;
@@ -107,6 +126,7 @@
         }
 
         .codigo-texto {
+            margin: 4px 0 0;
             font-size: 0.8rem;
             color: var(--texto-suave);
         }
@@ -236,7 +256,7 @@
                 <i class="fas fa-bars"></i>
             </button>
 
-            <nav class="menu" id="menu-desplegable">
+            <nav class="menu" id="menu-desplegable" aria-label="Menú principal">
                 <a href="../index.html">Inicio</a>
                 <a href="listadeprecios.html" class="activo">Lista de precios</a>
                 <a href="cotizador.html">Cotizador Online</a>
@@ -290,6 +310,12 @@
             const MIN_LETRAS = 2;
             const CLAVE_STORAGE = "corralon_precios_v1";
             const CLAVE_PRESUPUESTO = "corralon_presupuesto_activo_v1";
+
+            document.addEventListener("touchmove", (e) => {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
 
             const btnToggle = document.getElementById("btn-menu-toggle");
             const menu = document.getElementById("menu-desplegable");
@@ -353,6 +379,15 @@
             const textoDetalle = document.getElementById("texto-detalle-agregados");
             const contadorPresupuestar = document.getElementById("contador-presupuestar");
             let rubroSeleccionado = "TODOS";
+
+            function escaparHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
 
             function normalizar(str) {
                 return String(str || "")
@@ -435,7 +470,7 @@
                     contenedorLista.innerHTML = `
                         <div class="mensaje-estado">
                             <i class="fas fa-search"></i>
-                            No encontramos materiales que coincidan con "<strong>${inputBuscar.value.trim()}</strong>".
+                            No encontramos materiales que coincidan con "<strong>${escaparHtml(inputBuscar.value.trim())}</strong>".
                         </div>
                     `;
                     return;
@@ -444,9 +479,9 @@
                 contenedorLista.innerHTML = filtrados.map((item) => `
                     <article class="card-material">
                         <div>
-                            <span class="rubro-tag">${item.rubro}</span>
-                            <h3>${item.nombre}</h3>
-                            <p class="codigo-texto">Código: ${item.codigo}</p>
+                            <span class="rubro-tag">${escaparHtml(item.rubro)}</span>
+                            <h3>${escaparHtml(item.nombre)}</h3>
+                            <p class="codigo-texto">Código: ${escaparHtml(item.codigo)}</p>
                         </div>
                         <div class="pie-material">
                             <span class="precio-material">${formatearPrecio(item.precio)}</span>

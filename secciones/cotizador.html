@@ -42,21 +42,15 @@
         }
 
         .tarjeta-cotizador h3 {
-            margin: 0 0 6px;
+            margin: 0 0 12px;
             font-size: 1.04rem;
             font-weight: 900;
             color: var(--texto);
         }
 
-        .ayuda-texto {
-            margin: 0 0 12px;
-            font-size: 0.84rem;
-            color: var(--texto-suave);
-        }
-
         .grid-medidas {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 10px;
             margin-bottom: 12px;
         }
@@ -297,9 +291,6 @@
 
             <section class="tarjeta-cotizador">
                 <h3>Parámetros de cálculo</h3>
-                <p class="ayuda-texto">
-                    Cálculo orientativo de obra. En Losa 10×4 (40 m²): 20 viguetas 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas 3×2 (hierro 4.2) y 80 cemento 25 kg, más ripio y arena.
-                </p>
 
                 <div class="grid-medidas">
                     <div class="campo-medida">
@@ -323,11 +314,6 @@
                     <div class="campo-medida">
                         <label for="medida-ancho">Ancho / Alto (m)</label>
                         <input type="number" id="medida-ancho" min="0.5" step="0.1" value="4">
-                    </div>
-
-                    <div class="campo-medida">
-                        <label id="label-opcion-extra" for="opcion-extra">Áridos (Ripio y Arena)</label>
-                        <select id="opcion-extra"></select>
                     </div>
                 </div>
 
@@ -421,31 +407,6 @@
             }
 
             const selectTipo = document.getElementById("tipo-obra");
-            const labelExtra = document.getElementById("label-opcion-extra");
-            const selectExtra = document.getElementById("opcion-extra");
-
-            function configurarCampoExtra() {
-                const tipo = selectTipo.value;
-                if (tipo === "durlock_seco") {
-                    labelExtra.textContent = "Opciones de cálculo";
-                    selectExtra.innerHTML = `
-                        <option value="seco_estandar" selected>Estándar (margen 10%)</option>
-                        <option value="seco_reforzado">Reforzado (margen 15%)</option>
-                    `;
-                } else if (tipo === "pintureria") {
-                    labelExtra.textContent = "Manos de aplicación";
-                    selectExtra.innerHTML = `
-                        <option value="2_manos" selected>2 manos (rendimiento estándar)</option>
-                        <option value="3_manos">3 manos (mayor cobertura)</option>
-                    `;
-                } else {
-                    labelExtra.textContent = "Áridos (Ripio y Arena)";
-                    selectExtra.innerHTML = `
-                        <option value="aridos_si" selected>Incluir Ripio y Arena</option>
-                        <option value="aridos_no">Sin áridos (solo materiales)</option>
-                    `;
-                }
-            }
 
             function normalizar(str) {
                 return String(str || "")
@@ -502,7 +463,6 @@
                 const tipo = selectTipo.value;
                 const largo = Math.max(0.5, Number(document.getElementById("medida-largo").value) || 0);
                 const ancho = Math.max(0.5, Number(document.getElementById("medida-ancho").value) || 0);
-                const extraVal = selectExtra.value;
                 const sup = largo * ancho;
 
                 document.getElementById("texto-superficie").textContent =
@@ -511,7 +471,6 @@
                 const nuevasFilas = [];
 
                 if (tipo === "losa") {
-                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Viguetas (sin alero)",
                         candidatos: buscarCandidatos(["vigueta"], "Vigueta pretensada 4.00 m", 11200),
@@ -536,22 +495,19 @@
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 2))
                     });
-                    if (conAridos) {
-                        nuevasFilas.push({
-                            concepto: "Ripio (árido)",
-                            candidatos: buscarCandidatos(["ripio", "grava", "piedra"], "Ripio para hormigón (m³)", 28000),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.08))
-                        });
-                        nuevasFilas.push({
-                            concepto: "Arena (árido)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para obra (m³)", 24500),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.06))
-                        });
-                    }
+                    nuevasFilas.push({
+                        concepto: "Ripio (árido)",
+                        candidatos: buscarCandidatos(["ripio", "grava", "piedra"], "Ripio para hormigón (m³)", 28000),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.08))
+                    });
+                    nuevasFilas.push({
+                        concepto: "Arena (árido)",
+                        candidatos: buscarCandidatos(["arena"], "Arena para obra (m³)", 24500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.06))
+                    });
                 } else if (tipo === "pared") {
-                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Ladrillos / Bloques",
                         candidatos: buscarCandidatos(["ladrillo", "bloque", "ceramico"], "Ladrillo hueco / común / bloque", 450),
@@ -564,82 +520,69 @@
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 0.35))
                     });
-                    if (conAridos) {
-                        nuevasFilas.push({
-                            concepto: "Arena (árido para mezcla)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para mampostería (m³)", 24500),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.04))
-                        });
-                    }
+                    nuevasFilas.push({
+                        concepto: "Arena (árido para mezcla)",
+                        candidatos: buscarCandidatos(["arena"], "Arena para mampostería (m³)", 24500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.04))
+                    });
                 } else if (tipo === "revoque_grueso") {
-                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cal hidráulica / Cemento",
                         candidatos: buscarCandidatos(["cal", "cemento"], "Cal hidráulica / Cemento para grueso", 4800),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 0.25))
                     });
-                    if (conAridos) {
-                        nuevasFilas.push({
-                            concepto: "Arena (árido para revoque)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para revoque grueso (m³)", 24500),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.035))
-                        });
-                    }
+                    nuevasFilas.push({
+                        concepto: "Arena (árido para revoque)",
+                        candidatos: buscarCandidatos(["arena"], "Arena para revoque grueso (m³)", 24500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.035))
+                    });
                 } else if (tipo === "revoque_fino") {
-                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cal aérea / Enlucido",
                         candidatos: buscarCandidatos(["cal", "enlucido", "yeso"], "Cal aérea / Enlucido para revoque fino", 4600),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 0.12))
                     });
-                    if (conAridos) {
-                        nuevasFilas.push({
-                            concepto: "Arena fina (árido)",
-                            candidatos: buscarCandidatos(["arena"], "Arena fina tamizada (m³)", 25500),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.015))
-                        });
-                    }
+                    nuevasFilas.push({
+                        concepto: "Arena fina (árido)",
+                        candidatos: buscarCandidatos(["arena"], "Arena fina tamizada (m³)", 25500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.015))
+                    });
                 } else if (tipo === "carpeta_contrapiso") {
-                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cemento / Cal",
                         candidatos: buscarCandidatos(["cemento", "cal"], "Cemento / Cal para carpeta y contrapiso", 5500),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup * 0.3))
                     });
-                    if (conAridos) {
-                        nuevasFilas.push({
-                            concepto: "Ripio / Cascote (árido)",
-                            candidatos: buscarCandidatos(["ripio", "piedra", "cascote"], "Ripio / Piedra para contrapiso (m³)", 28000),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.08))
-                        });
-                        nuevasFilas.push({
-                            concepto: "Arena (árido)",
-                            candidatos: buscarCandidatos(["arena"], "Arena para carpeta / contrapiso (m³)", 24500),
-                            seleccionIdx: 0,
-                            cantidad: Math.max(1, Math.ceil(sup * 0.05))
-                        });
-                    }
+                    nuevasFilas.push({
+                        concepto: "Ripio / Cascote (árido)",
+                        candidatos: buscarCandidatos(["ripio", "piedra", "cascote"], "Ripio / Piedra para contrapiso (m³)", 28000),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.08))
+                    });
+                    nuevasFilas.push({
+                        concepto: "Arena (árido)",
+                        candidatos: buscarCandidatos(["arena"], "Arena para carpeta / contrapiso (m³)", 24500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup * 0.05))
+                    });
                 } else if (tipo === "durlock_seco") {
-                    const factorMargen = extraVal === "seco_reforzado" ? 1.15 : 1.1;
-
                     nuevasFilas.push({
                         concepto: "Placas yeso / Durlock",
                         candidatos: buscarCandidatos(["placa", "durlock", "yeso", "rh"], "Placa de yeso / Durlock (1.20x2.40m)", 14900),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil((sup / 2.88) * factorMargen))
+                        cantidad: Math.max(1, Math.ceil((sup / 2.88) * 1.1))
                     });
                     nuevasFilas.push({
                         concepto: "Soleras",
                         candidatos: buscarCandidatos(["solera", "35", "70"], "Solera metálica", 6500),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil(((largo * 2) / 3) * factorMargen))
+                        cantidad: Math.max(1, Math.ceil(((largo * 2) / 3) * 1.1))
                     });
                     nuevasFilas.push({
                         concepto: "Montantes",
@@ -654,10 +597,9 @@
                         cantidad: Math.max(1, Math.ceil(sup / 15))
                     });
                 } else {
-                    const manos = extraVal.startsWith("3_") ? 3 : 2;
-                    const supEfectiva = sup * manos;
+                    const supEfectiva = sup * 2;
                     nuevasFilas.push({
-                        concepto: `Pintura / Látex (${manos} manos)`,
+                        concepto: "Pintura / Látex",
                         candidatos: buscarCandidatos(["latex", "pintura", "esmalte", "membrana", "balde"], "Pintura / Látex / Esmalte", 54000),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(supEfectiva / 180))
@@ -711,12 +653,7 @@
                 totalCalcEl.textContent = formatoARS(totalGeneral);
             }
 
-            selectTipo.addEventListener("change", () => {
-                configurarCampoExtra();
-                generarFilasPorObra();
-            });
-
-            selectExtra.addEventListener("change", generarFilasPorObra);
+            selectTipo.addEventListener("change", generarFilasPorObra);
 
             tbody.addEventListener("change", (e) => {
                 const sel = e.target.closest("select.select-item-cat");
@@ -784,7 +721,6 @@
                 window.location.href = "presupuestar.html";
             });
 
-            configurarCampoExtra();
             generarFilasPorObra();
         });
     </script>

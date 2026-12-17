@@ -36,39 +36,39 @@
             background-color: var(--superficie);
             border: 1px solid var(--borde);
             border-radius: var(--radio);
-            padding: 20px;
-            margin-bottom: 22px;
+            padding: 16px;
+            margin-bottom: 20px;
             box-shadow: var(--sombra-suave);
         }
 
         .tarjeta-cotizador h3 {
-            margin: 0 0 8px;
-            font-size: 1.08rem;
+            margin: 0 0 6px;
+            font-size: 1.04rem;
             font-weight: 900;
             color: var(--texto);
         }
 
         .ayuda-texto {
-            margin: 0 0 14px;
-            font-size: 0.88rem;
+            margin: 0 0 12px;
+            font-size: 0.84rem;
             color: var(--texto-suave);
         }
 
         .grid-medidas {
             display: grid;
             grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 12px;
-            margin-bottom: 14px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
 
         .campo-medida {
             display: flex;
             flex-direction: column;
-            gap: 5px;
+            gap: 4px;
         }
 
         .campo-medida label {
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             color: var(--texto-suave);
         }
@@ -76,12 +76,12 @@
         .campo-medida input,
         .campo-medida select {
             width: 100%;
-            padding: 10px 12px;
+            padding: 8px 10px;
             border-radius: 8px;
             border: 1.5px solid #94a3b8;
             background-color: #ffffff;
             color: #0f172a;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 700;
             font-family: inherit;
         }
@@ -98,14 +98,56 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 12px;
-            padding: 12px 14px;
+            gap: 10px;
+            padding: 10px 12px;
             border-radius: 9px;
             background-color: var(--superficie-2);
             border: 1px solid var(--borde);
-            margin-bottom: 14px;
-            font-size: 0.9rem;
+            margin-bottom: 12px;
+            font-size: 0.86rem;
             font-weight: 700;
+        }
+
+        .btn-compacto-acento {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--acento);
+            color: #0b0d10;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 13px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-compacto-acento:hover {
+            background-color: var(--acento-hover);
+        }
+
+        .btn-compacto-borde {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+            transition: border-color 0.2s ease;
+        }
+
+        .btn-compacto-borde:hover {
+            border-color: var(--acento);
         }
 
         .tabla-wrap {
@@ -119,44 +161,44 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 680px;
+            min-width: 620px;
         }
 
         th, td {
-            padding: 10px 12px;
+            padding: 9px 10px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
         }
 
         th {
             background-color: #0f172a;
             color: #ffffff;
-            font-size: 0.76rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
             letter-spacing: 0.04em;
         }
 
         .select-item-cat {
             width: 100%;
-            min-width: 220px;
-            padding: 7px 9px;
+            min-width: 195px;
+            padding: 6px 8px;
             border-radius: 7px;
             border: 1.5px solid #94a3b8;
             background-color: #ffffff;
             color: #0f172a;
-            font-size: 0.86rem;
+            font-size: 0.82rem;
             font-weight: 700;
         }
 
         .input-cant-item {
-            width: 76px;
-            padding: 7px 8px;
+            width: 68px;
+            padding: 6px 7px;
             border-radius: 7px;
             border: 1.5px solid #94a3b8;
             background-color: #ffffff;
             color: #0f172a;
-            font-size: 0.88rem;
+            font-size: 0.84rem;
             font-weight: 800;
         }
 
@@ -165,14 +207,14 @@
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 14px;
-            margin-top: 16px;
-            padding-top: 14px;
+            gap: 12px;
+            margin-top: 14px;
+            padding-top: 12px;
             border-top: 1px solid var(--borde);
         }
 
         .total-estimado {
-            font-size: 1.2rem;
+            font-size: 1.08rem;
             font-weight: 900;
             color: var(--texto);
         }
@@ -180,23 +222,7 @@
         .botones-accion {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .btn-secundario {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
             gap: 8px;
-            background-color: var(--superficie-2);
-            color: var(--texto);
-            border: 1px solid var(--borde);
-            border-radius: 9px;
-            padding: 11px 16px;
-            font-size: 0.9rem;
-            font-weight: 800;
-            text-decoration: none;
-            cursor: pointer;
         }
 
         @media (max-width: 820px) {
@@ -206,8 +232,19 @@
         }
 
         @media (max-width: 600px) {
+            .tarjeta-cotizador {
+                padding: 13px;
+            }
+
             .grid-medidas {
                 grid-template-columns: 1fr;
+                gap: 8px;
+            }
+
+            .resumen-obra .btn-compacto-acento,
+            .botones-accion .btn-compacto-acento,
+            .botones-accion .btn-compacto-borde {
+                width: 100%;
             }
 
             input,
@@ -255,13 +292,13 @@
             <div class="encabezado-seccion">
                 <span class="etiqueta">Cálculo de Obra</span>
                 <h2>Cotizador Online</h2>
-                <p>Calculá materiales para losas, paredes, revoques y carpetas/contrapisos, ajustá cualquier material o cantidad en el momento y pasalo a Presupuestar.</p>
+                <p>Calculá materiales para losas, paredes, revoques, carpetas/contrapisos, construcción en seco (Durlock) y pinturería, ajustá cada ítem en el momento y pasalo a Presupuestar.</p>
             </div>
 
             <section class="tarjeta-cotizador">
                 <h3>Parámetros de cálculo</h3>
                 <p class="ayuda-texto">
-                    Cálculo orientativo de obra (incluye margen de desperdicio). En Losa 10×4 (40 m²): 20 viguetas de 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas de 3×2 (hierro 4.2) y 80 bolsas de cemento de 25 kg, más ripio y arena.
+                    Losa 10×4 (40 m²): 20 viguetas 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas 3×2 (hierro 4.2) y 80 cemento 25 kg, más ripio y arena. También incluye Durlock/Seco y Pinturería.
                 </p>
 
                 <div class="grid-medidas">
@@ -270,9 +307,11 @@
                         <select id="tipo-obra">
                             <option value="losa" selected>Losa de viguetas y bovedillas</option>
                             <option value="pared">Pared de ladrillos</option>
-                            <option value="revoque_grueso">Revoque grueso (jaharro)</option>
-                            <option value="revoque_fino">Revoque fino (enlucido)</option>
+                            <option value="revoque_grueso">Revoque grueso</option>
+                            <option value="revoque_fino">Revoque fino</option>
                             <option value="carpeta_contrapiso">Carpeta / Contrapiso</option>
+                            <option value="durlock_seco">Construcción en Seco (Durlock)</option>
+                            <option value="pintureria">Pinturería</option>
                         </select>
                     </div>
 
@@ -287,24 +326,25 @@
                     </div>
 
                     <div class="campo-medida">
-                        <label for="variante-extra">Variante / Áridos</label>
+                        <label for="variante-extra">Manos / Áridos</label>
                         <select id="variante-extra">
-                            <option value="aridos_si" selected>Incluir Ripio y Arena</option>
-                            <option value="aridos_no">Sin áridos (solo materiales)</option>
+                            <option value="2_aridos_si" selected>2 manos / Incluir Ripio y Arena</option>
+                            <option value="3_aridos_si">3 manos / Incluir Ripio y Arena</option>
+                            <option value="2_aridos_no">2 manos / Sin áridos</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="resumen-obra">
                     <span id="texto-superficie">Superficie calculada: 40.00 m² (10.00 m × 4.00 m)</span>
-                    <button type="button" class="btn-primario" id="btn-calcular-obra">Calcular materiales</button>
+                    <button type="button" class="btn-compacto-acento" id="btn-calcular-obra">Calcular materiales</button>
                 </div>
 
                 <div class="tabla-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Concepto de obra</th>
+                                <th>Concepto</th>
                                 <th>Seleccionar material / variante</th>
                                 <th>Cant.</th>
                                 <th>Unitario</th>
@@ -320,10 +360,10 @@
                         Total calculado: <span id="total-calculado">$0</span>
                     </div>
                     <div class="botones-accion">
-                        <button type="button" class="btn-primario" id="btn-pasar-presupuestar">
+                        <button type="button" class="btn-compacto-acento" id="btn-pasar-presupuestar">
                             Pasar selección a Presupuestar
                         </button>
-                        <a href="presupuestar.html" class="btn-secundario">Ver Presupuesto actual</a>
+                        <a href="presupuestar.html" class="btn-compacto-borde">Ver Presupuesto actual</a>
                     </div>
                 </div>
             </section>
@@ -439,7 +479,9 @@
                 const tipo = document.getElementById("tipo-obra").value;
                 const largo = Math.max(0.5, Number(document.getElementById("medida-largo").value) || 0);
                 const ancho = Math.max(0.5, Number(document.getElementById("medida-ancho").value) || 0);
-                const conAridos = document.getElementById("variante-extra").value === "aridos_si";
+                const extraVal = document.getElementById("variante-extra").value;
+                const conAridos = !extraVal.endsWith("aridos_no");
+                const manos = extraVal.startsWith("3_") ? 3 : 2;
                 const sup = largo * ancho;
 
                 document.getElementById("texto-superficie").textContent =
@@ -448,35 +490,29 @@
                 const nuevasFilas = [];
 
                 if (tipo === "losa") {
-                    // Referencia base: 10x4 = 40 m² -> 20 viguetas 4m, 8 bovedillas/m², 7 mallas 3x2 (4.2), 80 cemento 25kg
-                    const cantViguetas = Math.max(1, Math.ceil(sup * 0.5));
-                    const cantBovedillas = Math.max(1, Math.ceil(sup * 8));
-                    const cantMallas = Math.max(1, Math.ceil(sup / 6));
-                    const cantCemento = Math.max(1, Math.ceil(sup * 2));
-
                     nuevasFilas.push({
                         concepto: "Viguetas (sin alero)",
                         candidatos: buscarCandidatos(["vigueta"], "Vigueta pretensada 4.00 m", 11200),
                         seleccionIdx: 0,
-                        cantidad: cantViguetas
+                        cantidad: Math.max(1, Math.ceil(sup * 0.5))
                     });
                     nuevasFilas.push({
                         concepto: "Bovedillas / Rasillas",
                         candidatos: buscarCandidatos(["bovedilla", "rasilla", "ladrillo"], "Bovedilla / Rasilla para losa", 550),
                         seleccionIdx: 0,
-                        cantidad: cantBovedillas
+                        cantidad: Math.max(1, Math.ceil(sup * 8))
                     });
                     nuevasFilas.push({
                         concepto: "Malla electrosoldada (3x2 / 4.2)",
                         candidatos: buscarCandidatos(["malla", "4.2", "4,2"], "Malla electrosoldada 3x2 hierro 4.2", 19500),
                         seleccionIdx: 0,
-                        cantidad: cantMallas
+                        cantidad: Math.max(1, Math.ceil(sup / 6))
                     });
                     nuevasFilas.push({
                         concepto: "Cemento (ref. 25 kg)",
                         candidatos: buscarCandidatos(["cemento"], "Cemento bolsa 25 kg", 5200),
                         seleccionIdx: 0,
-                        cantidad: cantCemento
+                        cantidad: Math.max(1, Math.ceil(sup * 2))
                     });
                     if (conAridos) {
                         nuevasFilas.push({
@@ -493,7 +529,6 @@
                         });
                     }
                 } else if (tipo === "pared") {
-                    // Criterio argentino: ladrillo hueco ~15-16 u/m², común ~60 u/m², bloque ~12.5 u/m²
                     nuevasFilas.push({
                         concepto: "Ladrillos / Bloques",
                         candidatos: buscarCandidatos(["ladrillo", "bloque", "ceramico"], "Ladrillo hueco / común / bloque", 450),
@@ -544,8 +579,7 @@
                             cantidad: Math.max(1, Math.ceil(sup * 0.015))
                         });
                     }
-                } else {
-                    // Carpeta / Contrapiso
+                } else if (tipo === "carpeta_contrapiso") {
                     nuevasFilas.push({
                         concepto: "Cemento / Cal",
                         candidatos: buscarCandidatos(["cemento", "cal"], "Cemento / Cal para carpeta y contrapiso", 5500),
@@ -566,6 +600,40 @@
                             cantidad: Math.max(1, Math.ceil(sup * 0.05))
                         });
                     }
+                } else if (tipo === "durlock_seco") {
+                    nuevasFilas.push({
+                        concepto: "Placas yeso / Durlock",
+                        candidatos: buscarCandidatos(["placa", "durlock", "yeso", "rh"], "Placa de yeso / Durlock (1.20x2.40m)", 14900),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil((sup / 2.88) * 1.1))
+                    });
+                    nuevasFilas.push({
+                        concepto: "Soleras (35 / 70 mm)",
+                        candidatos: buscarCandidatos(["solera", "35", "70"], "Solera metálica para construcción en seco", 6500),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil((largo * 2) / 3))
+                    });
+                    nuevasFilas.push({
+                        concepto: "Montantes (34 / 69 mm)",
+                        candidatos: buscarCandidatos(["montante", "34", "69"], "Montante metálico para construcción en seco", 7200),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(2, Math.ceil(largo / 0.4) + 1)
+                    });
+                    nuevasFilas.push({
+                        concepto: "Masilla / Cinta / Tornillos",
+                        candidatos: buscarCandidatos(["masilla", "cinta", "tornillo", "durlock"], "Masilla / Insumos para construcción en seco", 9800),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(sup / 15))
+                    });
+                } else {
+                    // Pinturería
+                    const supEfectiva = sup * manos;
+                    nuevasFilas.push({
+                        concepto: `Pintura / Látex (${manos} manos)`,
+                        candidatos: buscarCandidatos(["latex", "pintura", "esmalte", "membrana", "balde"], "Pintura / Látex / Esmalte", 54000),
+                        seleccionIdx: 0,
+                        cantidad: Math.max(1, Math.ceil(supEfectiva / 180))
+                    });
                 }
 
                 filasCalculadas = nuevasFilas;

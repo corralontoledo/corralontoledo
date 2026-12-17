@@ -2,268 +2,641 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corralón Toledo Hnos. S.R.L | Inicio</title>
-    <link rel="icon" type="image/png" href="img/favicon.jpg">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Corralón Toledo Hnos. S.R.L | Materiales de Construcción</title>
+    <link rel="icon" type="image/jpeg" href="img/favicon.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-    <link rel="stylesheet" href="css/estilos.css">
     <style>
-        /* Carrusel de marcas en el pie de página */
-        .marcas-footer {
-            border-top: 1px solid var(--borde);
-            border-bottom: 1px solid var(--borde);
-            background-color: var(--superficie);
-            padding: 18px 0;
-            margin-bottom: 24px;
-            overflow: hidden;
+        :root {
+            --fondo: #0b0d10;
+            --superficie: #11161f;
+            --texto: #f8fafc;
+            --texto-suave: #cbd5e1;
+            --acento: #f59e0b;
+            --acento-hover: #d97706;
+            --borde: rgba(255, 255, 255, 0.14);
         }
-        .marcas-titulo {
-            text-align: center;
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--texto-suave);
-            margin-bottom: 14px;
-            font-weight: 700;
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            min-width: 0;
         }
-        .marcas-viewport {
-            position: relative;
+
+        html,
+        body {
+            margin: 0;
+            padding: 0;
             width: 100%;
-            overflow: hidden;
-            -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
-            mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+            max-width: 100%;
+            overflow-x: hidden;
+            touch-action: manipulation;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.5;
+            -webkit-text-size-adjust: 100%;
         }
-        .marcas-track {
+
+        .contenedor {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 20px;
+            padding-right: 20px;
+        }
+
+        /* Barra superior con logo sin recuadro y menú acoplado en hamburguesa */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            background-color: rgba(11, 13, 16, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--borde);
+        }
+
+        .nav-contenido {
+            position: relative;
             display: flex;
             align-items: center;
-            gap: 20px;
-            width: max-content;
-            animation: desplazar-marcas-izq 32s linear infinite;
+            justify-content: space-between;
+            gap: 12px;
+            min-height: 70px;
+            padding-top: 8px;
+            padding-bottom: 8px;
         }
-        .marcas-viewport:hover .marcas-track {
-            animation-play-state: paused;
-        }
-        .marca-item {
+
+        .logo {
             display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--texto);
+            flex: 1 1 auto;
+        }
+
+        .logo-img {
+            width: auto;
+            max-width: 130px;
+            height: 44px;
+            object-fit: contain;
+            background: transparent;
+            border: none;
+            border-radius: 0;
+            box-shadow: none;
+            padding: 0;
+            flex-shrink: 0;
+        }
+
+        .logo-texto {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo-texto h1 {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: 0.01em;
+            color: #ffffff;
+        }
+
+        .logo-texto span {
+            font-size: 0.74rem;
+            color: #94a3b8;
+            font-weight: 600;
+            line-height: 1.25;
+        }
+
+        .btn-menu-toggle {
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 7px;
+            width: 44px;
             height: 44px;
-            min-width: 108px;
-            padding: 6px 12px;
             flex-shrink: 0;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22);
-            transition: transform 0.2s ease, border-color 0.2s ease;
+            background-color: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
         }
-        .marca-item:hover {
-            transform: translateY(-2px);
+
+        .btn-menu-toggle:hover,
+        .btn-menu-toggle[aria-expanded="true"] {
+            background-color: var(--acento);
+            border-color: var(--acento);
+            color: #0b0d10;
+        }
+
+        .menu-acoplado {
+            display: none;
+            position: absolute;
+            top: calc(100% + 6px);
+            right: 20px;
+            width: 240px;
+            max-width: calc(100% - 40px);
+            flex-direction: column;
+            gap: 4px;
+            background-color: var(--superficie);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 10px;
+            padding: 8px;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+            z-index: 1001;
+        }
+
+        .menu-acoplado.abierto {
+            display: flex;
+        }
+
+        .menu-acoplado a {
+            text-decoration: none;
+            color: var(--texto-suave);
+            font-weight: 700;
+            font-size: 0.92rem;
+            padding: 10px 12px;
+            border-radius: 7px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .menu-acoplado a:hover,
+        .menu-acoplado a.activo {
+            background-color: var(--acento);
+            color: #0b0d10;
+        }
+
+        /* Portada con imagen principal */
+        .hero-portada {
+            position: relative;
+            min-height: calc(100vh - 70px);
+            display: flex;
+            align-items: center;
+            background-image: url("img/banner1.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            padding: 44px 0;
+        }
+
+        .hero-velo {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                90deg,
+                rgba(11, 13, 16, 0.90) 0%,
+                rgba(11, 13, 16, 0.72) 55%,
+                rgba(11, 13, 16, 0.38) 100%
+            );
+            z-index: 1;
+        }
+
+        .hero-contenido {
+            position: relative;
+            z-index: 2;
+            max-width: 640px;
+        }
+
+        .etiqueta-obra {
+            display: inline-block;
+            background-color: rgba(245, 158, 11, 0.18);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        .hero-contenido h2 {
+            margin: 0 0 12px;
+            font-size: clamp(1.75rem, 4.4vw, 2.85rem);
+            font-weight: 900;
+            line-height: 1.14;
+            color: #ffffff;
+            overflow-wrap: anywhere;
+        }
+
+        .hero-contenido p {
+            margin: 0 0 22px;
+            font-size: 0.98rem;
+            color: var(--texto-suave);
+            max-width: 54ch;
+        }
+
+        /* 3 botones compactos */
+        .botones-tres {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-acento,
+        .btn-borde {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 800;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .btn-acento {
+            background-color: var(--acento);
+            color: #0b0d10;
+        }
+
+        .btn-acento:hover {
+            background-color: var(--acento-hover);
+        }
+
+        .btn-borde {
+            background-color: rgba(15, 23, 42, 0.72);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+        }
+
+        .btn-borde:hover {
+            border-color: var(--acento);
+            color: #fbbf24;
+        }
+
+        /* Pie discreto con accesos internos */
+        .footer-discreto {
+            padding: 14px 0;
+            font-size: 0.78rem;
+            color: #64748b;
+            background-color: #080a0d;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .footer-discreto .contenedor {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .accesos-internos {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .accesos-internos a {
+            color: #64748b;
+            text-decoration: none;
+            opacity: 0.55;
+            font-weight: 700;
+            transition: opacity 0.2s ease, color 0.2s ease;
+        }
+
+        .accesos-internos a:hover {
+            opacity: 1;
+            color: var(--acento);
+        }
+
+        /* Modal de acceso con contraseña */
+        .modal-clave-fondo {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+            background-color: rgba(0, 0, 0, 0.76);
+            backdrop-filter: blur(4px);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-clave-fondo.abierto {
+            display: flex;
+        }
+
+        .modal-clave-caja {
+            width: 100%;
+            max-width: 380px;
+            background-color: var(--superficie);
+            border: 1px solid rgba(245, 158, 11, 0.45);
+            border-radius: 12px;
+            padding: 22px 20px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-clave-caja h3 {
+            margin: 0 0 6px;
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: #ffffff;
+        }
+
+        .modal-clave-caja p {
+            margin: 0 0 14px;
+            font-size: 0.86rem;
+            color: var(--texto-suave);
+        }
+
+        .modal-clave-input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1.5px solid #475569;
+            background-color: #0b0d10;
+            color: #ffffff;
+            font-size: 0.96rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .modal-clave-input:focus {
+            outline: none;
             border-color: var(--acento);
         }
-        .marca-item img {
-            max-height: 28px;
-            max-width: 96px;
-            width: auto;
-            height: auto;
-            object-fit: contain;
+
+        .modal-clave-error {
+            min-height: 18px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: #f87171;
+            margin-bottom: 12px;
         }
-        @keyframes desplazar-marcas-izq {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
+
+        .modal-clave-acciones {
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .marcas-track {
-                animation: none;
-                flex-wrap: wrap;
-                justify-content: center;
+
+        .btn-modal-cancelar {
+            background-color: transparent;
+            color: var(--texto-suave);
+            border: 1px solid var(--borde);
+            border-radius: 8px;
+            padding: 9px 14px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-modal-entrar {
+            background-color: var(--acento);
+            color: #0b0d10;
+            border: none;
+            border-radius: 8px;
+            padding: 9px 16px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-modal-entrar:hover {
+            background-color: var(--acento-hover);
+        }
+
+        @media (max-width: 600px) {
+            .contenedor {
+                padding-left: 14px;
+                padding-right: 14px;
+            }
+
+            .logo-img {
+                max-width: 100px;
+                height: 38px;
+            }
+
+            .logo-texto h1 {
+                font-size: 0.88rem;
+            }
+
+            .logo-texto span {
+                font-size: 0.68rem;
+            }
+
+            .menu-acoplado {
+                right: 14px;
+                max-width: calc(100% - 28px);
+            }
+
+            .hero-portada {
+                min-height: calc(100vh - 70px);
+                padding: 32px 0;
+            }
+
+            .hero-contenido p {
+                font-size: 0.92rem;
+            }
+
+            .botones-tres {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .botones-tres a {
                 width: 100%;
-                gap: 14px;
+                white-space: normal;
             }
         }
     </style>
 </head>
 <body>
-
     <header class="navbar">
         <div class="contenedor nav-contenido">
             <a href="index.html" class="logo">
-                <img src="img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <img src="img/logo.png" alt="Corralón Toledo Hnos. S.R.L" class="logo-img" onerror="this.style.display='none'">
                 <div class="logo-texto">
                     <h1>CORRALÓN TOLEDO HNOS S.R.L</h1>
-                    <span>Materiales de Construcción y Ferretería en General</span>
+                    <span>Materiales de Construcción y Ferretería</span>
                 </div>
             </a>
-            <nav class="menu">
+
+            <button
+                type="button"
+                class="btn-menu-toggle"
+                id="btn-menu-toggle"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="menu-acoplado"
+            >
+                ☰
+            </button>
+
+            <nav class="menu-acoplado" id="menu-acoplado" aria-label="Menú principal">
                 <a href="index.html" class="activo">Inicio</a>
-                <a href="secciones/materiales.html">Materiales</a>
-                <a href="secciones/cotizador.html">Precios y Cotizador</a>
-                <a href="#contacto">Contacto</a>
+                <a href="secciones/listadeprecios.html">Lista de precios</a>
+                <a href="secciones/cotizador.html">Cotizador Online</a>
+                <a href="secciones/contacto.html">Contacto</a>
             </nav>
-            <a href="secciones/cotizador.html" class="btn-nav">
-                <i class="fas fa-file-invoice-dollar"></i> Cotizar
-            </a>
         </div>
     </header>
 
-    <section class="portada">
-        <div class="slide activa" style="background-image: url('img/banner1.jpg');">
-            <div class="portada-overlay"></div>
-            <div class="contenedor portada-contenido">
-                <span class="etiqueta">Corralón y Ferretería</span>
-                <h2>Todo para tu obra en un solo lugar</h2>
-                <p>Consultá los materiales disponibles y armá tu presupuesto estimativo en minutos.</p>
-                <div class="botones-portada">
-                    <a href="secciones/cotizador.html" class="btn-primario">Precios y Cotizador</a>
-                    <a href="secciones/materiales.html" class="btn-secundario">Ver Materiales</a>
-                </div>
+    <main class="hero-portada">
+        <div class="hero-velo"></div>
+        <div class="contenedor hero-contenido">
+            <span class="etiqueta-obra">Corralón de Materiales · La Rioja</span>
+            <h2>Todo para tu obra en un solo lugar</h2>
+            <p>Consultá precios actualizados, calculá materiales por superficie y armá tu presupuesto estimativo para enviar por WhatsApp o descargar en PDF.</p>
+
+            <div class="botones-tres">
+                <a href="secciones/cotizador.html" class="btn-acento">Ir al Cotizador Online</a>
+                <a href="secciones/listadeprecios.html" class="btn-borde">Ver Lista de precios</a>
+                <a href="secciones/contacto.html" class="btn-borde">Contacto y ubicación</a>
             </div>
         </div>
+    </main>
 
-        <div class="slide" style="background-image: url('img/banner2.jpg');">
-            <div class="portada-overlay"></div>
-            <div class="contenedor portada-contenido">
-                <span class="etiqueta">Obra Gruesa y Estructuras</span>
-                <h2>Cementos, Hierros, Ladrillos y Áridos</h2>
-                <p>Stock permanente para obras particulares, constructoras y proyectos en marcha.</p>
-                <div class="botones-portada">
-                    <a href="secciones/materiales.html" class="btn-primario">Explorar Materiales</a>
-                    <a href="secciones/cotizador.html" class="btn-secundario">Armar Presupuesto</a>
-                </div>
-            </div>
-        </div>
-
-        <div class="slide" style="background-image: url('img/banner3.jpg');">
-            <div class="portada-overlay"></div>
-            <div class="contenedor portada-contenido">
-                <span class="etiqueta">Presupuesto Estimativo</span>
-                <h2>Calculá tu pedido y descargalo</h2>
-                <p>Elegí cantidades en el cotizador y descargá un resumen estimado en PDF.</p>
-                <div class="botones-portada">
-                    <a href="secciones/cotizador.html" class="btn-primario">Ir al Cotizador</a>
-                    <a href="#contacto" class="btn-secundario">Contacto</a>
-                </div>
-            </div>
-        </div>
-
-        <button type="button" class="slider-btn prev" id="btn-prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
-        <button type="button" class="slider-btn next" id="btn-next" aria-label="Siguiente"><i class="fas fa-chevron-right"></i></button>
-    </section>
-
-    <section class="seccion">
+    <footer class="footer-discreto">
         <div class="contenedor">
-            <div class="titulo-seccion">
-                <span>Accesos principales</span>
-                <h2>¿Qué querés consultar?</h2>
+            <span>&copy; 2026 Corralón Toledo Hnos. S.R.L</span>
+            <div class="accesos-internos" id="accesos-internos">
+                <a href="secciones/presupuestos.html" data-rol="presupuestos">Presupuestos</a>
+                <a href="secciones/admin.html" data-rol="admin">Admin</a>
             </div>
-            <div class="grid-tarjetas">
-                <a href="secciones/materiales.html" class="tarjeta">
-                    <i class="fas fa-cubes"></i>
-                    <h3>Lista de Materiales</h3>
-                    <p>Conocé los rubros y materiales que trabajamos en el corralón.</p>
-                </a>
-                <a href="secciones/cotizador.html" class="tarjeta">
-                    <i class="fas fa-calculator"></i>
-                    <h3>Precios y Cotizador</h3>
-                    <p>Revisá los precios y armá tu presupuesto estimativo descargable.</p>
-                </a>
-                <a href="#contacto" class="tarjeta">
-                    <i class="fas fa-map-marker-alt"></i>
-                    <h3>Sucursal y Horarios</h3>
-                    <p>Ubicación, teléfono de contacto y horarios de atención.</p>
-                </a>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contacto" class="footer">
-        <div class="marcas-footer" aria-label="Marcas con las que trabajamos">
-            <p class="marcas-titulo">Marcas que respaldan nuestras obras</p>
-            <div class="marcas-viewport">
-                <div class="marcas-track">
-                    <!-- Tanda 1: 16 marcas -->
-                    <div class="marca-item"><img src="img/marcas/acindar.png" alt="Acindar" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/avellaneda.png" alt="Cementos Avellaneda" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/awaduct.png" alt="Awaduct" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/black-decker.png" alt="Black+Decker" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/bremen.png" alt="Bremen" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/ferrum.png" alt="Ferrum" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/fv.png" alt="FV" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/gardex.png" alt="Gardex" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/herfasa.png" alt="Herfasa" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/hidro3.png" alt="Hidro3" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/holcim.png" alt="Holcim" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/loma-negra.png" alt="Loma Negra" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/tensolite.png" alt="Tensolite" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/total.png" alt="Total" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/tuboforte.png" alt="Tuboforte" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item"><img src="img/marcas/weber.png" alt="Weber" onerror="this.parentElement.style.display='none'"></div>
-
-                    <!-- Tanda 2 duplicada para bucle continuo -->
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/acindar.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/avellaneda.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/awaduct.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/black-decker.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/bremen.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/ferrum.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/fv.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/gardex.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/herfasa.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/hidro3.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/holcim.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/loma-negra.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/tensolite.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/total.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/tuboforte.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                    <div class="marca-item" aria-hidden="true"><img src="img/marcas/weber.png" alt="" onerror="this.parentElement.style.display='none'"></div>
-                </div>
-            </div>
-        </div>
-
-        <div class="contenedor footer-contenido">
-            <div>
-                <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
-                <p>Materiales de construcción y ferretería.</p>
-            </div>
-            <div>
-                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
-                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
-                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
-            </div>
-        </div>
-        <div class="contenedor footer-pie">
-            <p>
-                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
-                <a href="secciones/presupuestos.html" class="btn-admin-discreto" title="Presupuestos de Clientes">
-                    <i class="fas fa-clipboard-list"></i> Presupuestos
-                </a>
-                <a href="secciones/admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
-                    <i class="fas fa-lock"></i> Admin
-                </a>
-            </p>
         </div>
     </footer>
 
+    <div class="modal-clave-fondo" id="modal-clave" role="dialog" aria-modal="true" aria-labelledby="modal-clave-titulo">
+        <form class="modal-clave-caja" id="form-clave">
+            <h3 id="modal-clave-titulo">Acceso restringido</h3>
+            <p id="modal-clave-desc">Ingresá la clave interna para continuar.</p>
+            <input
+                type="password"
+                class="modal-clave-input"
+                id="input-clave"
+                placeholder="Contraseña"
+                autocomplete="current-password"
+                required
+            >
+            <div class="modal-clave-error" id="modal-clave-error"></div>
+            <div class="modal-clave-acciones">
+                <button type="button" class="btn-modal-cancelar" id="btn-cancelar-clave">Cancelar</button>
+                <button type="submit" class="btn-modal-entrar">Entrar</button>
+            </div>
+        </form>
+    </div>
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const slides = document.querySelectorAll(".slide");
-            let idx = 0;
+            const CLAVES_POR_ROL = {
+                admin: "toledo1170",
+                presupuestos: "emplea27"
+            };
+            const PREFIJO_SESION = "corralon_sesion_";
 
-            function ver(n) {
-                if (!slides.length) return;
-                idx = (n + slides.length) % slides.length;
-                slides.forEach((s, i) => s.classList.toggle("activa", i === idx));
+            document.addEventListener("touchmove", (e) => {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            const btnToggle = document.getElementById("btn-menu-toggle");
+            const menu = document.getElementById("menu-acoplado");
+
+            if (btnToggle && menu) {
+                btnToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const abierto = menu.classList.toggle("abierto");
+                    btnToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!menu.contains(e.target) && !btnToggle.contains(e.target)) {
+                        menu.classList.remove("abierto");
+                        btnToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
             }
 
-            const btnPrev = document.getElementById("btn-prev");
-            const btnNext = document.getElementById("btn-next");
-            if (btnPrev) btnPrev.addEventListener("click", () => ver(idx - 1));
-            if (btnNext) btnNext.addEventListener("click", () => ver(idx + 1));
-            if (slides.length) setInterval(() => ver(idx + 1), 5000);
+            const modal = document.getElementById("modal-clave");
+            const formClave = document.getElementById("form-clave");
+            const inputClave = document.getElementById("input-clave");
+            const errorClave = document.getElementById("modal-clave-error");
+            const tituloModal = document.getElementById("modal-clave-titulo");
+            const btnCancelar = document.getElementById("btn-cancelar-clave");
+            let accesoPendiente = null;
+
+            function abrirModalClave(rol, destino, nombreSeccion) {
+                accesoPendiente = { rol, destino };
+                tituloModal.textContent = `Acceso a ${nombreSeccion}`;
+                errorClave.textContent = "";
+                inputClave.value = "";
+                modal.classList.add("abierto");
+                setTimeout(() => inputClave.focus(), 40);
+            }
+
+            function cerrarModalClave() {
+                accesoPendiente = null;
+                errorClave.textContent = "";
+                inputClave.value = "";
+                modal.classList.remove("abierto");
+            }
+
+            document.querySelectorAll("a[data-rol]").forEach((enlace) => {
+                enlace.addEventListener("click", (e) => {
+                    const rol = enlace.getAttribute("data-rol");
+                    const destino = enlace.getAttribute("href");
+                    if (sessionStorage.getItem(PREFIJO_SESION + rol) === "1") {
+                        return;
+                    }
+                    e.preventDefault();
+                    abrirModalClave(rol, destino, enlace.textContent.trim());
+                });
+            });
+
+            btnCancelar.addEventListener("click", cerrarModalClave);
+
+            modal.addEventListener("click", (e) => {
+                if (e.target === modal) cerrarModalClave();
+            });
+
+            formClave.addEventListener("submit", (e) => {
+                e.preventDefault();
+                if (!accesoPendiente) return;
+                const claveEsperada = CLAVES_POR_ROL[accesoPendiente.rol];
+                if (inputClave.value === claveEsperada) {
+                    sessionStorage.setItem(PREFIJO_SESION + accesoPendiente.rol, "1");
+                    const irA = accesoPendiente.destino;
+                    cerrarModalClave();
+                    if (irA) window.location.href = irA;
+                } else {
+                    errorClave.textContent = "Contraseña incorrecta.";
+                    inputClave.select();
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") {
+                    if (modal.classList.contains("abierto")) {
+                        cerrarModalClave();
+                    } else if (menu) {
+                        menu.classList.remove("abierto");
+                        if (btnToggle) btnToggle.setAttribute("aria-expanded", "false");
+                    }
+                }
+                if (e.altKey && e.key.toLowerCase() === "a") {
+                    const box = document.getElementById("accesos-internos");
+                    if (box) {
+                        box.style.display = box.style.display === "none" ? "inline-flex" : "none";
+                    }
+                }
+            });
         });
     </script>
 </body>

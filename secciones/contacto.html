@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 20px;
+        }
+
+        .tarjeta-contacto {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: 12px;
+            padding: 22px;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+        }
+
+        .tarjeta-contacto h3 {
+            font-size: 1.1rem;
+            font-weight: 900;
+            margin-bottom: 14px;
+            color: var(--texto);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .tarjeta-contacto h3 i {
+            color: var(--acento-hover);
+        }
+
+        .dato-item {
+            margin-bottom: 14px;
+            font-size: 0.92rem;
+            color: var(--texto-suave);
+        }
+
+        .dato-item strong {
+            display: block;
+            color: var(--texto);
+            margin-bottom: 2px;
+        }
+
+        .form-contacto {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-contacto label {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--texto-suave);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .form-contacto input,
+        .form-contacto textarea {
+            width: 100%;
+        }
+
+        .form-contacto textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="contenedor nav-contenido">
+            <a href="../index.html" class="logo">
+                <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
+                <div class="logo-texto">
+                    <h1>CORRALÓN TOLEDO HNOS S.R.L</h1>
+                    <span>Materiales de Construcción y Ferretería</span>
+                </div>
+            </a>
+
+            <button
+                type="button"
+                class="btn-menu-toggle"
+                id="btn-menu-toggle"
+                aria-label="Abrir menú de navegación"
+                aria-expanded="false"
+                aria-controls="menu-desplegable"
+            >
+                <i class="fas fa-bars"></i>
+            </button>
+
+            <nav class="menu" id="menu-desplegable">
+                <a href="../index.html">Inicio</a>
+                <a href="listadeprecios.html">Lista de precios</a>
+                <a href="cotizador.html">Cotizador Online</a>
+                <a href="contacto.html" class="activo">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="seccion-pagina">
+        <div class="contenedor">
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Atención y Ubicación</span>
+                <h2>Contacto</h2>
+                <p>Consultá disponibilidad, envíos a obra o escribinos directamente por WhatsApp.</p>
+            </div>
+
+            <div class="contacto-grid">
+                <div class="tarjeta-contacto">
+                    <h3><i class="fas fa-store"></i> Datos del Corralón</h3>
+
+                    <div class="dato-item">
+                        <strong>Razón Social</strong>
+                        Corralón Toledo Hnos. S.R.L
+                    </div>
+
+                    <div class="dato-item">
+                        <strong>Rubro</strong>
+                        Materiales de Construcción y Ferretería
+                    </div>
+
+                    <div class="dato-item">
+                        <strong>Horarios de atención</strong>
+                        Lunes a Viernes de 8:00 a 12:30 y de 16:30 a 20:30 · Sábados de 8:00 a 13:00
+                    </div>
+
+                    <a href="https://wa.me/" target="_blank" rel="noopener" class="btn-primario" style="margin-top:8px;">
+                        <i class="fab fa-whatsapp"></i> Escribir por WhatsApp
+                    </a>
+                </div>
+
+                <div class="tarjeta-contacto">
+                    <h3><i class="fas fa-paper-plane"></i> Enviar Consulta</h3>
+                    <form class="form-contacto" id="form-contacto">
+                        <div>
+                            <label for="nombre-consulta">Tu nombre</label>
+                            <input type="text" id="nombre-consulta" required placeholder="Ej: Marcelo Toledo">
+                        </div>
+                        <div>
+                            <label for="telefono-consulta">Teléfono / WhatsApp</label>
+                            <input type="tel" id="telefono-consulta" required placeholder="Ej: 3804 123456">
+                        </div>
+                        <div>
+                            <label for="mensaje-consulta">Mensaje o materiales que buscás</label>
+                            <textarea id="mensaje-consulta" required placeholder="Contanos qué necesitás o en qué zona es la entrega..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primario">
+                            <i class="fab fa-whatsapp"></i> Enviar consulta por WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const btnToggle = document.getElementById("btn-menu-toggle");
+            const menu = document.getElementById("menu-desplegable");
+
+            if (btnToggle && menu) {
+                btnToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const estaAbierto = menu.classList.toggle("abierto");
+                    btnToggle.setAttribute("aria-expanded", estaAbierto ? "true" : "false");
+                });
+
+                document.addEventListener("click", (e) => {
+                    if (!menu.contains(e.target) && !btnToggle.contains(e.target)) {
+                        menu.classList.remove("abierto");
+                        btnToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
+
+            const form = document.getElementById("form-contacto");
+            if (form) {
+                form.addEventListener("submit", (e) => {
+                    e.preventDefault();
+                    const nombre = document.getElementById("nombre-consulta").value.trim();
+                    const tel = document.getElementById("telefono-consulta").value.trim();
+                    const msg = document.getElementById("mensaje-consulta").value.trim();
+
+                    const texto = [
+                        "Hola Corralón Toledo Hnos., tengo una consulta desde la web:",
+                        `Nombre: ${nombre}`,
+                        `Teléfono: ${tel}`,
+                        `Consulta: ${msg}`
+                    ].join("\n");
+
+                    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank");
+                });
+            }
+        });
+    </script>
+</body>
+</html>

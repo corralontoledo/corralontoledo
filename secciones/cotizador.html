@@ -298,7 +298,7 @@
             <section class="tarjeta-cotizador">
                 <h3>Parámetros de cálculo</h3>
                 <p class="ayuda-texto">
-                    Losa 10×4 (40 m²): 20 viguetas 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas 3×2 (hierro 4.2) y 80 cemento 25 kg, más ripio y arena. También incluye Durlock/Seco y Pinturería.
+                    Cálculo orientativo de obra. En Losa 10×4 (40 m²): 20 viguetas 4 m (sin alero), 8 bovedillas/rasillas por m², 7 mallas 3×2 (hierro 4.2) y 80 cemento 25 kg, más ripio y arena.
                 </p>
 
                 <div class="grid-medidas">
@@ -326,12 +326,8 @@
                     </div>
 
                     <div class="campo-medida">
-                        <label for="variante-extra">Manos / Áridos</label>
-                        <select id="variante-extra">
-                            <option value="2_aridos_si" selected>2 manos / Incluir Ripio y Arena</option>
-                            <option value="3_aridos_si">3 manos / Incluir Ripio y Arena</option>
-                            <option value="2_aridos_no">2 manos / Sin áridos</option>
-                        </select>
+                        <label id="label-opcion-extra" for="opcion-extra">Áridos (Ripio y Arena)</label>
+                        <select id="opcion-extra"></select>
                     </div>
                 </div>
 
@@ -424,6 +420,34 @@
                 catalogo = [...baseProductos];
             }
 
+            const selectTipo = document.getElementById("tipo-obra");
+            const labelExtra = document.getElementById("label-opcion-extra");
+            const selectExtra = document.getElementById("opcion-extra");
+
+            function configurarCampoExtra() {
+                const tipo = selectTipo.value;
+                if (tipo === "durlock_seco") {
+                    labelExtra.textContent = "Sistema y perfiles (sin áridos)";
+                    selectExtra.innerHTML = `
+                        <option value="tabique_35" selected>Tabique · Solera/Montante 35 mm</option>
+                        <option value="tabique_70">Tabique · Solera/Montante 70 mm</option>
+                        <option value="cielorraso_35">Cielorraso · Perfil 35 mm</option>
+                    `;
+                } else if (tipo === "pintureria") {
+                    labelExtra.textContent = "Manos de aplicación";
+                    selectExtra.innerHTML = `
+                        <option value="2_manos" selected>2 manos (rendimiento estándar)</option>
+                        <option value="3_manos">3 manos (mayor cobertura)</option>
+                    `;
+                } else {
+                    labelExtra.textContent = "Áridos (Ripio y Arena)";
+                    selectExtra.innerHTML = `
+                        <option value="aridos_si" selected>Incluir Ripio y Arena</option>
+                        <option value="aridos_no">Sin áridos (solo materiales)</option>
+                    `;
+                }
+            }
+
             function normalizar(str) {
                 return String(str || "")
                     .toLowerCase()
@@ -476,12 +500,10 @@
             let filasCalculadas = [];
 
             function generarFilasPorObra() {
-                const tipo = document.getElementById("tipo-obra").value;
+                const tipo = selectTipo.value;
                 const largo = Math.max(0.5, Number(document.getElementById("medida-largo").value) || 0);
                 const ancho = Math.max(0.5, Number(document.getElementById("medida-ancho").value) || 0);
-                const extraVal = document.getElementById("variante-extra").value;
-                const conAridos = !extraVal.endsWith("aridos_no");
-                const manos = extraVal.startsWith("3_") ? 3 : 2;
+                const extraVal = selectExtra.value;
                 const sup = largo * ancho;
 
                 document.getElementById("texto-superficie").textContent =
@@ -490,6 +512,7 @@
                 const nuevasFilas = [];
 
                 if (tipo === "losa") {
+                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Viguetas (sin alero)",
                         candidatos: buscarCandidatos(["vigueta"], "Vigueta pretensada 4.00 m", 11200),
@@ -529,6 +552,7 @@
                         });
                     }
                 } else if (tipo === "pared") {
+                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Ladrillos / Bloques",
                         candidatos: buscarCandidatos(["ladrillo", "bloque", "ceramico"], "Ladrillo hueco / común / bloque", 450),
@@ -550,6 +574,7 @@
                         });
                     }
                 } else if (tipo === "revoque_grueso") {
+                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cal hidráulica / Cemento",
                         candidatos: buscarCandidatos(["cal", "cemento"], "Cal hidráulica / Cemento para grueso", 4800),
@@ -565,6 +590,7 @@
                         });
                     }
                 } else if (tipo === "revoque_fino") {
+                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cal aérea / Enlucido",
                         candidatos: buscarCandidatos(["cal", "enlucido", "yeso"], "Cal aérea / Enlucido para revoque fino", 4600),
@@ -580,6 +606,7 @@
                         });
                     }
                 } else if (tipo === "carpeta_contrapiso") {
+                    const conAridos = extraVal !== "aridos_no";
                     nuevasFilas.push({
                         concepto: "Cemento / Cal",
                         candidatos: buscarCandidatos(["cemento", "cal"], "Cemento / Cal para carpeta y contrapiso", 5500),
@@ -601,6 +628,12 @@
                         });
                     }
                 } else if (tipo === "durlock_seco") {
+                    const medidaPerfil = extraVal.includes("70") ? "70" : "35";
+                    const esCielorraso = extraVal.startsWith("cielorraso");
+                    const cantSoleras = esCielorraso
+                        ? Math.max(1, Math.ceil(largo / 3))
+                        : Math.max(1, Math.ceil((largo * 2) / 3));
+
                     nuevasFilas.push({
                         concepto: "Placas yeso / Durlock",
                         candidatos: buscarCandidatos(["placa", "durlock", "yeso", "rh"], "Placa de yeso / Durlock (1.20x2.40m)", 14900),
@@ -608,14 +641,14 @@
                         cantidad: Math.max(1, Math.ceil((sup / 2.88) * 1.1))
                     });
                     nuevasFilas.push({
-                        concepto: "Soleras (35 / 70 mm)",
-                        candidatos: buscarCandidatos(["solera", "35", "70"], "Solera metálica para construcción en seco", 6500),
+                        concepto: `Soleras (${medidaPerfil} mm)`,
+                        candidatos: buscarCandidatos(["solera", medidaPerfil, "35", "70"], `Solera metálica ${medidaPerfil} mm`, 6500),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil((largo * 2) / 3))
+                        cantidad: cantSoleras
                     });
                     nuevasFilas.push({
-                        concepto: "Montantes (34 / 69 mm)",
-                        candidatos: buscarCandidatos(["montante", "34", "69"], "Montante metálico para construcción en seco", 7200),
+                        concepto: `Montantes (${medidaPerfil} mm)`,
+                        candidatos: buscarCandidatos(["montante", medidaPerfil, "34", "69"], `Montante metálico ${medidaPerfil} mm`, 7200),
                         seleccionIdx: 0,
                         cantidad: Math.max(2, Math.ceil(largo / 0.4) + 1)
                     });
@@ -626,7 +659,7 @@
                         cantidad: Math.max(1, Math.ceil(sup / 15))
                     });
                 } else {
-                    // Pinturería
+                    const manos = extraVal.startsWith("3_") ? 3 : 2;
                     const supEfectiva = sup * manos;
                     nuevasFilas.push({
                         concepto: `Pintura / Látex (${manos} manos)`,
@@ -682,6 +715,13 @@
 
                 totalCalcEl.textContent = formatoARS(totalGeneral);
             }
+
+            selectTipo.addEventListener("change", () => {
+                configurarCampoExtra();
+                generarFilasPorObra();
+            });
+
+            selectExtra.addEventListener("change", generarFilasPorObra);
 
             tbody.addEventListener("change", (e) => {
                 const sel = e.target.closest("select.select-item-cat");
@@ -749,6 +789,7 @@
                 window.location.href = "presupuestar.html";
             });
 
+            configurarCampoExtra();
             generarFilasPorObra();
         });
     </script>

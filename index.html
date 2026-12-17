@@ -639,12 +639,12 @@
             });
         });
     </script>
-    <!-- Cartelito centrado con logo grande de Felices Fiestas (desaparece a los 5 segundos) -->
+   <!-- Cartelito centrado más alto con logo grande de Felices Fiestas (desaparece a los 5 segundos) -->
 <div id="saludo-fiestas-overlay" class="saludo-fiestas-overlay" role="dialog" aria-modal="true" aria-label="Saludo por las fiestas">
     <div class="saludo-fiestas-card">
         <button type="button" id="btn-cerrar-fiestas" class="saludo-fiestas-cerrar" aria-label="Cerrar saludo">✕</button>
-        <img src="img/logo.png" alt="Corralón Toledo Hnos. S.R.L" class="saludo-fiestas-logo" onerror="this.style.display='none'">
         <span class="saludo-fiestas-etiqueta">Corralón Toledo Hnos. S.R.L</span>
+        <img src="img/logo.png" alt="Corralón Toledo Hnos. S.R.L" class="saludo-fiestas-logo" onerror="this.style.display='none'">
         <h3>¡Felices Fiestas!</h3>
         <p>Les deseamos una muy feliz Navidad y un próspero Año Nuevo junto a su familia y en cada obra.</p>
     </div>
@@ -658,8 +658,8 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 18px;
-        background-color: rgba(15, 23, 42, 0.56);
+        padding: 16px;
+        background-color: rgba(15, 23, 42, 0.58);
         opacity: 1;
         transition: opacity 0.35s ease;
     }
@@ -672,23 +672,33 @@
     .saludo-fiestas-card {
         position: relative;
         width: 100%;
-        max-width: 410px;
-        background-color: #ffffff;
+        max-width: 340px;
+        min-height: 430px;
+        max-height: 92dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        background: linear-gradient(180deg, #ff7606 0%, #fef3c7 100%);
         color: #0f172a;
         border: 2px solid #d97706;
-        border-radius: 14px;
-        padding: 24px 20px 22px;
+        border-radius: 18px;
+        padding: 28px 20px 24px;
         text-align: center;
-        box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+        box-shadow: 0 20px 44px rgba(15, 23, 42, 0.32);
         touch-action: manipulation;
     }
-
     .saludo-fiestas-logo {
         display: block;
-        width: 145px;
-        max-width: 65%;
+        width: 210px;
+        max-width: 82%;
+        max-height: 210px;
+        width: auto;
         height: auto;
-        margin: 0 auto 12px;
+        max-width: 220px;
+        margin: 4px auto;
+        object-fit: contain;
         background: transparent;
         border: none;
         border-radius: 0;
@@ -702,7 +712,7 @@
         right: 12px;
         background: transparent;
         border: none;
-        color: #64748b;
+        color: #475569;
         font-size: 1rem;
         font-weight: 800;
         cursor: pointer;
@@ -711,27 +721,26 @@
 
     .saludo-fiestas-etiqueta {
         display: inline-block;
-        background-color: #fef3c7;
-        color: #92400e;
-        font-size: 0.75rem;
+        background-color: #00cf79;
+        color: #78350f;
+        font-size: 0.76rem;
         font-weight: 800;
-        padding: 4px 10px;
+        padding: 5px 12px;
         border-radius: 999px;
-        margin-bottom: 10px;
     }
 
     .saludo-fiestas-card h3 {
-        margin: 0 0 8px;
-        font-size: 1.45rem;
+        margin: 0;
+        font-size: 1.55rem;
         font-weight: 900;
         color: #0f172a;
     }
 
     .saludo-fiestas-card p {
         margin: 0;
-        font-size: 0.94rem;
+        font-size: 0.95rem;
         line-height: 1.45;
-        color: #334155;
+        color: #1e293b;
         font-weight: 600;
     }
 </style>

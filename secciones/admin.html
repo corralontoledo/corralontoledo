@@ -2,490 +2,731 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Precios | Corralón Toledo Hnos. S.R.L</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Panel Admin de Productos | Corralón Toledo Hnos. S.R.L</title>
+    <link rel="icon" type="image/jpeg" href="../img/favicon.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="../css/estilos.css">
     <style>
-        .login-caja {
-            max-width: 390px;
-            margin: 50px auto;
-            background-color: var(--superficie);
-            border: 1px solid var(--borde);
-            border-radius: 8px;
-            padding: 28px;
-            text-align: center;
-        }
-        .login-caja h2 {
-            font-size: 1.35rem;
-            margin: 12px 0 6px;
-        }
-        .login-caja p {
-            color: var(--texto-suave);
-            font-size: 0.88rem;
-            margin-bottom: 18px;
-        }
-        .campo-admin, .select-admin {
-            width: 100%;
-            background-color: var(--fondo);
-            color: var(--texto);
-            border: 1px solid var(--borde);
-            border-radius: 6px;
-            padding: 10px 12px;
-            font-family: inherit;
-            font-size: 0.92rem;
-            outline: none;
-        }
-        .campo-admin:focus, .select-admin:focus {
-            border-color: var(--acento);
-        }
-        .btn-acento {
-            background-color: var(--acento);
-            color: #0b0d10;
-            border: none;
-            border-radius: 6px;
-            padding: 11px 16px;
-            font-weight: 800;
-            font-size: 0.9rem;
-            cursor: pointer;
-        }
-        .btn-acento:hover {
-            background-color: var(--acento-hover);
-        }
-        .metricas-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 14px;
-            margin-bottom: 22px;
-        }
-        .metrica-card {
-            background-color: var(--superficie);
-            border: 1px solid var(--borde);
-            border-radius: 8px;
-            padding: 18px;
-        }
-        .metrica-card span {
-            font-size: 0.76rem;
-            color: var(--texto-suave);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-        }
-        .metrica-card strong {
-            display: block;
-            font-size: 1.65rem;
-            color: var(--acento);
-            margin-top: 4px;
-        }
-        .bloque-admin {
-            background-color: var(--superficie);
-            border: 1px solid var(--borde);
-            border-radius: 8px;
-            padding: 22px;
-            margin-bottom: 24px;
-        }
-        .bloque-admin h3 {
-            font-size: 1.08rem;
-            color: var(--acento);
-            margin-bottom: 14px;
-        }
-        .form-alta {
+        .kpis-admin {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
             gap: 12px;
-            align-items: end;
+            margin-bottom: 20px;
         }
-        .form-alta label {
+
+        .kpi-card {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-bottom: 4px solid var(--acento);
+            border-radius: 10px;
+            padding: 14px 16px;
+            box-shadow: var(--sombra-suave);
+        }
+
+        .kpi-card small {
             display: block;
             font-size: 0.78rem;
+            font-weight: 700;
             color: var(--texto-suave);
-            margin-bottom: 5px;
+            text-transform: uppercase;
         }
-        .barra-listado {
+
+        .kpi-card strong {
+            display: block;
+            margin-top: 4px;
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--texto);
+        }
+
+        .panel-box {
+            background-color: var(--superficie);
+            border: 1px solid var(--borde);
+            border-radius: var(--radio);
+            padding: 20px;
+            box-shadow: var(--sombra-suave);
+            margin-bottom: 20px;
+        }
+
+        .panel-titulo {
+            margin: 0 0 14px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            color: var(--texto);
+        }
+
+        .excel-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%);
+            border: 1.5px dashed #d97706;
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .excel-cab {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             flex-wrap: wrap;
-            gap: 12px;
-            margin-bottom: 16px;
+            gap: 10px;
+            margin-bottom: 10px;
         }
+
+        .excel-cab strong {
+            font-size: 0.96rem;
+            color: #0f172a;
+        }
+
+        .excel-cab span {
+            font-size: 0.84rem;
+            color: var(--texto-suave);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+            gap: 14px;
+            align-items: end;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .campo label {
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--texto);
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            background-color: #ffffff;
+            color: #0f172a;
+            border: 1.5px solid #94a3b8;
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: 0.96rem;
+            font-weight: 600;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            outline: none;
+            border-color: var(--acento);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+        }
+
+        .barra-acciones {
+            margin-top: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn-sec {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1.5px solid var(--borde);
+            border-radius: 9px;
+            padding: 11px 15px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-sec:hover {
+            border-color: var(--acento);
+            background-color: #fffbeb;
+        }
+
+        .btn-excel {
+            background-color: #15803d;
+            border-color: #166534;
+            color: #ffffff;
+        }
+
+        .btn-excel:hover {
+            background-color: #166534;
+            color: #ffffff;
+        }
+
+        .btn-peligro {
+            background-color: var(--peligro-fondo);
+            color: var(--peligro-texto);
+            border-color: #fca5a5;
+        }
+
+        .aviso-guardado {
+            display: none;
+            margin-top: 12px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            background-color: var(--exito-fondo);
+            color: var(--exito-texto);
+            font-size: 0.88rem;
+            font-weight: 700;
+        }
+
+        .aviso-guardado.visible {
+            display: block;
+        }
+
         .tabla-wrap {
+            width: 100%;
             overflow-x: auto;
             border: 1px solid var(--borde);
-            border-radius: 8px;
+            border-radius: 10px;
+            background-color: #ffffff;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
+            min-width: 640px;
+        }
+
+        th, td {
+            padding: 12px 14px;
             text-align: left;
-        }
-        th {
-            background-color: var(--superficie-2);
-            color: var(--texto-suave);
-            font-size: 0.78rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--borde);
-        }
-        td {
-            padding: 12px 14px;
-            border-bottom: 1px solid var(--borde);
+            border-bottom: 1px solid #e2e8f0;
             font-size: 0.9rem;
         }
-        .rubro-tag {
-            background-color: rgba(245, 158, 11, 0.14);
-            color: var(--acento);
-            padding: 3px 8px;
-            border-radius: 4px;
-            font-size: 0.74rem;
-            font-weight: 700;
-            white-space: nowrap;
+
+        th {
+            background-color: #0f172a;
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.82rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
         }
-        .input-precio {
-            width: 115px;
-            background-color: var(--fondo);
-            color: var(--texto);
+
+        tbody tr:hover {
+            background-color: #fffbeb;
+        }
+
+        .pill-rubro {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            background-color: var(--superficie-2);
             border: 1px solid var(--borde);
-            border-radius: 5px;
-            padding: 6px 8px;
-            font-weight: 700;
-        }
-        .btn-ok {
-            background-color: #16a34a;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 6px 11px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-        }
-        .btn-del {
-            background-color: #dc2626;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 6px 10px;
-            font-weight: 700;
-            font-size: 0.82rem;
-            cursor: pointer;
-        }
-        .btn-secundario-sm {
-            background-color: transparent;
-            color: var(--texto-suave);
-            border: 1px solid var(--borde);
-            border-radius: 6px;
-            padding: 8px 12px;
-            font-size: 0.82rem;
-            cursor: pointer;
-        }
-        .btn-secundario-sm:hover {
             color: var(--texto);
-            border-color: var(--texto-suave);
         }
-        .aviso-guardado {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            background-color: #16a34a;
-            color: #ffffff;
-            padding: 11px 18px;
-            border-radius: 6px;
-            font-weight: 700;
-            font-size: 0.88rem;
-            display: none;
-            z-index: 200;
+
+        .mini-btn {
+            padding: 7px 11px;
+            font-size: 0.8rem;
+            border-radius: 7px;
+            border: 1px solid #94a3b8;
+            background-color: #ffffff;
+            color: #0f172a;
+            font-weight: 800;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+
+        .mini-btn:hover {
+            border-color: var(--acento);
+            color: var(--acento-hover);
+        }
+
+        .mini-btn.borrar {
+            color: var(--peligro-texto);
+            border-color: #fca5a5;
+            background-color: var(--peligro-fondo);
+        }
+
+        @media (max-width: 600px) {
+            .panel-box,
+            .excel-box {
+                padding: 15px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .barra-acciones .btn-primario,
+            .barra-acciones .btn-sec {
+                width: 100%;
+            }
         }
     </style>
 </head>
 <body>
-
     <header class="navbar">
         <div class="contenedor nav-contenido">
             <a href="../index.html" class="logo">
                 <img src="../img/logo.png" alt="Logo Corralón Toledo" class="logo-img" onerror="this.style.display='none'">
                 <div class="logo-texto">
-                    <h1>CORRALÓN TOLEDO HNOS.</h1>
-                    <span>Panel de Superusuario — Precios</span>
+                    <h1>CORRALÓN TOLEDO HNOS S.R.L</h1>
+                    <span>Carga y Control de Productos</span>
                 </div>
             </a>
-            <nav class="menu">
+
+            <button type="button" class="btn-menu-toggle" id="btn-menu-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-desplegable">
+                ☰
+            </button>
+
+            <nav class="menu" id="menu-desplegable">
                 <a href="../index.html">Inicio</a>
-                <a href="materiales.html">Materiales</a>
-                <a href="cotizador.html">Precios y Cotizador</a>
-                <a href="presupuestos.html">Presupuestos</a>
-                <a href="admin.html" class="activo">Admin</a>
+                <a href="cotizador.html">Cotizador</a>
+                <a href="presupuesto.html">Presupuestos (Empleados)</a>
+                <a href="admin.html" class="activo">Admin Productos</a>
             </nav>
-            <a href="presupuestos.html" class="btn-nav">
-                <i class="fas fa-clipboard-list"></i> Ver Presupuestos
-            </a>
         </div>
     </header>
 
-    <div id="pantalla-login" class="contenedor">
-        <div class="login-caja">
-            <i class="fas fa-lock" style="font-size: 2rem; color: var(--acento);"></i>
-            <h2>Acceso Superusuario</h2>
-            <p>Ingresá para cargar y actualizar materiales y precios.</p>
-            <input type="password" id="clave-admin" class="campo-admin" placeholder="Clave de acceso" style="margin-bottom: 12px;">
-            <button type="button" id="btn-entrar" class="btn-acento" style="width: 100%;">Ingresar</button>
-        </div>
-    </div>
-
-    <main id="panel-precios" class="seccion" style="display: none; padding-top: 36px;">
+    <main class="seccion-pagina">
         <div class="contenedor">
-            <div class="barra-listado">
-                <div>
-                    <span class="etiqueta">Gestión de Catálogo</span>
-                    <h2 style="font-size: 1.8rem; font-weight: 900; margin-top: 6px;">Cargar y Actualizar Materiales</h2>
+            <div class="encabezado-seccion">
+                <span class="etiqueta">Administración de Catálogo</span>
+                <h2>Carga y Control de Productos</h2>
+                <p>Subí tu planilla de Excel para cargar o actualizar precios rápido, o cargá/editá productos uno por uno.</p>
+            </div>
+
+            <div class="kpis-admin">
+                <div class="kpi-card">
+                    <small>Total Productos</small>
+                    <strong id="kpi-total">0</strong>
                 </div>
-                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                    <a href="presupuestos.html" class="btn-nav"><i class="fas fa-clipboard-list"></i> Presupuestos de Clientes</a>
-                    <button type="button" id="btn-salir" class="btn-secundario-sm">Cerrar sesión</button>
+                <div class="kpi-card">
+                    <small>Construcción Tradicional</small>
+                    <strong id="kpi-trad">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <small>Construcción en Seco</small>
+                    <strong id="kpi-seco">0</strong>
+                </div>
+                <div class="kpi-card">
+                    <small>Pinturería</small>
+                    <strong id="kpi-pint">0</strong>
                 </div>
             </div>
 
-            <div class="metricas-grid">
-                <div class="metrica-card">
-                    <span>Materiales cargados</span>
-                    <strong id="contador-materiales">0</strong>
+            <div class="panel-box">
+                <div class="excel-box">
+                    <div class="excel-cab">
+                        <div>
+                            <strong>Carga Masiva desde Excel (.xlsx / .xls / .csv)</strong><br>
+                            <span>Columnas esperadas: <strong>codigo</strong>, <strong>nombre</strong> (o descripcion), <strong>rubro</strong>, <strong>precio</strong>.</span>
+                        </div>
+                        <button type="button" class="btn-sec btn-excel" id="btn-descargar-plantilla">
+                            Descargar Plantilla Excel
+                        </button>
+                    </div>
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="archivo-excel">Seleccionar archivo Excel</label>
+                            <input type="file" id="archivo-excel" accept=".xlsx,.xls,.csv">
+                        </div>
+                        <div class="campo">
+                            <label for="rubro-defecto-excel">Rubro si el Excel no lo indica</label>
+                            <select id="rubro-defecto-excel">
+                                <option value="Construcción Tradicional">Construcción Tradicional</option>
+                                <option value="Construcción en Seco">Construcción en Seco</option>
+                                <option value="Pinturería">Pinturería</option>
+                                <option value="Ferretería">Ferretería</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
-                <div class="metrica-card">
-                    <span>Rubros activos</span>
-                    <strong id="contador-rubros">0</strong>
-                </div>
+
+                <h3 class="panel-titulo">Alta / Edición Manual de Producto</h3>
+                <form id="form-producto">
+                    <input type="hidden" id="edit-index" value="-1">
+                    <div class="form-grid">
+                        <div class="campo">
+                            <label for="prod-codigo">Código</label>
+                            <input type="text" id="prod-codigo" required placeholder="Ej: 52 o SEC-PLACA-125">
+                        </div>
+                        <div class="campo">
+                            <label for="prod-nombre">Descripción / Nombre</label>
+                            <input type="text" id="prod-nombre" required placeholder="Ej: GERDAU MALLA 4.2 3X2 15X25">
+                        </div>
+                        <div class="campo">
+                            <label for="prod-rubro">Rubro</label>
+                            <select id="prod-rubro">
+                                <option value="Construcción Tradicional">Construcción Tradicional</option>
+                                <option value="Construcción en Seco">Construcción en Seco</option>
+                                <option value="Pinturería">Pinturería</option>
+                                <option value="Ferretería">Ferretería</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="prod-precio">Precio ($ ARS)</label>
+                            <input type="number" id="prod-precio" min="0" step="1" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="barra-acciones">
+                        <button type="submit" class="btn-primario" id="btn-guardar-prod">
+                            Guardar Producto
+                        </button>
+                        <button type="button" class="btn-sec" id="btn-limpiar-form">
+                            Limpiar
+                        </button>
+                        <button type="button" class="btn-sec btn-excel" id="btn-exportar-excel">
+                            Exportar a Excel
+                        </button>
+                        <button type="button" class="btn-sec btn-peligro" id="btn-reset-base">
+                            Restaurar Base
+                        </button>
+                    </div>
+                    <div class="aviso-guardado" id="aviso-guardado">Catálogo actualizado correctamente.</div>
+                </form>
             </div>
 
-            <section class="bloque-admin">
-                <h3><i class="fas fa-plus-circle"></i> Cargar Nuevo Material</h3>
-                <div class="form-alta">
-                    <div>
-                        <label for="cod-nuevo">Código</label>
-                        <input type="text" id="cod-nuevo" class="campo-admin" placeholder="Ej: CEM01">
+            <div class="panel-box">
+                <h3 class="panel-titulo">Listado y Control de Precios</h3>
+                <div class="form-grid" style="margin-bottom: 14px;">
+                    <div class="campo">
+                        <label for="filtro-buscar">Buscar por código o nombre</label>
+                        <input type="search" id="filtro-buscar" placeholder="Ej: fantini, malla, placa, 52...">
                     </div>
-                    <div>
-                        <label for="nom-nuevo">Material / Descripción</label>
-                        <input type="text" id="nom-nuevo" class="campo-admin" placeholder="Ej: Cemento Portland x 50 kg">
+                    <div class="campo">
+                        <label for="filtro-rubro">Filtrar por rubro</label>
+                        <select id="filtro-rubro">
+                            <option value="TODOS">Todos los rubros</option>
+                            <option value="Construcción Tradicional">Construcción Tradicional</option>
+                            <option value="Construcción en Seco">Construcción en Seco</option>
+                            <option value="Pinturería">Pinturería</option>
+                            <option value="Ferretería">Ferretería</option>
+                        </select>
                     </div>
-                    <div>
-                        <label for="rub-nuevo">Rubro</label>
-                        <select id="rub-nuevo" class="select-admin"></select>
-                    </div>
-                    <div>
-                        <label for="pre-nuevo">Precio ($)</label>
-                        <input type="number" id="pre-nuevo" class="campo-admin" placeholder="Ej: 9800">
-                    </div>
-                    <button type="button" id="btn-guardar-nuevo" class="btn-acento">+ Guardar</button>
-                </div>
-            </section>
-
-            <section class="bloque-admin">
-                <div class="barra-listado" style="margin-bottom: 14px;">
-                    <h3 style="margin: 0;"><i class="fas fa-tags"></i> Listado de Materiales y Precios</h3>
-                    <input type="text" id="filtro-admin" class="campo-admin" style="width: 220px;" placeholder="Filtrar código o nombre...">
                 </div>
 
                 <div class="tabla-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th>Cód.</th>
-                                <th>Material</th>
+                                <th>Código</th>
+                                <th>Producto</th>
                                 <th>Rubro</th>
-                                <th>Precio ($)</th>
+                                <th>Precio</th>
                                 <th>Acciones</th>
                             </tr>
                         </thead>
-                        <tbody id="tabla-admin-body"></tbody>
+                        <tbody id="cuerpo-admin-productos"></tbody>
                     </table>
                 </div>
-            </section>
+            </div>
         </div>
     </main>
 
-    <footer id="contacto" class="footer">
-        <div class="contenedor footer-contenido">
-            <div>
-                <h3>Corralon de Materiales Toledo Hnos S.R.L</h3>
-                <p>Materiales de construcción y ferretería.</p>
-            </div>
-            <div>
-                <p><i class="fas fa-map-marker-alt"></i> Av. Ortiz de Ocampo - Paraje La Cañada</p>
-                <p><i class="fas fa-id-card"></i> CUIT: 30-71686866-0</p>
-                <p><i class="fab fa-whatsapp"></i> WhatsApp: 3804-205215</p>
-                <p><i class="fas fa-clock"></i> Lunes a Viernes de 08:00 a 17:30 hs</p>
-            </div>
-        </div>
-        <div class="contenedor footer-pie">
-            <p>
-                &copy; 2026 Corralon de Materiales Toledo Hnos S.R.L - Todos los derechos reservados.
-                <a href="admin.html" class="btn-admin-discreto" title="Acceso Superusuario">
-                    <i class="fas fa-lock"></i> Admin
-                </a>
-            </p>
-        </div>
-    </footer>
-
-    <div id="toast-ok" class="aviso-guardado">¡Guardado!</div>
-
+    <script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
     <script src="../js/datos.js"></script>
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            const CLAVE_PRUEBA = "toledo2026";
-            const CLAVE_STORAGE = "corralon_precios_v1";
+            const CLAVE_PRECIOS = "corralon_precios_v1";
 
-            const selRubro = document.getElementById("rub-nuevo");
-            RUBROS_CORRALON.forEach(r => {
-                const op = document.createElement("option");
-                op.value = r.id;
-                op.textContent = r.titulo;
-                selRubro.appendChild(op);
-            });
+            const btnToggle = document.getElementById("btn-menu-toggle");
+            const menu = document.getElementById("menu-desplegable");
+            if (btnToggle && menu) {
+                btnToggle.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const abierto = menu.classList.toggle("abierto");
+                    btnToggle.setAttribute("aria-expanded", abierto ? "true" : "false");
+                });
+                document.addEventListener("click", (e) => {
+                    if (!menu.contains(e.target) && !btnToggle.contains(e.target)) {
+                        menu.classList.remove("abierto");
+                        btnToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            }
 
-            document.getElementById("contador-rubros").textContent = RUBROS_CORRALON.length;
+            const base = (typeof PRODUCTOS_BASE !== "undefined" && Array.isArray(PRODUCTOS_BASE))
+                ? PRODUCTOS_BASE.map((p) => ({ ...p }))
+                : [];
 
-            function leerProductos() {
-                const raw = localStorage.getItem(CLAVE_STORAGE);
-                if (!raw) {
-                    localStorage.setItem(CLAVE_STORAGE, JSON.stringify([]));
-                    return [];
+            function normalizarRubro(r, fallback = "Construcción Tradicional") {
+                const t = String(r || "").toLowerCase().trim();
+                if (!t) return fallback;
+                if (t.includes("seco") || t.includes("durlock") || t.includes("yeso") || t.includes("superboard")) {
+                    return "Construcción en Seco";
                 }
-                return JSON.parse(raw);
-            }
-
-            function escribirProductos(arr) {
-                localStorage.setItem(CLAVE_STORAGE, JSON.stringify(arr));
-            }
-
-            function avisar(msg) {
-                const el = document.getElementById("toast-ok");
-                el.textContent = msg;
-                el.style.display = "block";
-                setTimeout(() => { el.style.display = "none"; }, 2000);
-            }
-
-            function actualizarMetricas() {
-                document.getElementById("contador-materiales").textContent = leerProductos().length;
-            }
-
-            function mostrarPanel() {
-                document.getElementById("pantalla-login").style.display = "none";
-                document.getElementById("panel-precios").style.display = "block";
-                actualizarMetricas();
-                dibujarAdmin();
-            }
-
-            const inputClave = document.getElementById("clave-admin");
-            function intentarEntrar() {
-                if (inputClave.value === CLAVE_PRUEBA) {
-                    sessionStorage.setItem("toledo_admin_ok", "1");
-                    mostrarPanel();
-                } else {
-                    alert("Clave incorrecta.");
+                if (t.includes("pint") || t.includes("latex") || t.includes("látex") || t.includes("sintet") || t.includes("membrana")) {
+                    return "Pinturería";
                 }
+                if (t.includes("ferret") || t.includes("tornillo") || t.includes("herramient")) {
+                    return "Ferretería";
+                }
+                if (t.includes("trad") || t.includes("ladrillo") || t.includes("cemento") || t.includes("cal") || t.includes("malla") || t.includes("block")) {
+                    return "Construcción Tradicional";
+                }
+                return r;
             }
 
-            if (sessionStorage.getItem("toledo_admin_ok") === "1") {
-                mostrarPanel();
+            function parsearPrecio(val) {
+                if (typeof val === "number") return Math.max(0, Math.round(val));
+                const limpio = String(val || "0")
+                    .replace(/[^0-9,.-]/g, "")
+                    .replace(/\.(?=\d{3}(\D|$))/g, "")
+                    .replace(",", ".");
+                const num = Number(limpio);
+                return Number.isFinite(num) && num > 0 ? Math.round(num) : 0;
             }
 
-            document.getElementById("btn-entrar").addEventListener("click", intentarEntrar);
-            inputClave.addEventListener("keyup", e => { if (e.key === "Enter") intentarEntrar(); });
+            function leerCatalogo() {
+                try {
+                    const raw = JSON.parse(localStorage.getItem(CLAVE_PRECIOS) || "null");
+                    if (Array.isArray(raw)) {
+                        return raw.map((p) => ({ ...p, rubro: normalizarRubro(p.rubro) }));
+                    }
+                } catch (e) {}
+                return base.map((p) => ({ ...p, rubro: normalizarRubro(p.rubro) }));
+            }
 
-            document.getElementById("btn-salir").addEventListener("click", () => {
-                sessionStorage.removeItem("toledo_admin_ok");
-                location.reload();
-            });
+            let lista = leerCatalogo();
+            localStorage.setItem(CLAVE_PRECIOS, JSON.stringify(lista));
 
-            document.getElementById("btn-guardar-nuevo").addEventListener("click", () => {
-                const codigo = document.getElementById("cod-nuevo").value.trim().toUpperCase();
-                const nombre = document.getElementById("nom-nuevo").value.trim();
-                const rubro = selRubro.value;
-                const precio = Number(document.getElementById("pre-nuevo").value);
+            const form = document.getElementById("form-producto");
+            const editIndex = document.getElementById("edit-index");
+            const inpCod = document.getElementById("prod-codigo");
+            const inpNom = document.getElementById("prod-nombre");
+            const selRub = document.getElementById("prod-rubro");
+            const inpPre = document.getElementById("prod-precio");
+            const filtroBuscar = document.getElementById("filtro-buscar");
+            const filtroRubro = document.getElementById("filtro-rubro");
+            const tbody = document.getElementById("cuerpo-admin-productos");
+            const aviso = document.getElementById("aviso-guardado");
+            const inpExcel = document.getElementById("archivo-excel");
+            const selRubroDefecto = document.getElementById("rubro-defecto-excel");
 
-                if (!codigo || !nombre || !precio || precio <= 0) {
-                    alert("Completá código, material y un precio mayor a 0.");
+            function mostrarAviso(texto) {
+                aviso.textContent = texto;
+                aviso.classList.add("visible");
+                setTimeout(() => aviso.classList.remove("visible"), 3400);
+            }
+
+            function actualizarKPIs() {
+                document.getElementById("kpi-total").textContent = String(lista.length);
+                document.getElementById("kpi-trad").textContent = String(lista.filter((p) => normalizarRubro(p.rubro) === "Construcción Tradicional").length);
+                document.getElementById("kpi-seco").textContent = String(lista.filter((p) => normalizarRubro(p.rubro) === "Construcción en Seco").length);
+                document.getElementById("kpi-pint").textContent = String(lista.filter((p) => normalizarRubro(p.rubro) === "Pinturería").length);
+            }
+
+            function guardarCatalogo() {
+                localStorage.setItem(CLAVE_PRECIOS, JSON.stringify(lista));
+                actualizarKPIs();
+            }
+
+            function formatoARS(n) {
+                return new Intl.NumberFormat("es-AR", {
+                    style: "currency",
+                    currency: "ARS",
+                    maximumFractionDigits: 0
+                }).format(Number(n || 0));
+            }
+
+            function limpiarFormulario() {
+                editIndex.value = "-1";
+                form.reset();
+                document.getElementById("btn-guardar-prod").textContent = "Guardar Producto";
+            }
+
+            function renderTabla() {
+                const q = (filtroBuscar.value || "").trim().toLowerCase();
+                const r = filtroRubro.value;
+
+                const filtrados = lista
+                    .map((item, idx) => ({ item, idx }))
+                    .filter(({ item }) => {
+                        const rubNorm = normalizarRubro(item.rubro);
+                        const matchRubro = r === "TODOS" || rubNorm === r;
+                        const texto = `${item.codigo || ""} ${item.nombre || ""} ${rubNorm}`.toLowerCase();
+                        const matchTexto = !q || texto.includes(q);
+                        return matchRubro && matchTexto;
+                    });
+
+                if (!filtrados.length) {
+                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:22px;">No hay productos que coincidan con el filtro.</td></tr>`;
                     return;
                 }
 
-                const lista = leerProductos();
-                if (lista.some(p => p.codigo === codigo)) {
-                    alert("Ya existe un material con ese código.");
-                    return;
-                }
-
-                lista.unshift({ codigo, nombre, rubro, precio });
-                escribirProductos(lista);
-
-                document.getElementById("cod-nuevo").value = "";
-                document.getElementById("nom-nuevo").value = "";
-                document.getElementById("pre-nuevo").value = "";
-
-                actualizarMetricas();
-                dibujarAdmin();
-                avisar("Material guardado");
-            });
-
-            document.getElementById("filtro-admin").addEventListener("input", dibujarAdmin);
-
-            function dibujarAdmin() {
-                const filtro = document.getElementById("filtro-admin").value.toLowerCase().trim();
-                const lista = leerProductos();
-                const tbody = document.getElementById("tabla-admin-body");
-
-                const filas = lista
-                    .map((p, idx) => ({ ...p, idx }))
-                    .filter(item =>
-                        item.codigo.toLowerCase().includes(filtro) ||
-                        item.nombre.toLowerCase().includes(filtro) ||
-                        item.rubro.toLowerCase().includes(filtro)
-                    );
-
-                if (!filas.length) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:20px; color:var(--texto-suave);">Todavía no hay materiales cargados. Usá el formulario de arriba para cargarlos desde Superusuario.</td></tr>`;
-                    return;
-                }
-
-                tbody.innerHTML = filas.map(p => `
+                tbody.innerHTML = filtrados.map(({ item, idx }) => `
                     <tr>
-                        <td><strong>${p.codigo}</strong></td>
-                        <td>${p.nombre}</td>
-                        <td><span class="rubro-tag">${p.rubro}</span></td>
+                        <td><strong>${item.codigo}</strong></td>
+                        <td>${item.nombre}</td>
+                        <td><span class="pill-rubro">${normalizarRubro(item.rubro)}</span></td>
+                        <td><strong>${formatoARS(item.precio)}</strong></td>
                         <td>
-                            <input type="number" class="input-precio" id="pre-fila-${p.idx}" value="${p.precio}">
-                        </td>
-                        <td style="display:flex; gap:6px;">
-                            <button type="button" class="btn-ok" onclick="guardarFila(${p.idx})">Guardar</button>
-                            <button type="button" class="btn-del" onclick="borrarFila(${p.idx})" title="Eliminar"><i class="fas fa-trash"></i></button>
+                            <button type="button" class="mini-btn" data-accion="editar" data-idx="${idx}">Editar</button>
+                            <button type="button" class="mini-btn borrar" data-accion="borrar" data-idx="${idx}">Borrar</button>
                         </td>
                     </tr>
                 `).join("");
             }
 
-            window.guardarFila = function (idx) {
-                const lista = leerProductos();
-                const nuevoPrecio = Number(document.getElementById(`pre-fila-${idx}`).value);
-                if (!nuevoPrecio || nuevoPrecio <= 0) {
-                    alert("Ingresá un precio válido.");
+            function integrarProductosImportados(nuevosItems) {
+                let agregados = 0;
+                let actualizados = 0;
+
+                nuevosItems.forEach((it) => {
+                    const codigo = String(it.codigo || "").trim();
+                    const nombre = String(it.nombre || "").trim();
+                    if (!nombre && !codigo) return;
+
+                    const codFinal = codigo || `PROD-${Date.now()}-${agregados + 1}`;
+                    const idxExistente = lista.findIndex((p) => String(p.codigo).trim().toLowerCase() === codFinal.toLowerCase());
+
+                    const registro = {
+                        codigo: codFinal,
+                        nombre: nombre || codFinal,
+                        rubro: normalizarRubro(it.rubro, selRubroDefecto.value),
+                        precio: parsearPrecio(it.precio)
+                    };
+
+                    if (idxExistente >= 0) {
+                        lista[idxExistente] = registro;
+                        actualizados += 1;
+                    } else {
+                        lista.unshift(registro);
+                        agregados += 1;
+                    }
+                });
+
+                guardarCatalogo();
+                renderTabla();
+                mostrarAviso(`Excel procesado: ${agregados} nuevos y ${actualizados} actualizados.`);
+            }
+
+            inpExcel.addEventListener("change", (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                if (typeof XLSX === "undefined") {
+                    mostrarAviso("No se pudo cargar la librería de Excel (revisá la conexión).");
                     return;
                 }
-                lista[idx].precio = nuevoPrecio;
-                escribirProductos(lista);
-                avisar("Precio actualizado");
-            };
 
-            window.borrarFila = function (idx) {
-                const lista = leerProductos();
-                if (!confirm(`¿Eliminar "${lista[idx].nombre}"?`)) return;
-                lista.splice(idx, 1);
-                escribirProductos(lista);
-                actualizarMetricas();
-                dibujarAdmin();
-                avisar("Material eliminado");
-            };
+                const reader = new FileReader();
+                reader.onload = (evt) => {
+                    try {
+                        const data = new Uint8Array(evt.target.result);
+                        const wb = XLSX.read(data, { type: "array" });
+                        const primeraHoja = wb.SheetNames[0];
+                        const filas = XLSX.utils.sheet_to_json(wb.Sheets[primeraHoja], { defval: "" });
+
+                        const mapeados = filas.map((row) => {
+                            const claves = Object.keys(row);
+                            const buscarCol = (pistas) => {
+                                const k = claves.find((c) => pistas.some((p) => c.toLowerCase().includes(p)));
+                                return k ? row[k] : "";
+                            };
+                            return {
+                                codigo: buscarCol(["cod", "id", "sku"]),
+                                nombre: buscarCol(["nombre", "desc", "prod", "detalle", "articulo", "artículo"]),
+                                rubro: buscarCol(["rubro", "categ", "linea", "línea", "sector"]),
+                                precio: buscarCol(["precio", "valor", "importe", "costo", "ars", "$"])
+                            };
+                        });
+
+                        integrarProductosImportados(mapeados);
+                    } catch (err) {
+                        mostrarAviso("Error al leer el archivo Excel. Verificá el formato.");
+                    } finally {
+                        inpExcel.value = "";
+                    }
+                };
+                reader.readAsArrayBuffer(file);
+            });
+
+            document.getElementById("btn-descargar-plantilla").addEventListener("click", () => {
+                if (typeof XLSX === "undefined") return;
+                const ejemplo = [
+                    { codigo: "52", nombre: "GERDAU MALLA 4.2 3X2 15X25", rubro: "Construcción Tradicional", precio: 32000 },
+                    { codigo: "53", nombre: "GERDAU MALLA 5.5 3X2 15X25", rubro: "Construcción Tradicional", precio: 45000 },
+                    { codigo: "SEC-PLACA-125", nombre: "Placa de Yeso 12,5 mm", rubro: "Construcción en Seco", precio: 19500 },
+                    { codigo: "PIN-LATEX-20", nombre: "Látex Interior / Exterior 20L", rubro: "Pinturería", precio: 68000 }
+                ];
+                const ws = XLSX.utils.json_to_sheet(ejemplo);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Productos");
+                XLSX.writeFile(wb, "plantilla-productos-corralon-toledo.xlsx");
+            });
+
+            document.getElementById("btn-exportar-excel").addEventListener("click", () => {
+                if (typeof XLSX === "undefined") return;
+                const ws = XLSX.utils.json_to_sheet(lista);
+                const wb = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(wb, ws, "Catalogo");
+                XLSX.writeFile(wb, "catalogo-corralon-toledo.xlsx");
+            });
+
+            form.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const nuevo = {
+                    codigo: inpCod.value.trim(),
+                    nombre: inpNom.value.trim(),
+                    rubro: selRub.value,
+                    precio: Math.max(0, Number(inpPre.value) || 0)
+                };
+                const idx = Number(editIndex.value);
+                if (idx >= 0 && lista[idx]) {
+                    lista[idx] = nuevo;
+                } else {
+                    const existenteIdx = lista.findIndex((p) => String(p.codigo).toLowerCase() === nuevo.codigo.toLowerCase());
+                    if (existenteIdx >= 0) lista[existenteIdx] = nuevo;
+                    else lista.unshift(nuevo);
+                }
+                guardarCatalogo();
+                renderTabla();
+                limpiarFormulario();
+                mostrarAviso("Catálogo actualizado correctamente.");
+            });
+
+            tbody.addEventListener("click", (e) => {
+                const btn = e.target.closest("button[data-accion]");
+                if (!btn) return;
+                const idx = Number(btn.dataset.idx);
+                const item = lista[idx];
+                if (!item) return;
+
+                if (btn.dataset.accion === "editar") {
+                    editIndex.value = String(idx);
+                    inpCod.value = item.codigo;
+                    inpNom.value = item.nombre;
+                    selRub.value = normalizarRubro(item.rubro);
+                    inpPre.value = Number(item.precio) || 0;
+                    document.getElementById("btn-guardar-prod").textContent = "Actualizar Producto";
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (btn.dataset.accion === "borrar") {
+                    lista.splice(idx, 1);
+                    guardarCatalogo();
+                    renderTabla();
+                    mostrarAviso("Producto eliminado.");
+                }
+            });
+
+            document.getElementById("btn-limpiar-form").addEventListener("click", limpiarFormulario);
+            filtroBuscar.addEventListener("input", renderTabla);
+            filtroRubro.addEventListener("change", renderTabla);
+
+            document.getElementById("btn-reset-base").addEventListener("click", () => {
+                lista = base.map((p) => ({ ...p, rubro: normalizarRubro(p.rubro) }));
+                guardarCatalogo();
+                renderTabla();
+                limpiarFormulario();
+                mostrarAviso("Se restauraron los productos base.");
+            });
+
+            actualizarKPIs();
+            renderTabla();
         });
     </script>
 </body>

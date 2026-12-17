@@ -427,11 +427,10 @@
             function configurarCampoExtra() {
                 const tipo = selectTipo.value;
                 if (tipo === "durlock_seco") {
-                    labelExtra.textContent = "Sistema y perfiles (sin áridos)";
+                    labelExtra.textContent = "Opciones de cálculo";
                     selectExtra.innerHTML = `
-                        <option value="tabique_35" selected>Tabique · Solera/Montante 35 mm</option>
-                        <option value="tabique_70">Tabique · Solera/Montante 70 mm</option>
-                        <option value="cielorraso_35">Cielorraso · Perfil 35 mm</option>
+                        <option value="seco_estandar" selected>Estándar (margen 10%)</option>
+                        <option value="seco_reforzado">Reforzado (margen 15%)</option>
                     `;
                 } else if (tipo === "pintureria") {
                     labelExtra.textContent = "Manos de aplicación";
@@ -628,33 +627,29 @@
                         });
                     }
                 } else if (tipo === "durlock_seco") {
-                    const medidaPerfil = extraVal.includes("70") ? "70" : "35";
-                    const esCielorraso = extraVal.startsWith("cielorraso");
-                    const cantSoleras = esCielorraso
-                        ? Math.max(1, Math.ceil(largo / 3))
-                        : Math.max(1, Math.ceil((largo * 2) / 3));
+                    const factorMargen = extraVal === "seco_reforzado" ? 1.15 : 1.1;
 
                     nuevasFilas.push({
                         concepto: "Placas yeso / Durlock",
                         candidatos: buscarCandidatos(["placa", "durlock", "yeso", "rh"], "Placa de yeso / Durlock (1.20x2.40m)", 14900),
                         seleccionIdx: 0,
-                        cantidad: Math.max(1, Math.ceil((sup / 2.88) * 1.1))
+                        cantidad: Math.max(1, Math.ceil((sup / 2.88) * factorMargen))
                     });
                     nuevasFilas.push({
-                        concepto: `Soleras (${medidaPerfil} mm)`,
-                        candidatos: buscarCandidatos(["solera", medidaPerfil, "35", "70"], `Solera metálica ${medidaPerfil} mm`, 6500),
+                        concepto: "Soleras",
+                        candidatos: buscarCandidatos(["solera", "35", "70"], "Solera metálica", 6500),
                         seleccionIdx: 0,
-                        cantidad: cantSoleras
+                        cantidad: Math.max(1, Math.ceil(((largo * 2) / 3) * factorMargen))
                     });
                     nuevasFilas.push({
-                        concepto: `Montantes (${medidaPerfil} mm)`,
-                        candidatos: buscarCandidatos(["montante", medidaPerfil, "34", "69"], `Montante metálico ${medidaPerfil} mm`, 7200),
+                        concepto: "Montantes",
+                        candidatos: buscarCandidatos(["montante", "34", "69"], "Montante metálico", 7200),
                         seleccionIdx: 0,
-                        cantidad: Math.max(2, Math.ceil(largo / 0.4) + 1)
+                        cantidad: Math.max(2, Math.ceil((largo / 0.4) + 1))
                     });
                     nuevasFilas.push({
                         concepto: "Masilla / Cinta / Tornillos",
-                        candidatos: buscarCandidatos(["masilla", "cinta", "tornillo", "durlock"], "Masilla / Insumos para construcción en seco", 9800),
+                        candidatos: buscarCandidatos(["masilla", "cinta", "tornillo", "durlock"], "Masilla / Insumos construcción en seco", 9800),
                         seleccionIdx: 0,
                         cantidad: Math.max(1, Math.ceil(sup / 15))
                     });

@@ -63,7 +63,7 @@
             <div class="encabezado-seccion">
                 <span class="etiqueta">Revisión de Pedido</span>
                 <h2>Tu Presupuesto</h2>
-                <p>Revisá los materiales cargados desde Supabase, dejá tu número de celular para contactarte y enviá por WhatsApp o descargá el PDF.</p>
+                <p>Revisá los materiales cargados, dejá tu número de celular para contactarte y enviá por WhatsApp o descargá el PDF.</p>
             </div>
 
             <div class="confirmacion-envio" id="confirmacion-envio" role="status" aria-live="polite"></div>
@@ -163,7 +163,7 @@
 
             function renderTabla() {
                 if (!items.length) {
-                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">No hay materiales cargados en Supabase. Volvé a <a href="listadeprecios.html">Lista de precios</a> para armar tu presupuesto.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">No hay materiales cargados. Volvé a <a href="listadeprecios.html">Lista de precios</a> para armar tu presupuesto.</td></tr>`;
                     totalEl.textContent = formatoARS(0);
                     return;
                 }
@@ -217,7 +217,7 @@
             }
 
             async function cargarPresupuestoDesdeSupabase() {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">Cargando presupuesto desde Supabase...</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:24px;">Cargando presupuesto...</td></tr>`;
                 if (!window.sb) {
                     renderTabla();
                     return;
@@ -357,7 +357,7 @@
                         return registro;
                     }
 
-                    errorCelular.textContent = `No se pudo actualizar el cliente en Supabase: ${error?.message || "sin permiso de UPDATE"}`;
+                    errorCelular.textContent = `No se pudo actualizar el cliente: ${error?.message || "sin permiso de UPDATE"}`;
                     registro._supabaseOk = false;
                     return registro;
                 }
@@ -365,7 +365,7 @@
                 const resSb = await crearPresupuestoEnSupabase(registro);
                 registro._supabaseOk = resSb.ok;
                 if (!resSb.ok) {
-                    errorCelular.textContent = `No se pudo guardar en Supabase: ${resSb.motivo || "error desconocido"}`;
+                    errorCelular.textContent = `No se pudo guardar: ${resSb.motivo || "error desconocido"}`;
                 }
                 return registro;
             }

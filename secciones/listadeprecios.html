@@ -116,6 +116,7 @@
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            flex-wrap: wrap;
             border-top: 1px solid var(--borde);
             padding-top: 12px;
         }
@@ -124,6 +125,33 @@
             font-size: 1.15rem;
             font-weight: 900;
             color: var(--texto);
+        }
+
+        .acciones-material {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-ver-imagen {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: none;
+            border: none;
+            padding: 0;
+            color: #2563eb;
+            font-size: 0.76rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .btn-ver-imagen:hover {
+            color: #1d4ed8;
+            text-decoration: underline;
         }
 
         .btn-agregar-prod {
@@ -211,6 +239,85 @@
         .btn-presupuestar:hover {
             background-color: var(--acento-hover);
         }
+
+        .btn-presupuestar[disabled] {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .modal-imagen-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 4000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: rgba(15, 23, 42, 0.72);
+        }
+
+        .modal-imagen-backdrop.abierto {
+            display: flex;
+        }
+
+        .modal-imagen-caja {
+            width: 100%;
+            max-width: 540px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            padding: 16px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-imagen-cabecera {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .modal-imagen-cabecera h3 {
+            margin: 0;
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: #0f172a;
+        }
+
+        .btn-cerrar-modal {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background-color: var(--superficie-2);
+            color: var(--texto);
+            border: 1px solid var(--borde);
+            font-weight: 800;
+            font-size: 0.8rem;
+            padding: 6px 10px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .modal-imagen-cuerpo img {
+            display: block;
+            width: 100%;
+            max-height: 65vh;
+            object-fit: contain;
+            border-radius: 8px;
+            background-color: #f1f5f9;
+        }
+
+        .modal-imagen-fallback {
+            display: none;
+            margin: 10px 0 0;
+            font-size: 0.86rem;
+            color: #475569;
+        }
+
+        .modal-imagen-fallback a {
+            color: #2563eb;
+            font-weight: 700;
+        }
     </style>
 </head>
 <body>
@@ -251,7 +358,7 @@
             <div class="encabezado-seccion">
                 <span class="etiqueta">Catálogo y Precios</span>
                 <h2>Lista de precios</h2>
-                <p>Escribí al menos 2 letras para buscar materiales y tocá <strong>Agregar</strong>. Luego pasá a <strong>Presupuestar</strong> para revisar el detalle completo.</p>
+                <p>Escribí al menos 2 letras para buscar materiales en Supabase y tocá <strong>Agregar</strong>. Luego pasá a <strong>Presupuestar</strong> para revisar el detalle completo.</p>
             </div>
 
             <div class="barra-busqueda">
@@ -284,12 +391,29 @@
         </div>
     </main>
 
-    <script src="../js/datos.js"></script>
+    <div class="modal-imagen-backdrop" id="modal-imagen" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal-imagen-caja">
+            <div class="modal-imagen-cabecera">
+                <h3 id="modal-imagen-titulo">Imagen del producto</h3>
+                <button type="button" class="btn-cerrar-modal" id="btn-cerrar-modal-imagen">
+                    <i class="fas fa-xmark"></i> Cerrar
+                </button>
+            </div>
+            <div class="modal-imagen-cuerpo">
+                <img id="modal-imagen-img" src="" alt="Vista previa del producto">
+                <p class="modal-imagen-fallback" id="modal-imagen-fallback">
+                    No se pudo mostrar la imagen dentro del cuadro.
+                    <a id="modal-imagen-externo" href="#" target="_blank" rel="noopener noreferrer">Abrir enlace</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
+        document.addEventListener("DOMContentLoaded", async () => {
             const MIN_LETRAS = 2;
-            const CLAVE_STORAGE = "corralon_precios_v1";
-            const CLAVE_PRESUPUESTO = "corralon_presupuesto_activo_v1";
 
             const btnToggle = document.getElementById("btn-menu-toggle");
             const menu = document.getElementById("menu-desplegable");
@@ -309,50 +433,25 @@
                 });
             }
 
-            const rubrosBase = (typeof RUBROS_CORRALON !== "undefined" && Array.isArray(RUBROS_CORRALON))
-                ? RUBROS_CORRALON
-                : [];
-            const productosBase = (typeof PRODUCTOS_BASE !== "undefined" && Array.isArray(PRODUCTOS_BASE))
-                ? PRODUCTOS_BASE
-                : [];
-
-            let materiales = [];
-            const rawGuardados = localStorage.getItem(CLAVE_STORAGE);
-            if (rawGuardados !== null) {
-                try {
-                    const parsed = JSON.parse(rawGuardados);
-                    materiales = Array.isArray(parsed) && parsed.length ? parsed : [...productosBase];
-                } catch (e) {
-                    materiales = [...productosBase];
-                }
-            } else {
-                materiales = [...productosBase];
-            }
-
-            let itemsPresupuesto = [];
-            try {
-                const rawPres = JSON.parse(localStorage.getItem(CLAVE_PRESUPUESTO) || "[]");
-                if (Array.isArray(rawPres)) itemsPresupuesto = rawPres;
-            } catch (e) {
-                itemsPresupuesto = [];
-            }
-
-            const contenedorFiltros = document.getElementById("filtros-rubro");
-            rubrosBase.forEach((r) => {
-                const btn = document.createElement("button");
-                btn.type = "button";
-                btn.className = "filtro-btn";
-                btn.dataset.rubro = r.id;
-                btn.textContent = r.titulo;
-                contenedorFiltros.appendChild(btn);
-            });
-
             const inputBuscar = document.getElementById("buscador-materiales");
+            const contenedorFiltros = document.getElementById("filtros-rubro");
             const contenedorLista = document.getElementById("lista-materiales");
             const textoResumen = document.getElementById("texto-resumen-agregados");
             const textoDetalle = document.getElementById("texto-detalle-agregados");
             const contadorPresupuestar = document.getElementById("contador-presupuestar");
+            const btnPresupuestar = document.getElementById("btn-presupuestar");
+
+            const modalImagen = document.getElementById("modal-imagen");
+            const modalImagenImg = document.getElementById("modal-imagen-img");
+            const modalImagenTitulo = document.getElementById("modal-imagen-titulo");
+            const modalImagenFallback = document.getElementById("modal-imagen-fallback");
+            const modalImagenExterno = document.getElementById("modal-imagen-externo");
+            const btnCerrarModalImagen = document.getElementById("btn-cerrar-modal-imagen");
+
+            let materiales = [];
+            let itemsPresupuesto = [];
             let rubroSeleccionado = "TODOS";
+            let errorCatalogo = "";
 
             function normalizar(str) {
                 return String(str || "")
@@ -362,12 +461,78 @@
                     .trim();
             }
 
+            function escaparHtml(str) {
+                return String(str || "")
+                    .replace(/&/g, "&amp;")
+                    .replace(/</g, "&lt;")
+                    .replace(/>/g, "&gt;")
+                    .replace(/"/g, "&quot;")
+                    .replace(/'/g, "&#39;");
+            }
+
+            function aUrlVistaImagen(rawUrl) {
+                const url = String(rawUrl || "").trim();
+                const matchDrive = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+                if (matchDrive && matchDrive[1]) {
+                    return `https://drive.google.com/uc?export=view&id=${matchDrive[1]}`;
+                }
+                return url;
+            }
+
+            function abrirModalImagen(rawUrl, nombre) {
+                const limpios = String(rawUrl || "").trim();
+                if (!limpios) return;
+                modalImagenTitulo.textContent = nombre || "Imagen del producto";
+                modalImagenFallback.style.display = "none";
+                modalImagenExterno.href = limpios;
+                modalImagenImg.onerror = () => {
+                    modalImagenFallback.style.display = "block";
+                };
+                modalImagenImg.src = aUrlVistaImagen(limpios);
+                modalImagen.classList.add("abierto");
+                modalImagen.setAttribute("aria-hidden", "false");
+            }
+
+            function cerrarModalImagen() {
+                modalImagen.classList.remove("abierto");
+                modalImagen.setAttribute("aria-hidden", "true");
+                modalImagenImg.removeAttribute("src");
+            }
+
+            btnCerrarModalImagen.addEventListener("click", cerrarModalImagen);
+            modalImagen.addEventListener("click", (e) => {
+                if (e.target === modalImagen) cerrarModalImagen();
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && modalImagen.classList.contains("abierto")) {
+                    cerrarModalImagen();
+                }
+            });
+
             function formatearPrecio(valor) {
                 return new Intl.NumberFormat("es-AR", {
                     style: "currency",
                     currency: "ARS",
                     maximumFractionDigits: 0
                 }).format(Number(valor || 0));
+            }
+
+            function construirFiltrosRubro(lista) {
+                const rubrosUnicos = [...new Set(
+                    lista
+                        .map((m) => String(m.rubro || "").trim())
+                        .filter(Boolean)
+                )].sort((a, b) => a.localeCompare(b, "es"));
+
+                contenedorFiltros.innerHTML = `<button type="button" class="filtro-btn activo" data-rubro="TODOS">Todos</button>`;
+                rubrosUnicos.forEach((rubro) => {
+                    const btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "filtro-btn";
+                    btn.dataset.rubro = rubro;
+                    btn.textContent = rubro;
+                    contenedorFiltros.appendChild(btn);
+                });
             }
 
             function actualizarResumen() {
@@ -383,7 +548,7 @@
                         0
                     );
                     textoResumen.textContent = `${itemsPresupuesto.length} ${itemsPresupuesto.length === 1 ? "material" : "materiales"} (${totalUnidades} ${totalUnidades === 1 ? "unidad" : "unidades"})`;
-                    textoDetalle.textContent = `Total estimado: ${formatearPrecio(totalMonto)} — Tocá "Presupuestar" para revisar todo en detalle`;
+                    textoDetalle.textContent = `Total estimado: ${formatearPrecio(totalMonto)} — Tocá "Presupuestar" para guardar en Supabase y revisar`;
                 }
             }
 
@@ -401,22 +566,31 @@
                         rubro: prod.rubro || "General",
                         precio: Number(prod.precio) || 0,
                         cantidad: 1,
-                        origen: "Lista de precios"
+                        origen: "Supabase"
                     });
                 }
 
-                localStorage.setItem(CLAVE_PRESUPUESTO, JSON.stringify(itemsPresupuesto));
                 actualizarResumen();
             }
 
             function renderizar() {
+                if (errorCatalogo) {
+                    contenedorLista.innerHTML = `
+                        <div class="mensaje-estado">
+                            <i class="fas fa-triangle-exclamation"></i>
+                            No se pudo cargar el catálogo desde Supabase: <strong>${escaparHtml(errorCatalogo)}</strong>
+                        </div>
+                    `;
+                    return;
+                }
+
                 const texto = normalizar(inputBuscar.value);
 
-                if (texto.length < MIN_LETRAS) {
+                if (texto.length < MIN_LETRAS && rubroSeleccionado === "TODOS") {
                     contenedorLista.innerHTML = `
                         <div class="mensaje-estado">
                             <i class="fas fa-keyboard"></i>
-                            Escribí al menos <strong>${MIN_LETRAS} letras</strong> en el buscador para ver los materiales disponibles.
+                            Escribí al menos <strong>${MIN_LETRAS} letras</strong> en el buscador (o elegí un rubro) para ver los materiales cargados en Supabase.
                         </div>
                     `;
                     return;
@@ -425,6 +599,7 @@
                 const filtrados = materiales.filter((item) => {
                     const coincideRubro = rubroSeleccionado === "TODOS" || item.rubro === rubroSeleccionado;
                     const coincideTexto =
+                        !texto ||
                         normalizar(item.nombre).includes(texto) ||
                         normalizar(item.codigo).includes(texto) ||
                         normalizar(item.rubro).includes(texto);
@@ -435,30 +610,96 @@
                     contenedorLista.innerHTML = `
                         <div class="mensaje-estado">
                             <i class="fas fa-search"></i>
-                            No encontramos materiales que coincidan con "<strong>${inputBuscar.value.trim()}</strong>".
+                            No encontramos materiales en Supabase que coincidan con "<strong>${escaparHtml(inputBuscar.value.trim())}</strong>".
                         </div>
                     `;
                     return;
                 }
 
-                contenedorLista.innerHTML = filtrados.map((item) => `
-                    <article class="card-material">
-                        <div>
-                            <span class="rubro-tag">${item.rubro}</span>
-                            <h3>${item.nombre}</h3>
-                            <p class="codigo-texto">Código: ${item.codigo}</p>
-                        </div>
-                        <div class="pie-material">
-                            <span class="precio-material">${formatearPrecio(item.precio)}</span>
-                            <button type="button" class="btn-agregar-prod" data-codigo="${encodeURIComponent(item.codigo)}">
-                                <i class="fas fa-plus"></i> Agregar
+                contenedorLista.innerHTML = filtrados.map((item) => {
+                    const btnImagenHtml = item.imagen_url
+                        ? `
+                            <button
+                                type="button"
+                                class="btn-ver-imagen"
+                                data-imagen-url="${encodeURIComponent(item.imagen_url)}"
+                                data-nombre="${encodeURIComponent(item.nombre)}"
+                            >
+                                Ver imagen
                             </button>
-                        </div>
-                    </article>
-                `).join("");
+                        `
+                        : "";
+
+                    return `
+                        <article class="card-material">
+                            <div>
+                                <span class="rubro-tag">${escaparHtml(item.rubro || "General")}</span>
+                                <h3>${escaparHtml(item.nombre)}</h3>
+                                <p class="codigo-texto">Código: ${escaparHtml(item.codigo || "-")}</p>
+                            </div>
+                            <div class="pie-material">
+                                <span class="precio-material">${formatearPrecio(item.precio)}</span>
+                                <div class="acciones-material">
+                                    ${btnImagenHtml}
+                                    <button type="button" class="btn-agregar-prod" data-codigo="${encodeURIComponent(item.codigo)}">
+                                        <i class="fas fa-plus"></i> Agregar
+                                    </button>
+                                </div>
+                            </div>
+                        </article>
+                    `;
+                }).join("");
+            }
+
+            async function cargarProductosSupabase() {
+                contenedorLista.innerHTML = `
+                    <div class="mensaje-estado">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        Cargando catálogo desde Supabase...
+                    </div>
+                `;
+
+                if (!window.sb) {
+                    errorCatalogo = "Cliente Supabase no inicializado";
+                    renderizar();
+                    return;
+                }
+
+                const { data, error } = await window.sb
+                    .from("productos")
+                    .select("id, sku, nombre, categoria, unidad, precio_unitario, imagen_url, activo")
+                    .eq("activo", true)
+                    .order("nombre", { ascending: true });
+
+                if (error) {
+                    errorCatalogo = error.message || "Error de consulta";
+                    renderizar();
+                    return;
+                }
+
+                materiales = (Array.isArray(data) ? data : []).map((row) => ({
+                    id: row.id,
+                    codigo: row.sku || String(row.id || ""),
+                    nombre: row.nombre || "Producto",
+                    rubro: row.categoria || "General",
+                    unidad: row.unidad || "",
+                    precio: Number(row.precio_unitario) || 0,
+                    imagen_url: String(row.imagen_url || "").trim()
+                }));
+
+                construirFiltrosRubro(materiales);
+                renderizar();
             }
 
             contenedorLista.addEventListener("click", (e) => {
+                const btnVerImg = e.target.closest(".btn-ver-imagen");
+                if (btnVerImg) {
+                    const url = decodeURIComponent(btnVerImg.dataset.imagenUrl || "");
+                    const nombre = decodeURIComponent(btnVerImg.dataset.nombre || "");
+                    abrirModalImagen(url, nombre);
+                    return;
+                }
+
                 const btn = e.target.closest(".btn-agregar-prod");
                 if (!btn) return;
                 const codigo = decodeURIComponent(btn.dataset.codigo || "");
@@ -484,8 +725,60 @@
                 renderizar();
             });
 
+            if (btnPresupuestar) {
+                btnPresupuestar.addEventListener("click", async (e) => {
+                    if (!itemsPresupuesto.length) return;
+                    e.preventDefault();
+
+                    if (typeof crearPresupuestoEnSupabase !== "function" || !window.sb) {
+                        window.location.href = "presupuestar.html";
+                        return;
+                    }
+
+                    btnPresupuestar.setAttribute("disabled", "true");
+                    try {
+                        const ahora = new Date();
+                        const totalMonto = itemsPresupuesto.reduce(
+                            (acc, it) => acc + ((Number(it.precio) || 0) * (Number(it.cantidad) || 1)),
+                            0
+                        );
+
+                        const registro = {
+                            codigo: `BOR-${ahora.getTime().toString().slice(-6)}`,
+                            fecha: ahora.toLocaleDateString("es-AR"),
+                            hora: ahora.toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit" }),
+                            cliente: "Borrador web",
+                            celular: "",
+                            obra: "Lista de precios",
+                            canal: "Web",
+                            estado: "borrador",
+                            total: totalMonto,
+                            items: itemsPresupuesto.map((it) => ({
+                                codigo: it.codigo || "",
+                                nombre: it.nombre || "",
+                                precio: Number(it.precio) || 0,
+                                cantidad: Number(it.cantidad) || 1,
+                                subtotal: (Number(it.precio) || 0) * (Number(it.cantidad) || 1)
+                            }))
+                        };
+
+                        const res = await crearPresupuestoEnSupabase(registro);
+
+                        if (res.ok && res.id) {
+                            window.location.href = `presupuestar.html?id=${encodeURIComponent(res.id)}`;
+                        } else {
+                            textoDetalle.textContent = `No se pudo crear el borrador en Supabase: ${res.motivo || "error desconocido"}`;
+                        }
+                    } catch (err) {
+                        textoDetalle.textContent = `Error inesperado al crear el borrador: ${err?.message || err}`;
+                    } finally {
+                        btnPresupuestar.removeAttribute("disabled");
+                    }
+                });
+            }
+
             actualizarResumen();
-            renderizar();
+            await cargarProductosSupabase();
         });
     </script>
 </body>

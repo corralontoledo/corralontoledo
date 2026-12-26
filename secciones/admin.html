@@ -107,6 +107,32 @@
             color: var(--texto-suave);
         }
 
+        .preview-imagen {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            margin-top: 8px;
+            padding: 8px 10px;
+            border-radius: 8px;
+            background-color: var(--superficie-2);
+            border: 1px solid var(--borde);
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+
+        .preview-imagen.visible {
+            display: flex;
+        }
+
+        .preview-imagen img {
+            width: 54px;
+            height: 54px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #ffffff;
+        }
+
         .botones-fila {
             display: flex;
             flex-wrap: wrap;
@@ -127,10 +153,30 @@
             font-size: 0.86rem;
             font-weight: 800;
             cursor: pointer;
+            text-decoration: none;
         }
 
         .btn-secundario:hover {
             border-color: var(--acento);
+        }
+
+        .btn-nube {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background-color: #059669;
+            color: #ffffff;
+            border: 1px solid #047857;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .btn-nube:hover {
+            background-color: #047857;
         }
 
         .btn-peligro {
@@ -178,7 +224,7 @@
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 620px;
+            min-width: 700px;
         }
 
         th, td {
@@ -186,6 +232,7 @@
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
             font-size: 0.88rem;
+            vertical-align: middle;
         }
 
         th {
@@ -225,6 +272,23 @@
             font-weight: 800;
             font-size: 0.78rem;
             cursor: pointer;
+        }
+
+        .link-img-tabla {
+            display: inline-flex;
+            align-items: center;
+            padding: 5px 9px;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+            background-color: #f8fafc;
+            color: #0f172a;
+            font-size: 0.78rem;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .link-img-tabla:hover {
+            border-color: var(--acento);
         }
 
         .toast-aviso {
@@ -292,12 +356,19 @@
         <div class="contenedor">
             <div id="vista-login" class="login-box">
                 <h3>Acceso de Administración</h3>
-                <p>Ingresá la clave de administrador para gestionar y sincronizar los productos.</p>
+                <p>Ingresá el correo y la contraseña de tu usuario de Supabase para gestionar y sincronizar productos.</p>
                 <form id="form-login-admin">
-                    <input type="password" id="clave-admin" class="campo-input" placeholder="Clave de administrador" required>
+                    <div class="form-campo" style="margin-bottom:10px;">
+                        <label for="email-admin">Correo electrónico</label>
+                        <input type="email" id="email-admin" class="campo-input" placeholder="admin@corralon.com" autocomplete="username" required>
+                    </div>
+                    <div class="form-campo">
+                        <label for="clave-admin">Contraseña</label>
+                        <input type="password" id="clave-admin" class="campo-input" placeholder="Contraseña de Supabase" autocomplete="current-password" required>
+                    </div>
                     <div class="error-texto" id="error-login"></div>
                     <div class="botones-fila">
-                        <button type="submit" class="btn-primario" style="width:100%;">Ingresar</button>
+                        <button type="submit" class="btn-primario" id="btn-ingresar" style="width:100%;">Ingresar</button>
                     </div>
                 </form>
             </div>
@@ -306,7 +377,7 @@
                 <div class="encabezado-seccion">
                     <span class="etiqueta">Gestión de Catálogo</span>
                     <h2>Productos y Precios Sincronizados</h2>
-                    <p>Todo lo que cargues, edites o importes desde Excel se guarda en <strong>corralon_precios_v1</strong> para la lista de precios y el cotizador.</p>
+                    <p>Todo lo que cargues, edites o importes desde Excel se guarda localmente y se envía a <strong>Supabase</strong>.</p>
                 </div>
 
                 <div class="panel-grid">
@@ -327,9 +398,19 @@
                                 <label for="prod-nombre">Nombre / Descripción</label>
                                 <input type="text" id="prod-nombre" class="campo-input" placeholder="Ej: Cemento Portland x 50 kg" required>
                             </div>
-                            <div class="form-campo">
-                                <label for="prod-precio">Precio ($)</label>
-                                <input type="number" id="prod-precio" class="campo-input" min="0" step="any" placeholder="Ej: 12500" required>
+                            <div class="form-fila">
+                                <div class="form-campo">
+                                    <label for="prod-precio">Precio ($)</label>
+                                    <input type="number" id="prod-precio" class="campo-input" min="0" step="any" placeholder="Ej: 12500" required>
+                                </div>
+                                <div class="form-campo">
+                                    <label for="prod-imagen">Link de imagen (opcional)</label>
+                                    <input type="url" id="prod-imagen" class="campo-input" placeholder="https://drive.google.com/... o URL">
+                                </div>
+                            </div>
+                            <div class="preview-imagen" id="preview-imagen">
+                                <img id="preview-imagen-img" src="" alt="Vista previa">
+                                <span id="preview-imagen-texto">Vista previa de referencia</span>
                             </div>
                             <div class="botones-fila">
                                 <button type="submit" class="btn-primario">Guardar producto</button>
@@ -341,7 +422,7 @@
                     <section class="tarjeta-admin">
                         <h3>Importar / Exportar Excel</h3>
                         <p style="margin:0 0 12px; font-size:0.88rem; color:var(--texto-suave);">
-                            Subí un archivo <strong>.xlsx, .xls o .csv</strong> con columnas <em>codigo, nombre, rubro, precio</em>. Si el código ya existe, actualiza sus datos; si es nuevo, lo agrega.
+                            Subí un archivo <strong>.xlsx, .xls o .csv</strong> con columnas <em>codigo, nombre, rubro, precio</em> (y opcional <em>imagen_url</em>). Si el código ya existe, actualiza sus datos; si es nuevo, lo agrega.
                         </p>
                         <div class="form-campo">
                             <label for="archivo-excel">Seleccionar planilla</label>
@@ -362,7 +443,7 @@
                         </div>
                         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
                             <input type="search" id="filtro-admin" class="campo-input" style="width:230px;" placeholder="Filtrar por código, nombre o rubro...">
-                            <button type="button" class="btn-secundario" id="btn-restaurar-base">Restaurar base</button>
+                            <button type="button" class="btn-nube" id="btn-subir-supabase">Subir todo a Supabase</button>
                             <button type="button" class="btn-peligro" id="btn-vaciar-catalogo">Vaciar todo</button>
                             <button type="button" class="btn-secundario" id="btn-cerrar-sesion">Salir</button>
                         </div>
@@ -376,6 +457,7 @@
                                     <th>Producto</th>
                                     <th>Rubro</th>
                                     <th>Precio</th>
+                                    <th>Imagen</th>
                                     <th>Acciones</th>
                                 </tr>
                             </thead>
@@ -390,12 +472,13 @@
     <div class="toast-aviso" id="toast-aviso" role="status" aria-live="polite"></div>
 
     <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="../js/supabase-client.js"></script>
     <script src="../js/datos.js"></script>
     <script>
-        document.addEventListener("DOMContentLoaded", () => {
-            const CLAVE_ADMIN = "toledo1170";
-            const SESION_ADMIN = "corralon_sesion_admin";
+        document.addEventListener("DOMContentLoaded", async () => {
             const STORAGE_PRECIOS = "corralon_precios_v1";
+            const clienteSb = window.sb || (typeof sb !== "undefined" ? sb : null);
 
             const RUBROS_POR_DEFECTO = [
                 { id: "CONSTRUCCION", titulo: "Construcción" },
@@ -445,9 +528,32 @@
             const vistaLogin = document.getElementById("vista-login");
             const vistaPanel = document.getElementById("vista-panel");
             const formLogin = document.getElementById("form-login-admin");
+            const inpEmail = document.getElementById("email-admin");
             const inpClave = document.getElementById("clave-admin");
+            const btnIngresar = document.getElementById("btn-ingresar");
             const errorLogin = document.getElementById("error-login");
             const toastEl = document.getElementById("toast-aviso");
+
+            const inpCodigo = document.getElementById("prod-codigo");
+            const inpNombre = document.getElementById("prod-nombre");
+            const inpPrecio = document.getElementById("prod-precio");
+            const inpImagen = document.getElementById("prod-imagen");
+            const previewBox = document.getElementById("preview-imagen");
+            const previewImg = document.getElementById("preview-imagen-img");
+            const previewTexto = document.getElementById("preview-imagen-texto");
+
+            function mostrarPanel() {
+                errorLogin.textContent = "";
+                vistaLogin.style.display = "none";
+                vistaPanel.style.display = "block";
+                renderTabla();
+            }
+
+            function mostrarLogin(mensaje) {
+                vistaPanel.style.display = "none";
+                vistaLogin.style.display = "block";
+                if (mensaje) errorLogin.textContent = mensaje;
+            }
 
             function mostrarToast(msg) {
                 toastEl.textContent = msg;
@@ -455,7 +561,7 @@
                 clearTimeout(window._toastTimer);
                 window._toastTimer = setTimeout(() => {
                     toastEl.classList.remove("visible");
-                }, 2400);
+                }, 3200);
             }
 
             function escaparHtml(str) {
@@ -496,6 +602,83 @@
                 return Number.isFinite(num) && num >= 0 ? num : 0;
             }
 
+            function normalizarUrlImagen(rawUrl) {
+                const url = String(rawUrl || "").trim();
+                if (!url) return "";
+                const matchDrive = url.match(/drive\.google\.com\/file\/d\/([^/]+)/i);
+                if (matchDrive && matchDrive[1]) {
+                    return `https://drive.google.com/uc?export=view&id=${matchDrive[1]}`;
+                }
+                return url;
+            }
+
+            function actualizarPreviewImagen() {
+                const url = normalizarUrlImagen(inpImagen.value);
+                if (!url) {
+                    previewBox.classList.remove("visible");
+                    previewImg.removeAttribute("src");
+                    return;
+                }
+                previewBox.classList.add("visible");
+                previewTexto.textContent = "Cargando vista previa...";
+                previewImg.src = url;
+            }
+
+            previewImg.addEventListener("load", () => {
+                previewTexto.textContent = "Vista previa cargada.";
+            });
+            previewImg.addEventListener("error", () => {
+                previewTexto.textContent = "No se pudo embeber acá; igual se guardará el enlace.";
+            });
+            inpImagen.addEventListener("input", actualizarPreviewImagen);
+
+            function aFilaSupabase(item) {
+                const imgUrl = String(item.imagen_url || "").trim();
+                return {
+                    sku: String(item.codigo || "").trim().toUpperCase(),
+                    nombre: String(item.nombre || "").trim(),
+                    categoria: normalizarRubro(item.rubro),
+                    precio_unitario: parsearPrecio(item.precio),
+                    imagen_url: imgUrl || null,
+                    activo: true,
+                    actualizado_en: new Date().toISOString()
+                };
+            }
+
+            async function subirASupabase(items, avisoOk) {
+                if (!clienteSb) {
+                    mostrarToast("Guardado local OK (no se detectó conexión con Supabase).");
+                    return false;
+                }
+                const payload = (items || []).map(aFilaSupabase).filter((r) => r.sku && r.nombre);
+                if (!payload.length) return true;
+
+                const { error } = await clienteSb
+                    .from("productos")
+                    .upsert(payload, { onConflict: "sku" });
+
+                if (error) {
+                    console.error("Error Supabase upsert:", error);
+                    mostrarToast("Error en Supabase: " + error.message);
+                    return false;
+                }
+                if (avisoOk) mostrarToast(avisoOk);
+                return true;
+            }
+
+            async function borrarEnSupabase(codigo) {
+                if (!clienteSb || !codigo) return;
+                const { error } = await clienteSb
+                    .from("productos")
+                    .delete()
+                    .eq("sku", String(codigo).trim().toUpperCase());
+
+                if (error) {
+                    console.error("Error Supabase delete:", error);
+                    mostrarToast("Borrado local OK, pero Supabase dio error: " + error.message);
+                }
+            }
+
             function cargarProductosSincronizados() {
                 const raw = localStorage.getItem(STORAGE_PRECIOS);
                 if (raw !== null) {
@@ -506,7 +689,8 @@
                                 codigo: String(p.codigo || "").trim().toUpperCase(),
                                 nombre: String(p.nombre || "").trim(),
                                 rubro: normalizarRubro(p.rubro),
-                                precio: parsearPrecio(p.precio)
+                                precio: parsearPrecio(p.precio),
+                                imagen_url: String(p.imagen_url || "").trim()
                             })).filter((p) => p.codigo && p.nombre);
                         }
                     } catch (e) {}
@@ -515,7 +699,8 @@
                     codigo: String(p.codigo || "").trim().toUpperCase(),
                     nombre: String(p.nombre || "").trim(),
                     rubro: normalizarRubro(p.rubro),
-                    precio: parsearPrecio(p.precio)
+                    precio: parsearPrecio(p.precio),
+                    imagen_url: String(p.imagen_url || "").trim()
                 })).filter((p) => p.codigo && p.nombre);
                 localStorage.setItem(STORAGE_PRECIOS, JSON.stringify(iniciales));
                 return iniciales;
@@ -523,11 +708,14 @@
 
             let catalogo = cargarProductosSincronizados();
 
-            function sincronizarCatalogo(nuevaLista, mensaje) {
+            function sincronizarCatalogo(nuevaLista, mensaje, itemsASubir = null) {
                 catalogo = nuevaLista;
                 localStorage.setItem(STORAGE_PRECIOS, JSON.stringify(catalogo));
                 renderTabla();
                 if (mensaje) mostrarToast(mensaje);
+                if (Array.isArray(itemsASubir) && itemsASubir.length) {
+                    subirASupabase(itemsASubir);
+                }
             }
 
             function formatoARS(n) {
@@ -554,54 +742,90 @@
                 contadorEl.textContent = `${catalogo.length} ${catalogo.length === 1 ? "producto" : "productos"}`;
 
                 if (!filtrados.length) {
-                    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:#64748b; padding:22px;">No hay productos que coincidan con el filtro actual.</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#64748b; padding:22px;">No hay productos que coincidan con el filtro actual.</td></tr>`;
                     return;
                 }
 
-                tbody.innerHTML = filtrados.map((p) => `
-                    <tr data-cod="${escaparHtml(p.codigo)}">
-                        <td><strong>${escaparHtml(p.codigo)}</strong></td>
-                        <td>${escaparHtml(p.nombre)}</td>
-                        <td>${escaparHtml(p.rubro)}</td>
-                        <td>
-                            <input type="number" class="input-precio-fila" min="0" step="any" value="${p.precio}" aria-label="Precio de ${escaparHtml(p.nombre)}">
-                            <span style="display:block; font-size:0.74rem; color:#64748b;">${formatoARS(p.precio)}</span>
-                        </td>
-                        <td style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button type="button" class="btn-mini-ok" data-accion="guardar" data-cod="${escaparHtml(p.codigo)}">Guardar</button>
-                            <button type="button" class="btn-mini-del" data-accion="borrar" data-cod="${escaparHtml(p.codigo)}">Borrar</button>
-                        </td>
-                    </tr>
-                `).join("");
+                tbody.innerHTML = filtrados.map((p) => {
+                    const imgHtml = p.imagen_url
+                        ? `<a class="link-img-tabla" href="${escaparHtml(p.imagen_url)}" target="_blank" rel="noopener noreferrer">Ver imagen</a>`
+                        : `<span style="color:#94a3b8; font-size:0.78rem;">Sin link</span>`;
+                    return `
+                        <tr data-cod="${escaparHtml(p.codigo)}">
+                            <td><strong>${escaparHtml(p.codigo)}</strong></td>
+                            <td>${escaparHtml(p.nombre)}</td>
+                            <td>${escaparHtml(p.rubro)}</td>
+                            <td>
+                                <input type="number" class="input-precio-fila" min="0" step="any" value="${p.precio}" aria-label="Precio de ${escaparHtml(p.nombre)}">
+                                <span style="display:block; font-size:0.74rem; color:#64748b;">${formatoARS(p.precio)}</span>
+                            </td>
+                            <td>${imgHtml}</td>
+                            <td style="display:flex; gap:6px; flex-wrap:wrap;">
+                                <button type="button" class="btn-mini-ok" data-accion="editar" data-cod="${escaparHtml(p.codigo)}">Editar</button>
+                                <button type="button" class="btn-mini-ok" data-accion="guardar" data-cod="${escaparHtml(p.codigo)}">Guardar</button>
+                                <button type="button" class="btn-mini-del" data-accion="borrar" data-cod="${escaparHtml(p.codigo)}">Borrar</button>
+                            </td>
+                        </tr>
+                    `;
+                }).join("");
             }
 
-            formLogin.addEventListener("submit", (e) => {
-                e.preventDefault();
-                if (inpClave.value === CLAVE_ADMIN) {
-                    sessionStorage.setItem(SESION_ADMIN, "1");
-                    errorLogin.textContent = "";
-                    vistaLogin.style.display = "none";
-                    vistaPanel.style.display = "block";
-                    renderTabla();
+            if (clienteSb) {
+                const { data: sessData } = await clienteSb.auth.getSession();
+                if (sessData?.session) {
+                    mostrarPanel();
                 } else {
-                    errorLogin.textContent = "Clave de administrador incorrecta.";
-                    inpClave.select();
+                    mostrarLogin("");
                 }
+            } else {
+                mostrarPanel();
+            }
+
+            formLogin.addEventListener("submit", async (e) => {
+                e.preventDefault();
+                if (!clienteSb) {
+                    errorLogin.textContent = "No se pudo inicializar Supabase.";
+                    return;
+                }
+
+                btnIngresar.disabled = true;
+                btnIngresar.textContent = "Ingresando...";
+                errorLogin.textContent = "";
+
+                const { data, error } = await clienteSb.auth.signInWithPassword({
+                    email: inpEmail.value.trim(),
+                    password: inpClave.value
+                });
+
+                btnIngresar.disabled = false;
+                btnIngresar.textContent = "Ingresar";
+
+                if (error || !data?.session) {
+                    errorLogin.textContent = error?.message || "No se pudo iniciar sesión.";
+                    inpClave.select();
+                    return;
+                }
+
+                inpClave.value = "";
+                mostrarPanel();
+                mostrarToast("Sesión iniciada en Supabase.");
             });
 
-            document.getElementById("btn-cerrar-sesion").addEventListener("click", () => {
-                sessionStorage.removeItem(SESION_ADMIN);
-                vistaPanel.style.display = "none";
-                vistaLogin.style.display = "block";
+            document.getElementById("btn-cerrar-sesion").addEventListener("click", async () => {
+                if (clienteSb) {
+                    await clienteSb.auth.signOut();
+                }
                 inpClave.value = "";
+                mostrarLogin("");
             });
 
             document.getElementById("form-producto").addEventListener("submit", (e) => {
                 e.preventDefault();
-                const codigo = document.getElementById("prod-codigo").value.trim().toUpperCase();
-                const nombre = document.getElementById("prod-nombre").value.trim();
-                const rubro = normalizarRubro(document.getElementById("prod-rubro").value);
-                const precio = parsearPrecio(document.getElementById("prod-precio").value);
+                const codigo = inpCodigo.value.trim().toUpperCase();
+                const nombre = inpNombre.value.trim();
+                const rubro = normalizarRubro(selectRubro.value);
+                const precio = parsearPrecio(inpPrecio.value);
+                const imagen_url = inpImagen.value.trim();
 
                 if (!codigo || !nombre) {
                     mostrarToast("Completá código y nombre.");
@@ -610,21 +834,23 @@
 
                 const copia = [...catalogo];
                 const idx = copia.findIndex((p) => p.codigo === codigo);
-                const nuevoItem = { codigo, nombre, rubro, precio };
+                const nuevoItem = { codigo, nombre, rubro, precio, imagen_url };
 
                 if (idx >= 0) {
                     copia[idx] = nuevoItem;
-                    sincronizarCatalogo(copia, `Producto ${codigo} actualizado y sincronizado.`);
+                    sincronizarCatalogo(copia, `Producto ${codigo} actualizado.`, [nuevoItem]);
                 } else {
                     copia.unshift(nuevoItem);
-                    sincronizarCatalogo(copia, `Producto ${codigo} agregado y sincronizado.`);
+                    sincronizarCatalogo(copia, `Producto ${codigo} agregado.`, [nuevoItem]);
                 }
 
                 document.getElementById("form-producto").reset();
+                actualizarPreviewImagen();
             });
 
             document.getElementById("btn-limpiar-form").addEventListener("click", () => {
                 document.getElementById("form-producto").reset();
+                actualizarPreviewImagen();
             });
 
             tbody.addEventListener("click", (e) => {
@@ -636,34 +862,42 @@
                 const idx = copia.findIndex((p) => p.codigo === cod);
                 if (idx < 0) return;
 
-                if (accion === "guardar") {
+                if (accion === "editar") {
+                    const item = copia[idx];
+                    inpCodigo.value = item.codigo;
+                    inpNombre.value = item.nombre;
+                    selectRubro.value = item.rubro;
+                    inpPrecio.value = item.precio;
+                    inpImagen.value = item.imagen_url || "";
+                    actualizarPreviewImagen();
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (accion === "guardar") {
                     const fila = btn.closest("tr");
-                    const inpPrecio = fila ? fila.querySelector(".input-precio-fila") : null;
-                    const nuevoPrecio = parsearPrecio(inpPrecio ? inpPrecio.value : copia[idx].precio);
+                    const inpPrecioFila = fila ? fila.querySelector(".input-precio-fila") : null;
+                    const nuevoPrecio = parsearPrecio(inpPrecioFila ? inpPrecioFila.value : copia[idx].precio);
                     copia[idx].precio = nuevoPrecio;
-                    sincronizarCatalogo(copia, `Precio de ${cod} sincronizado.`);
+                    sincronizarCatalogo(copia, `Precio de ${cod} actualizado.`, [copia[idx]]);
                 } else if (accion === "borrar") {
                     copia.splice(idx, 1);
-                    sincronizarCatalogo(copia, `Producto ${cod} eliminado del catálogo.`);
+                    sincronizarCatalogo(copia, `Producto ${cod} eliminado.`);
+                    borrarEnSupabase(cod);
                 }
             });
 
             filtroAdmin.addEventListener("input", renderTabla);
 
-            document.getElementById("btn-restaurar-base").addEventListener("click", () => {
-                if (!confirm("¿Restaurar los productos base iniciales?")) return;
-                const baseLimpia = productosBase.map((p) => ({
-                    codigo: String(p.codigo || "").trim().toUpperCase(),
-                    nombre: String(p.nombre || "").trim(),
-                    rubro: normalizarRubro(p.rubro),
-                    precio: parsearPrecio(p.precio)
-                })).filter((p) => p.codigo && p.nombre);
-                sincronizarCatalogo(baseLimpia, "Catálogo restaurado a valores base.");
+            document.getElementById("btn-subir-supabase").addEventListener("click", async () => {
+                if (!catalogo.length) {
+                    mostrarToast("No hay productos para subir.");
+                    return;
+                }
+                mostrarToast("Subiendo " + catalogo.length + " productos a Supabase...");
+                await subirASupabase(catalogo, `${catalogo.length} productos sincronizados en Supabase.`);
             });
 
             document.getElementById("btn-vaciar-catalogo").addEventListener("click", () => {
-                if (!confirm("¿Vaciar por completo el catálogo de productos?")) return;
-                sincronizarCatalogo([], "Catálogo vaciado y sincronizado.");
+                if (!confirm("¿Vaciar por completo el catálogo local?")) return;
+                sincronizarCatalogo([], "Catálogo local vaciado.");
             });
 
             function mapearFilaExcel(fila) {
@@ -674,84 +908,67 @@
 
                 const codigo = String(claves.codigo || claves.cod || claves.sku || "").trim().toUpperCase();
                 const nombre = String(claves.nombre || claves.producto || claves.descripcion || claves.detalle || "").trim();
-                const rubroRaw = claves.rubro || claves.categoria || claves.familia || "";
-                const precioRaw = claves.precio || claves.importe || claves.valor || 0;
+                const rubroRaw = claves.rubro || claves.categoria || claves.sector || "";
+                const precioRaw = claves.precio ?? claves.precio_unitario ?? claves.importe ?? 0;
+                const imagenUrl = String(claves.imagen_url || claves.imagen || claves.link || claves.url || "").trim();
 
                 if (!codigo || !nombre) return null;
                 return {
                     codigo,
                     nombre,
                     rubro: normalizarRubro(rubroRaw),
-                    precio: parsearPrecio(precioRaw)
+                    precio: parsearPrecio(precioRaw),
+                    imagen_url: imagenUrl
                 };
             }
 
-            document.getElementById("archivo-excel").addEventListener("change", (e) => {
-                const archivo = e.target.files && e.target.files[0];
+            document.getElementById("archivo-excel").addEventListener("change", async (e) => {
+                const archivo = e.target.files?.[0];
                 if (!archivo || !window.XLSX) return;
 
-                const lector = new FileReader();
-                lector.onload = (ev) => {
-                    try {
-                        const data = new Uint8Array(ev.target.result);
-                        const libro = XLSX.read(data, { type: "array" });
-                        const primeraHoja = libro.SheetNames[0];
-                        const filas = XLSX.utils.sheet_to_json(libro.Sheets[primeraHoja], { defval: "" });
-                        const importados = filas.map(mapearFilaExcel).filter(Boolean);
+                try {
+                    const buffer = await archivo.arrayBuffer();
+                    const libro = XLSX.read(buffer, { type: "array" });
+                    const hoja = libro.Sheets[libro.SheetNames[0]];
+                    const filas = XLSX.utils.sheet_to_json(hoja, { defval: "" });
+                    const importados = filas.map(mapearFilaExcel).filter(Boolean);
 
-                        if (!importados.length) {
-                            mostrarToast("No se encontraron filas válidas (codigo, nombre, rubro, precio).");
-                            return;
-                        }
-
-                        const mapa = new Map();
-                        catalogo.forEach((p) => mapa.set(p.codigo, { ...p }));
-                        importados.forEach((item) => {
-                            mapa.set(item.codigo, item);
-                        });
-
-                        sincronizarCatalogo(Array.from(mapa.values()), `${importados.length} productos importados y sincronizados.`);
-                    } catch (err) {
-                        mostrarToast("Error al leer el archivo Excel.");
-                    } finally {
-                        e.target.value = "";
+                    if (!importados.length) {
+                        mostrarToast("No se encontraron filas válidas en el archivo.");
+                        return;
                     }
-                };
-                lector.readAsArrayBuffer(archivo);
+
+                    const mapa = new Map(catalogo.map((p) => [p.codigo, { ...p }]));
+                    importados.forEach((item) => mapa.set(item.codigo, item));
+                    const fusionado = [...mapa.values()];
+
+                    sincronizarCatalogo(fusionado, `${importados.length} productos importados.`, importados);
+                } catch (err) {
+                    console.error(err);
+                    mostrarToast("Error al leer el archivo Excel.");
+                } finally {
+                    e.target.value = "";
+                }
             });
 
-            function exportarAExcel(lista, nombreArchivo) {
+            document.getElementById("btn-descargar-plantilla").addEventListener("click", () => {
                 if (!window.XLSX) return;
-                const datos = lista.length
-                    ? lista
-                    : [{ codigo: "CEM01", nombre: "Cemento Portland x 50 kg", rubro: "CONSTRUCCION", precio: 12000 }];
+                const datos = [
+                    { codigo: "LNCP40", nombre: "LOMA NEGRA CP40 X 25KG", rubro: "CONSTRUCCION", precio: 8100, imagen_url: "" }
+                ];
                 const hoja = XLSX.utils.json_to_sheet(datos);
                 const libro = XLSX.utils.book_new();
                 XLSX.utils.book_append_sheet(libro, hoja, "Productos");
-                XLSX.writeFile(libro, nombreArchivo);
-            }
-
-            document.getElementById("btn-descargar-plantilla").addEventListener("click", () => {
-                exportarAExcel(
-                    [
-                        { codigo: "CEM01", nombre: "Cemento Portland Normal x 50 kg", rubro: "CONSTRUCCION", precio: 12000 },
-                        { codigo: "PLA125", nombre: "Placa Yeso 12.5mm 1.20x2.40m", rubro: "CONSTRUCCION EN SECO", precio: 15500 }
-                    ],
-                    "plantilla_productos_corralon.xlsx"
-                );
-                mostrarToast("Plantilla Excel descargada.");
+                XLSX.writeFile(libro, "plantilla_productos_toledo.xlsx");
             });
 
             document.getElementById("btn-exportar-excel").addEventListener("click", () => {
-                exportarAExcel(catalogo, "catalogo_corralon_toledo.xlsx");
-                mostrarToast("Catálogo exportado a Excel.");
+                if (!window.XLSX) return;
+                const hoja = XLSX.utils.json_to_sheet(catalogo);
+                const libro = XLSX.utils.book_new();
+                XLSX.utils.book_append_sheet(libro, hoja, "Catalogo");
+                XLSX.writeFile(libro, "catalogo_toledo_hnos.xlsx");
             });
-
-            if (sessionStorage.getItem(SESION_ADMIN) === "1") {
-                vistaLogin.style.display = "none";
-                vistaPanel.style.display = "block";
-                renderTabla();
-            }
         });
     </script>
 </body>

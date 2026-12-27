@@ -371,9 +371,7 @@
                 aria-label="Abrir menú de navegación"
                 aria-expanded="false"
                 aria-controls="menu-desplegable"
-            >
-                ☰
-            </button>
+            >☰</button>
 
             <nav class="menu" id="menu-desplegable" aria-label="Menú principal">
                 <a href="../index.html">Inicio</a>
@@ -750,6 +748,41 @@
                 return null;
             }
 
+            function buscarViguetaPorLargo(largoMetros) {
+                if (!catalogo.length) return null;
+                const candidatos = catalogo.filter((p) => normalizar(`${p.codigo} ${p.nombre}`).includes("vigueta"));
+                if (!candidatos.length) return null;
+
+                const target = Number(largoMetros) || 0;
+                const conLargo = candidatos.map((p) => {
+                    const texto = normalizar(`${p.nombre} ${p.codigo}`);
+                    const match = texto.match(/\b(\d+(?:[.,]\d+)?)\s*(?:m|mts?|metros?)?\b/);
+                    const metros = match ? parseFloat(match[1].replace(",", ".")) : NaN;
+                    return { prod: p, metros };
+                });
+
+                const exacta = conLargo
+                    .filter((x) => !Number.isNaN(x.metros))
+                    .sort((a, b) => Math.abs(a.metros - target) - Math.abs(b.metros - target))[0];
+
+                if (exacta && Math.abs(exacta.metros - target) <= 0.35) {
+                    return {
+                        codigo: exacta.prod.codigo,
+                        nombre: exacta.prod.nombre,
+                        precio: Number(exacta.prod.precio) || 0,
+                        encontrado: true
+                    };
+                }
+
+                const fallback = candidatos[0];
+                return {
+                    codigo: fallback.codigo,
+                    nombre: fallback.nombre,
+                    precio: Number(fallback.precio) || 0,
+                    encontrado: true
+                };
+            }
+
             function reglaPermitidaEnRubro(tipo, claveRegla) {
                 const permitidas = RUBROS_REGLAS[tipo] || [];
                 return permitidas.includes(claveRegla);
@@ -970,7 +1003,10 @@
                 if (tipo === "losa") {
                     const largoVigueta = Math.max(1, Math.ceil(largo * 2) / 2);
                     const cantViguetas = Math.max(1, Math.ceil(ancho * 2));
-                    agregarPorRegla("losa_vigueta", [], `2 por m de ancho · largo ${largoVigueta.toFixed(1)} m`, cantViguetas);
+                    if (reglaPermitidaEnRubro(tipo, "losa_vigueta")) {
+                        const prodVigueta = buscarViguetaPorLargo(largoVigueta) || resolverProductoPorRegla("losa_vigueta", []);
+                        agregarItemDirecto(prodVigueta, `2 por m de ancho · largo ${largoVigueta.toFixed(1)} m`, cantViguetas);
+                    }
 
                     const defRelleno = RELLENOS_LOSA_ESPERADOS.find((d) => d.key === clave) || null;
                     if (defRelleno && reglaPermitidaEnRubro(tipo, defRelleno.key === "tergopol_12" ? "losa_tergopol" : "losa_rapilosa")) {
@@ -1236,3 +1272,4 @@
     </script>
 </body>
 </html>
+```[cite: 4]
